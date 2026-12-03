@@ -226,4 +226,35 @@ if(S.rb==="amt"&&tr){const nt=fmt(Math.max(0,calc().total-AM));if(!x){x=document
 if(h==="#/profile"&&v.querySelector(".box")){let a=document.getElementById("lb");const m=B-dn()%B,t=n>0?"🏆 وصلت 1000 نقطة! اختر عند تأكيد الطلب: خصم 30% أو "+AM+" "+CFG.CUR+"، بتتطبق تلقائياً.":"🏆 المكافأة الكبرى عند 1000 نقطة ("+B+" طلب): خصم 30% أو "+AM+" "+CFG.CUR+". باقي "+m+" طلب.";
 if(!a){const lp=document.getElementById("lr")||document.getElementById("lp");if(lp){a=document.createElement("div");a.id="lb";lp.after(a)}}if(a&&a.textContent!==t)a.textContent=t}};
 new MutationObserver(mk).observe(v,{childList:true});setInterval(mk,1500);mk()})();
+(()=>{const v=document.getElementById("v"),st=document.createElement("style");
+st.textContent="#bn{margin:8px 0}#bn div{border-radius:14px;padding:10px;font-weight:bold;text-align:center;margin-bottom:6px}#bn .cl{background:#b3261e;color:#fff}#bn .ms{background:linear-gradient(135deg,#fff3c4,#f2d27a);border:2px solid #d9ad45;color:#5a1426}#sh{margin:10px 0}#sh input,#sh textarea{width:100%;box-sizing:border-box;margin:6px 0}";document.head.appendChild(st);
+let C={};try{C=JSON.parse(localStorage.getItem("shopcfg"))||{}}catch(e){}
+try{const oc=fb.collection.bind(fb);fb.collection=n=>{const c=oc(n);if(n!=="settings")return c;const od=c.doc.bind(c);c.doc=(...a)=>{const d=od(...a),os=d.set.bind(d);d.set=(o,p)=>os(o,p||{merge:true});return d};return c}}catch(e){}
+const ref=()=>fb.collection("settings").doc("shop"),cl=()=>C.open===false,mn=()=>Number(C.min)||0,
+sv2=()=>localStorage.setItem("shopcfg",JSON.stringify(C)),
+lab=()=>{const b=document.getElementById("sho");if(b)b.textContent=cl()?"🔴 المحل مسكّر (اضغط للفتح)":"🟢 المحل مفتوح (اضغط للإغلاق)"},
+os=db.save;
+db.save=async function(n,o){if(n==="orders"&&!o.id&&!isAdm()){if(cl())throw Error("المحل مسكّر حالياً");const s=o.items.reduce((a,i)=>a+i.p*i.q,0);if(mn()&&s<mn())throw Error("الحد الأدنى للطلب "+fmt(mn()))}return os.apply(this,arguments)};
+document.addEventListener("click",async e=>{const id=e.target.id;if(id!=="sho"&&id!=="shs")return;try{if(id==="sho"){const nv=cl();await ref().set({open:nv});C.open=nv;sv2();lab();toast(nv?"المحل مفتوح ✓":"المحل مسكّر ✓")}else{const m=Math.max(0,Number(document.getElementById("shn").value)||0),g=document.getElementById("shg").value.trim().slice(0,200);await ref().set({min:m,msg:g});C.min=m;C.msg=g;sv2();toast("تم الحفظ ✓")}}catch(x){toast("ما انحفظ: "+(x.code||x.message))}});
+const mk=()=>{const h=location.hash;
+if(!isAdm()){let b=document.getElementById("bn");const t=(cl()?'<div class="cl">🔒 المحل مسكّر حالياً، ما فينا نستقبل طلبات هلأ.</div>':"")+(C.msg?'<div class="ms">'+esc(C.msg)+'</div>':"");
+if(t){if(!b){b=document.createElement("div");b.id="bn";v.prepend(b)}if(b.dataset.h!==t){b.innerHTML=t;b.dataset.h=t}}else if(b)b.remove();
+if(h==="#/checkout"){const bt=v.querySelector('[data-a="order"]');if(bt){const s=calc().sub;let w="";if(cl())w="🔒 المحل مسكّر حالياً";else if(mn()&&s<mn())w="الحد الأدنى للطلب "+fmt(mn())+" (طلبك "+fmt(s)+")";let n=document.getElementById("mnn");
+if(w){bt.disabled=true;bt.style.opacity=".5";if(!n){n=document.createElement("div");n.id="mnn";n.style.cssText="color:#b3261e;font-weight:bold;margin:8px 0";bt.before(n)}if(n.textContent!==w)n.textContent=w}else{bt.disabled=false;bt.style.opacity="";if(n)n.remove()}}}}
+if(h==="#/admin"&&isAdm()&&!document.getElementById("sh")){const h2=v.querySelector("h2");if(h2){const d=document.createElement("div");d.id="sh";d.className="box";d.innerHTML='<h3>🏪 إعدادات المحل</h3><button class="btn w" id="sho"></button><input id="shn" type="number" min="0" inputmode="numeric" placeholder="الحد الأدنى للطلب ('+CFG.CUR+')، 0 = بدون"><textarea id="shg" maxlength="200" placeholder="رسالة تظهر لكل الزبائن (اتركها فاضية لإخفائها)"></textarea><button class="btn w" id="shs">حفظ الحد الأدنى والرسالة</button>';d.querySelector("#shn").value=mn()||"";d.querySelector("#shg").value=C.msg||"";(document.getElementById("fe")||h2).after(d);lab()}}};
+try{ref().onSnapshot(s=>{if(s.exists){const d=s.data();C={open:d.open,min:d.min,msg:d.msg};sv2();lab();mk()}},()=>{})}catch(e){}
+new MutationObserver(mk).observe(v,{childList:true});setInterval(mk,1500);mk()})();
+(()=>{const v=document.getElementById("v"),st=document.createElement("style");
+st.textContent=".card.so{display:none!important}#stt{margin:10px 0}#stt b{color:#9a7a12}";document.head.appendChild(st);
+const os=db.save;
+db.save=async function(n,o){if(n==="orders"&&!o.id&&!isAdm()){const b=o.items.filter(i=>S.items.some(x=>x.name===i.n&&x.off)).map(i=>i.n);if(b.length)throw Error("نفد حالياً: "+b.join("، "))}return os.apply(this,arguments)};
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-pz]");if(!b)return;const it=S.items.find(x=>x.id===b.dataset.pz);if(!it)return;try{const n={...it,off:!it.off};await db.save("items",n);it.off=n.off;toast(n.off?"انوقف الصنف ✓":"رجع الصنف ✓");draw()}catch(x){toast("ما انحفظ: "+(x.code||x.message))}});
+const mk=()=>{const h=location.hash;
+if(!isAdm()){v.querySelectorAll('a[href^="#/item/"]').forEach(a=>{const it=S.items.find(x=>x.id===a.getAttribute("href").slice(7)),c=a.closest(".card");if(c&&it&&it.off)c.classList.add("so")});
+if(h.indexOf("#/item/")===0){const it=S.items.find(x=>x.id===h.slice(7));if(it&&it.off&&!document.getElementById("sox"))v.innerHTML='<div id="sox" class="box">⏸ '+esc(it.name)+' نفد حالياً. جرب صنف ثاني.</div><a class="btn w" href="#/menu">المنيو</a>'}}
+if(h==="#/admin"&&isAdm()){v.querySelectorAll('[data-a="del"]').forEach(d=>{const it=S.items.find(x=>x.id===d.dataset.id);if(!it)return;let p=d.parentNode.querySelector("[data-pz]");if(!p){p=document.createElement("button");p.className="gh";p.dataset.pz=it.id;d.before(p)}const t=it.off?"▶ رجّعه":"⏸ نفد";if(p.textContent!==t)p.textContent=t;const r=d.closest(".row")||d.parentNode;r.style.opacity=it.off?".5":""});
+const o=S.orders.filter(x=>x.status!=="cancel"),t0=new Date();t0.setHours(0,0,0,0);const td=o.filter(x=>x.ts>=t0.getTime()),sm=a=>a.reduce((s,x)=>s+(+x.total||0),0),q={};o.forEach(x=>(x.items||[]).forEach(i=>{q[i.n]=(q[i.n]||0)+(+i.q||0)}));const tp=Object.entries(q).sort((a,b)=>b[1]-a[1])[0];
+const t='<h3>📊 إحصائيات (بدون الملغية)</h3><div class="row"><span>📅 طلبات اليوم</span><b>'+td.length+' ('+fmt(sm(td))+')</b></div><div class="row"><span>💰 إجمالي المبيعات</span><b>'+fmt(sm(o))+' ('+o.length+' طلب)</b></div><div class="row"><span>🏆 الأكثر طلباً</span><b>'+(tp?esc(tp[0])+' × '+tp[1]:"-")+'</b></div>';
+let s=document.getElementById("stt");if(!s){const h2=v.querySelector("h2");if(h2){s=document.createElement("div");s.id="stt";s.className="box";h2.after(s)}}if(s&&s.dataset.h!==t){s.innerHTML=t;s.dataset.h=t}}};
+new MutationObserver(mk).observe(v,{childList:true});setInterval(mk,1500);mk()})();
 </script></body></html>
