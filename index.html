@@ -294,4 +294,13 @@ if(t.id==="cpa"){e.stopImmediatePropagation();e.preventDefault();try{const c=nm(
 if(t.dataset&&t.dataset.a==="coupon"){const i=document.getElementById("cp");if(i){const n=nm(i.value);if(CFG.COUPONS[n])i.value=n}}
 if(t.dataset&&t.dataset.cd)setTimeout(rd,400)},true);
 new MutationObserver(rd).observe(v,{childList:true});setInterval(rd,1500);rd()})();
+(()=>{const v=document.getElementById("v"),BG={new:["🆕 جديد","linear-gradient(135deg,#1e8e5a,#37b97a)"],offer:["🔥 عرض","linear-gradient(135deg,#c0392b,#e5603f)"]},NX={"":"new",new:"offer",offer:""},st=document.createElement("style");
+st.textContent=".bdg{position:absolute;top:8px;right:8px;z-index:2;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:bold;color:#fff;box-shadow:0 2px 6px #0004}.bdg.in{position:static;display:inline-block;margin:0 0 6px}.ar{flex-wrap:wrap;gap:6px}.ar>span:last-child{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}";document.head.appendChild(st);
+const put=(el,b,cls)=>{let x=el.querySelector(":scope>.bdg");if(!b||!BG[b]){if(x)x.remove();return}if(!x){x=document.createElement("span");x.className="bdg"+(cls||"");el.prepend(x)}if(x.dataset.b!==b){x.dataset.b=b;x.textContent=BG[b][0];x.style.background=BG[b][1]}};
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-bg]");if(!b)return;const it=S.items.find(x=>x.id===b.dataset.bg);if(!it)return;try{const n={...it,badge:NX[it.badge||""]};await db.save("items",n);it.badge=n.badge;toast(n.badge?"الشارة: "+BG[n.badge][0]:"انشالت الشارة ✓");draw()}catch(x){toast("ما انحفظ: "+(x.code||x.message))}});
+const mk=()=>{const h=location.hash;
+v.querySelectorAll('.card a[href^="#/item/"]').forEach(a=>{const it=S.items.find(x=>x.id===a.getAttribute("href").slice(7)),c=a.closest(".card");if(c&&it)put(c,it.badge)});
+if(h.indexOf("#/item/")===0){const it=S.items.find(x=>x.id===h.slice(7)),h2=v.querySelector(".box h2");if(it&&h2)put(h2.parentNode,it.badge," in");if(it&&h2&&it.badge){const x=h2.parentNode.querySelector(":scope>.bdg");if(x&&x.nextSibling!==h2)h2.before(x)}}
+if(h==="#/admin"&&isAdm())v.querySelectorAll('[data-a="del"]').forEach(d=>{const it=S.items.find(x=>x.id===d.dataset.id);if(!it)return;const sp=d.parentNode;let p=sp.querySelector("[data-bg]");if(!p){p=document.createElement("button");p.className="gh";p.dataset.bg=it.id;sp.prepend(p);if(sp.parentNode)sp.parentNode.classList.add("ar")}const t=it.badge&&BG[it.badge]?BG[it.badge][0]:"🏷️ شارة";if(p.textContent!==t)p.textContent=t})};
+new MutationObserver(mk).observe(v,{childList:true});setInterval(mk,1500);mk()})();
 </script></body></html>
