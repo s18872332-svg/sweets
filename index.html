@@ -100,4 +100,40 @@ profile:()=>{if(!S.user)return V.login();const p=J("prof_"+S.user.id,{});return`
 admin:()=>{if(!isAdm())return"<div class='box'>غير مصرح</div>";const e=S.edit||{};const t=`<div class="chips"><button class="${S.tab==="items"?"on":""}" data-a="tab" data-id="items">الأصناف</button><button class="${S.tab==="ord"?"on":""}" data-a="tab" data-id="ord">الطلبات (${S.orders.filter(o=>o.status==="new").length})</button></div>`;
  if(S.tab==="ord")return`<h2>⚙️ الطلبات</h2>${t}`+(S.orders.slice().sort((a,b)=>b.ts-a.ts).map(x=>`<div class="box"><div class="row"><b>#${esc(x.id.slice(-5))} ${esc(x.name)}</b><b>${fmt(x.total)}</b></div><small>${esc(x.phone)} - ${esc(x.addr)}</small>${x.items.map(i=>`<div>${esc(i.n)} × ${i.q}</div>`).join("")}<a class="gh" style="display:inline-block;margin:6px 0" target="_blank" href="${wa(x)}">📲 جاهز: أخبر الزبون</a> <select data-a="st" data-id="${esc(x.id)}">${Object.keys(ST).map(k=>`<option value="${k}" ${k===x.status?"selected":""}>${ST[k]}</option>`).join("")}</select></div>`).join("")||"<div class='box'>لا يوجد</div>");
  return`<h2>⚙️ الأصناف</h2>${t}<div class="box"><input id="an" placeholder="اسم الصنف" value="${esc(e.name)}"><input id="ap" type="number" placeholder="السعر" value="${esc(e.price)}"><input id="ac" placeholder="التصنيف" value="${esc(e.cat)}"><input id="ai" placeholder="رابط صورة" value="${esc(e.img)}"><textarea id="ad" placeholder="وصف">${esc(e.desc)}</textarea><button class="btn w" data-a="save">${e.id?"حفظ التعديل":"إضافة صنف"}</button></div>`+S.items.map(i=>`<div class="box row"><span>${esc(i.name)} - ${fmt(i.price)}</span><span><button class="gh" data-a="edit" data-id="${esc(i.id)}">تعديل</button> <button class="gh red" data-a="del" data-id="${esc(i.id)}">حذف</button></span></div>`).join("")}};
-function draw(){const h=location.hash.replace
+function draw(){const h=location.hash.replace("#/","").split("/"),n=h[0]||"home";let f=V[n]||V.home;
+ $("v").innerHTML=f(h[1]);$("v").classList.remove("pg");void $("v").offsetWidth;$("v").classList.add("pg");const k=n==="item"?"menu":["login","signup","checkout","admin"].includes(n)?"profile":n;
+ const nc=Object.values(S.cart).reduce((a,b)=>a+b,0);
+ $("tb").innerHTML=[["home","🏠","الرئيسية"],["menu","🍰","المنيو"],["cart","🛒","السلة"],["orders","📦","طلباتي"],["profile","👤","حسابي"]].map(t=>`<a href="#/${t[0]}" class="${k===t[0]?"on":""}"><span>${t[1]}</span>${t[2]}${t[0]==="cart"&&nc?`<i class="bd">${nc}</i>`:""}</a>`).join("");
+ $("hu").innerHTML=S.user?`<small>${esc(S.user.name)}</small>`:`<a href="#/login" style="font-size:14px">دخول</a>`;if(n==="menu")ml()}
+function ml(){const q=S.q.trim();$("ml").innerHTML=list(S.items.filter(i=>(S.cat==="الكل"||i.cat===S.cat)&&(!q||(i.name+(i.desc||"")).includes(q))))}
+async function load(){S.items=await db.list("items");S.orders=[];if(fb&&!isAdm()&&S.unsub){S.unsub();S.unsub=null}try{if(fb){const u=au.currentUser;if(u){const c=fb.collection("orders");S.orders=(await(isAdm()?c:c.where("uid","==",u.uid)).get()).docs.map(d=>({...d.data(),id:d.id}))}}else S.orders=await db.list("orders")}catch(e){}if(fb&&isAdm()&&!S.unsub)listen();draw()}
+const val=id=>$(id)?$(id).value.trim():"";
+document.addEventListener("change",async e=>{if(e.target.dataset.a==="st"){const o=S.orders.find(x=>x.id===e.target.dataset.id);o.status=e.target.value;await db.save("orders",o);toast("تم تحديث الحالة")}});
+document.addEventListener("input",e=>{if(e.target.dataset.a==="q"){S.q=e.target.value;ml()}});
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-a]");if(!b||b.tagName==="SELECT"||b.tagName==="INPUT")return;const a=b.dataset.a,id=b.dataset.id;
+ try{
+ if(a==="add"){S.cart[id]=(S.cart[id]||0)+1;sv();toast("تمت الإضافة ✓");draw()}
+ else if(a==="dec"){S.cart[id]=Math.max(0,(S.cart[id]||0)-1);sv();draw()}
+ else if(a==="fav"){S.favs=S.favs.includes(id)?S.favs.filter(x=>x!==id):[...S.favs,id];sv();draw()}
+ else if(a==="cat"){S.cat=id;draw()}
+ else if(a==="type"){S.type=id;draw()}
+ else if(a==="tab"){S.tab=id;draw()}
+ else if(a==="coupon"){const c=val("cp").toUpperCase();if(CFG.COUPONS[c]){S.coupon=c;toast("تم تطبيق الخصم 🎉")}else{S.coupon="";toast("الكود غير صحيح")}sv();draw()}
+ else if(a==="login"||a==="signup"){const e2=val("em").toLowerCase(),p=$("pw").value;if(!e2||p.length<6)throw Error("أدخل إيميل وكلمة سر 6 أحرف أو أكثر");
+a==="login"?await auth.login(e2,p):await auth.signup(val("sn")||e2,e2,p);S.user=S.user||au&&au.currentUser&&{id:au.currentUser.uid,email:au.currentUser.email,name:au.currentUser.displayName||e2};toast("أهلاً بك ✨");const n=S.next;S.next=null;go(n||"home");draw()}
+ else if(a==="out"){await auth.out();S.user=null;go("home");draw()}
+ else if(a==="prof"){W("prof_"+S.user.id,{name:val("nm"),phone:val("ph"),addr:val("ad")});toast("تم الحفظ ✓")}
+ else if(a==="order"){const L=lines(),c=calc();if(!L.length||!val("nm")||!val("ph")||(S.type==="delivery"&&!val("ad")))throw Error("أكمل الاسم والهاتف والعنوان");
+  W("prof_"+S.user.id,{name:val("nm"),phone:val("ph"),addr:val("ad")});
+  const o=await db.save("orders",{uid:S.user.id,name:val("nm"),phone:val("ph"),addr:S.type==="delivery"?val("ad"):"استلام من المحل",note:val("nt"),items:L.map(l=>({n:l.i.name,p:l.i.price,q:l.q})),total:c.total,type:S.type,pay:"cash",status:"new",ts:Date.now()});
+  S.orders.push(o);tg(o);S.cart={};sv();toast("تم إرسال طلبك ✓");
+  if(CFG.WA)window.open("https://wa.me/"+CFG.WA+"?text="+encodeURIComponent(`طلب جديد #${o.id.slice(-5)}\n${o.items.map(i=>`- ${i.n} × ${i.q}`).join("\n")}\nالإجمالي: ${fmt(o.total)}\nالاسم: ${o.name}\nالهاتف: ${o.phone}\nالعنوان: ${o.addr}`),"_blank");
+  go("orders");draw()}
+ else if(a==="save"){const n=val("an"),p=Number($("ap").value);if(!n||!(p>0))throw Error("أدخل الاسم وسعراً صحيحاً");const o={name:n,price:p,cat:val("ac"),img:val("ai"),desc:val("ad")};if(S.edit&&S.edit.id)o.id=S.edit.id;await db.save("items",o);S.edit=null;await load();toast("تم الحفظ ✓")}
+ else if(a==="edit"){S.edit=S.items.find(x=>x.id===id);draw();scrollTo(0,0)}
+ else if(a==="del"&&confirm("حذف الصنف؟")){await db.del("items",id);await load()}
+ }catch(err){toast(err.message);const f=$("lf");if(f){f.classList.remove("shake");void f.offsetWidth;f.classList.add("shake")}}});
+addEventListener("hashchange",draw);
+if(au)au.onAuthStateChanged(u=>{S.user=u?{id:u.uid,email:u.email,name:u.displayName||u.email}:null;load()});
+setTimeout(()=>$("splash").classList.add("off"),2400);load();
+</script></body></html>
