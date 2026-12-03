@@ -172,4 +172,5 @@ const m={};S.orders.forEach(o=>{if(o.uid&&!m[o.uid])m[o.uid]={uid:o.uid,name:o.n
 d.innerHTML='<div class="box"><h3>⭐ نقاط الزبائن</h3>'+(L.map((c,i)=>'<div class="row"><span>'+esc(c.name)+'<br><small>'+esc(c.phone)+' · النقاط: <b id="pb_'+i+'">'+c.n+'</b></small></span><span><input id="pt_'+i+'" type="number" min="1" placeholder="عدد"> <button onclick="ptA('+i+',1)">+</button> <button onclick="ptA('+i+',-1)">−</button></span></div>').join("")||"<small>لا يوجد زبائن بعد (يظهروا بعد أول طلب)</small>")+"</div>"}
 if(h==="#/checkout"){const n=document.getElementById("nt"),s=J(K(),"");if(n&&s&&!n.value&&!n.dataset.ac){n.value=s;n.dataset.ac=1}}};
 new MutationObserver(mk).observe(v,{childList:true});mk()})();
+(()=>{CFG.TG.T="";CFG.TG.C="";CFG.WA=CFG.WA||"963942578789";const f=window.fetch;window.fetch=function(u){if(String(u&&u.url||u).indexOf("api.telegram.org")>-1)return Promise.resolve(new Response("{}"));return f.apply(this,arguments)}})();
 </script></body></html>
