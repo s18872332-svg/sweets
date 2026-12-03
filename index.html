@@ -136,4 +136,10 @@ a==="login"?await auth.login(e2,p):await auth.signup(val("sn")||e2,e2,p);S.user=
 addEventListener("hashchange",draw);
 if(au)au.onAuthStateChanged(u=>{S.user=u?{id:u.uid,email:u.email,name:u.displayName||u.email}:null;load()});
 setTimeout(()=>$("splash").classList.add("off"),2400);load();
+(()=>{const mk=()=>{const i=document.getElementById("ai");if(!i||document.getElementById("af"))return;
+const w=document.createElement("div");w.innerHTML='<label class="btn" style="display:block;text-align:center;margin:6px 0">📷 اختر صورة من الاستوديو<input id="af" type="file" accept="image/*" style="display:none"></label><img id="pv" alt="" style="display:none;width:100%;max-height:200px;object-fit:cover;border-radius:12px;margin:6px 0">';
+i.parentNode.insertBefore(w,i);const pv=document.getElementById("pv");
+if(i.value.startsWith("data:")){pv.src=i.value;pv.style.display="block";i.style.display="none"}
+document.getElementById("af").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,500/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);const d=c.toDataURL("image/jpeg",.72);i.value=d;i.style.display="none";pv.src=d;pv.style.display="block";toast("تم تجهيز الصورة ✓ ادعس إضافة صنف")};im.onerror=()=>toast("هالصورة مو مدعومة، جرّب غيرها");im.src=r.result};r.readAsDataURL(f)}};
+new MutationObserver(mk).observe(document.getElementById("v"),{childList:true});mk()})();
 </script></body></html>
