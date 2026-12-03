@@ -173,4 +173,20 @@ d.innerHTML='<div class="box"><h3>⭐ نقاط الزبائن</h3>'+(L.map((c,i)
 if(h==="#/checkout"){const n=document.getElementById("nt"),s=J(K(),"");if(n&&s&&!n.value&&!n.dataset.ac){n.value=s;n.dataset.ac=1}}};
 new MutationObserver(mk).observe(v,{childList:true});mk()})();
 (()=>{CFG.TG.T="";CFG.TG.C="";CFG.WA=CFG.WA||"963942578789";const f=window.fetch;window.fetch=function(u){if(String(u&&u.url||u).indexOf("api.telegram.org")>-1)return Promise.resolve(new Response("{}"));return f.apply(this,arguments)}})();
+(()=>{const N=5,MK="🎁 مكافأة ولاء: ",v=document.getElementById("v"),BF=CFG.FEE,st=document.createElement("style");
+st.textContent="#lp .rw{display:none!important}#lr{background:linear-gradient(135deg,#fff3c4,#f2d27a);border:2px solid #d9ad45;border-radius:14px;padding:12px;margin:8px 0;font-weight:bold;color:#5a1426}#rwb{margin:10px 0;padding:10px;border:2px solid #d9ad45;border-radius:14px;background:#fff8e0}#rwb button{margin:4px 3px}";document.head.appendChild(st);
+if(S.coupon==="__R"){S.coupon="";sv()}
+const mine=()=>S.user?S.orders.filter(o=>o.uid===S.user.id):[],
+av=()=>{const m=mine();return Math.floor(m.filter(o=>o.status==="done").length/N)-m.filter(o=>String(o.note||"").indexOf(MK)>-1&&o.status!=="cancel").length},
+ap=()=>{CFG.FEE=S.rw==="fee"?0:BF;if(S.rw==="pct"){CFG.COUPONS.__R=5;S.coupon="__R"}else{delete CFG.COUPONS.__R;if(S.coupon==="__R")S.coupon=S.c0||""}},
+pick=r=>{if(r==="pct"&&S.rw!=="pct"){S.c0=S.coupon==="__R"?"":S.coupon}S.rw=r;ap();sv();draw()},
+os=db.save;
+db.save=async function(n,o){const ok=n==="orders"&&!o.id&&S.rw&&av()>0&&(S.rw!=="fee"||o.type==="delivery");if(ok)o.note=(o.note?o.note+"\n":"")+MK+(S.rw==="fee"?"توصيل مجاني":"خصم 5%");const r=await os.apply(this,arguments);if(S.rw&&n==="orders"){S.rw="";ap();sv()}return r};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-r]");if(b)pick(b.dataset.r)});
+const mk=()=>{if(!S.user)return;
+if(S.rw&&(av()<1||(S.rw==="fee"&&S.type!=="delivery"))){S.rw="";ap();sv();draw();return}
+const h=location.hash,n=av();
+if(h==="#/checkout"){const bt=v.querySelector('[data-a="order"]');if(n>0&&bt&&!document.getElementById("rwb")){const d=document.createElement("div");d.id="rwb";const o=(r,t)=>'<button class="'+((S.rw||"")===r?"btn":"gh")+'" data-r="'+r+'">'+t+'</button>';d.innerHTML='<b>🎁 عندك مكافأة ولاء، اختر وحدة:</b><br>'+(S.type==="delivery"?o("fee","🚚 توصيل مجاني"):"")+o("pct","٪ خصم 5%"+(S.c0&&S.rw!=="pct"?"":""))+o("","بدون مكافأة")+'<br><small>بتتطبق تلقائياً على الإجمالي. الخصم 5% بيحل مكان كود الخصم.</small>';bt.before(d)}}
+if(h==="#/profile"&&v.querySelector(".box")){let a=document.getElementById("lr");const t=n>0?'🎁 عندك '+n+' مكافأة جاهزة! اختر توصيل مجاني أو خصم 5% عند تأكيد الطلب، بتتطبق تلقائياً.':"";if(t&&!a){const lp=document.getElementById("lp");if(lp){a=document.createElement("div");a.id="lr";lp.after(a)}}if(a){if(!t)a.remove();else if(a.textContent!==t)a.textContent=t}}};
+new MutationObserver(mk).observe(v,{childList:true});setInterval(mk,1500);mk()})();
 </script></body></html>
