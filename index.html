@@ -207,4 +207,23 @@ let d=document.getElementById("ac");if(!d){d=document.createElement("div");d.id=
 let b=document.getElementById("lp");if(!b){b=[...d.querySelectorAll(".box")].find(x=>(x.querySelector("h3")||{}).textContent&&x.querySelector("h3").textContent.indexOf("نقاط الولاء")>-1);if(!b){b=document.createElement("div");b.className="box";d.appendChild(b)}b.id="lp"}
 const h=html();if(b.dataset.h!==h){b.innerHTML=h;b.dataset.h=h}};
 new MutationObserver(mk).observe(v,{childList:true});setInterval(mk,1500);mk()})();
+(()=>{const B=50,MK="🏆 مكافأة 1000 نقطة: ",AM=3000,v=document.getElementById("v"),st=document.createElement("style");
+st.textContent="#lb{background:linear-gradient(135deg,#5a1426,#8a2440);color:#f7e3a1;border-radius:14px;padding:12px;margin:8px 0;font-weight:bold}#rbb{margin:10px 0;padding:10px;border:2px solid #5a1426;border-radius:14px;background:#fff1e0}#rbb button{margin:4px 3px}";document.head.appendChild(st);
+if(S.coupon==="__B"){S.coupon="";sv()}
+const mine=()=>S.user?S.orders.filter(o=>o.uid===S.user.id):[],dn=()=>mine().filter(o=>o.status==="done").length,
+av=()=>Math.floor(dn()/B)-mine().filter(o=>String(o.note||"").indexOf(MK)>-1&&o.status!=="cancel").length,
+ap=()=>{if(S.rb==="pct"){CFG.COUPONS.__B=30;S.coupon="__B"}else{delete CFG.COUPONS.__B;if(S.coupon==="__B")S.coupon=S.c1||""}},
+pick=r=>{if(S.rw){const t=document.createElement("button");t.dataset.r="";document.body.appendChild(t);t.click();t.remove()}
+if(r==="pct"&&S.rb!=="pct")S.c1=S.coupon==="__B"?"":S.coupon;S.rb=r;ap();sv();draw()},
+os=db.save;
+db.save=async function(n,o){const ok=n==="orders"&&!o.id&&S.rb&&av()>0;if(ok){o.note=(o.note?o.note+"\n":"")+MK+(S.rb==="pct"?"خصم 30%":"خصم "+AM+" "+CFG.CUR);if(S.rb==="amt")o.total=Math.max(0,o.total-AM)}const r=await os.apply(this,arguments);if(S.rb&&n==="orders"){S.rb="";ap();sv()}return r};
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-r]");if(t&&S.rb){S.rb="";ap()}const b=e.target.closest&&e.target.closest("[data-b]");if(b)pick(b.dataset.b)},true);
+const mk=()=>{if(!S.user)return;if(S.rb&&av()<1){S.rb="";ap();sv();draw();return}
+const h=location.hash,n=av();
+if(h==="#/checkout"){const bt=v.querySelector('[data-a="order"]');if(n>0&&bt&&!document.getElementById("rbb")){const d=document.createElement("div");d.id="rbb";const o=(r,t)=>'<button class="'+((S.rb||"")===r?"btn":"gh")+'" data-b="'+r+'">'+t+'</button>';d.innerHTML='<b>🏆 وصلت 1000 نقطة! اختر مكافأتك الكبرى:</b><br>'+o("pct","٪ خصم 30%")+o("amt","💰 خصم "+AM+" "+CFG.CUR)+o("","بدون")+'<br><small>بتتطبق تلقائياً على الإجمالي. الخصم 30% بيحل مكان كود الخصم.</small>';bt.before(d)}
+let x=document.getElementById("rbr");const tr=[...v.querySelectorAll(".row")].find(r=>r.querySelector("b")&&r.textContent.indexOf("الإجمالي")>-1);
+if(S.rb==="amt"&&tr){const nt=fmt(Math.max(0,calc().total-AM));if(!x){x=document.createElement("div");x.id="rbr";x.className="row";tr.before(x)}const t='<span>🏆 خصم المكافأة</span><span>-'+fmt(Math.min(AM,calc().total))+'</span>';if(x.innerHTML!==t)x.innerHTML=t;const bb=tr.querySelectorAll("b")[1];if(bb&&bb.textContent!==nt)bb.textContent=nt}else if(x)x.remove()}
+if(h==="#/profile"&&v.querySelector(".box")){let a=document.getElementById("lb");const m=B-dn()%B,t=n>0?"🏆 وصلت 1000 نقطة! اختر عند تأكيد الطلب: خصم 30% أو "+AM+" "+CFG.CUR+"، بتتطبق تلقائياً.":"🏆 المكافأة الكبرى عند 1000 نقطة ("+B+" طلب): خصم 30% أو "+AM+" "+CFG.CUR+". باقي "+m+" طلب.";
+if(!a){const lp=document.getElementById("lr")||document.getElementById("lp");if(lp){a=document.createElement("div");a.id="lb";lp.after(a)}}if(a&&a.textContent!==t)a.textContent=t}};
+new MutationObserver(mk).observe(v,{childList:true});setInterval(mk,1500);mk()})();
 </script></body></html>
