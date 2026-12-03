@@ -303,4 +303,19 @@ v.querySelectorAll('.card a[href^="#/item/"]').forEach(a=>{const it=S.items.find
 if(h.indexOf("#/item/")===0){const it=S.items.find(x=>x.id===h.slice(7)),h2=v.querySelector(".box h2");if(it&&h2)put(h2.parentNode,it.badge," in");if(it&&h2&&it.badge){const x=h2.parentNode.querySelector(":scope>.bdg");if(x&&x.nextSibling!==h2)h2.before(x)}}
 if(h==="#/admin"&&isAdm())v.querySelectorAll('[data-a="del"]').forEach(d=>{const it=S.items.find(x=>x.id===d.dataset.id);if(!it)return;const sp=d.parentNode;let p=sp.querySelector("[data-bg]");if(!p){p=document.createElement("button");p.className="gh";p.dataset.bg=it.id;sp.prepend(p);if(sp.parentNode)sp.parentNode.classList.add("ar")}const t=it.badge&&BG[it.badge]?BG[it.badge][0]:"🏷️ شارة";if(p.textContent!==t)p.textContent=t})};
 new MutationObserver(mk).observe(v,{childList:true});setInterval(mk,1500);mk()})();
+(()=>{const v=document.getElementById("v"),st=document.createElement("style");let AS=null;
+st.textContent=".hx{display:none!important}#adh h2{margin:6px 0 12px}#adh .g{display:grid;grid-template-columns:1fr 1fr;gap:12px}#adh .hb{display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 8px;border-radius:18px;border:2px solid #c9a97a;background:linear-gradient(135deg,#f5e6cc,#e8d0a8);color:#5a3a1a;font-weight:bold;font-size:16px;box-shadow:0 4px 12px #8a6a3a30}#adh .hb small{color:#5a3a1a;opacity:.8;font-size:12px;font-weight:normal}#adh .hb i{font-style:normal;font-size:30px}#adb{margin:6px 0 10px}";document.head.appendChild(st);
+const C={stt:"stats",sh:"shop",fe:"fee",cpc:"cpn"},
+B=()=>{const n=S.orders.filter(o=>o.status==="new").length,has=i=>!!document.getElementById(i),a=[["items","📦","الأصناف",S.items.length+" صنف"],["ord","🧾","الطلبات",n?n+" جديد":"ما في جديد"]];
+if(has("stt"))a.push(["stats","📊","الإحصائيات",""]);if(has("sh"))a.push(["shop","🏪","إعدادات المحل","فتح / إغلاق، حد أدنى، رسالة"]);if(has("fe"))a.push(["fee","🚚","رسوم التوصيل",""]);if(has("cpc"))a.push(["cpn","🏷️","أكواد الخصم",""]);return a},
+T={items:"📦 الأصناف",ord:"🧾 الطلبات",stats:"📊 الإحصائيات",shop:"🏪 إعدادات المحل",fee:"🚚 رسوم التوصيل",cpn:"🏷️ أكواد الخصم"},
+mk=()=>{if(location.hash!=="#/admin"||!isAdm())return;
+let h=document.getElementById("adh");if(!h){h=document.createElement("div");h.id="adh";v.prepend(h)}
+const t='<h2>⚙️ لوحة المدير</h2><div class="g">'+B().map(x=>'<button class="hb" data-ah="'+x[0]+'"><i>'+x[1]+'</i>'+x[2]+(x[3]?'<small>'+x[3]+'</small>':"")+'</button>').join("")+'</div>';if(h.dataset.h!==t){h.innerHTML=t;h.dataset.h=t}
+let b=document.getElementById("adb");if(!b){b=document.createElement("div");b.id="adb";h.after(b)}
+const bt='<button class="gh" data-ah="">→ رجوع للوحة المدير</button> <b>'+(T[AS]||"")+'</b>';if(b.dataset.h!==bt){b.innerHTML=bt;b.dataset.h=bt}
+[...v.children].forEach(c=>{let s;const id=c.id;if(id==="adh")s=AS===null;else if(id==="adb")s=AS!==null;else if(C[id])s=AS===C[id];else if(c.tagName==="H2")s=false;else if(c.querySelector&&c.querySelector('[data-a="tab"]'))s=false;else s=(AS==="items"&&S.tab==="items")||(AS==="ord"&&S.tab==="ord");c.classList.toggle("hx",!s)})};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-ah]");if(!b)return;const s=b.dataset.ah||null,w=s==="ord"?"ord":"items";AS=s;if(s&&S.tab!==w){S.tab=w;draw();window.scrollTo(0,0);return}mk();const d=document.getElementById("cpd");if(s==="cpn"&&d)d.open=true;window.scrollTo(0,0)});
+addEventListener("hashchange",()=>{AS=null});
+new MutationObserver(mk).observe(v,{childList:true});setInterval(mk,1500);mk()})();
 </script></body></html>
