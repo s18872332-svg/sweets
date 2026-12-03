@@ -198,4 +198,13 @@ const st=document.createElement("style");st.textContent="#fe{margin:10px 0}#fe i
 document.addEventListener("click",async e=>{if(!(e.target.id==="fes"))return;const n=Number((document.getElementById("fei").value||"").replace(/[^0-9.]/g,""));if(!(n>=0)||n>10000000)return toast("رقم غير صحيح");try{await ref().set({fee:n});F=n;localStorage.setItem("shopfee",n);toast("تم حفظ رسوم التوصيل ✓")}catch(x){toast("ما انحفظ: "+(x.code||x.message))}});
 const mk=()=>{if(location.hash!=="#/admin"||!isAdm()||document.getElementById("fe"))return;const h=v.querySelector("h2");if(!h)return;const d=document.createElement("div");d.id="fe";d.className="box";d.innerHTML='<h3>🚚 رسوم التوصيل</h3><input id="fei" type="number" min="0" inputmode="numeric" value="'+F+'" placeholder="الرسوم ('+CFG.CUR+')"><button class="btn w" id="fes">حفظ الرسوم</button><small>0 = توصيل مجاني. بتنطبق على كل الزبائن.</small>';h.after(d)};
 new MutationObserver(mk).observe(v,{childList:true});setInterval(mk,1500);mk()})();
+(()=>{const PO=20,N=5,v=document.getElementById("v"),st=document.createElement("style");
+st.textContent="#pa{display:none!important}#lp .bar{height:12px;border-radius:7px;background:#eadcb8;overflow:hidden;margin:10px 0}#lp .bar i{display:block;height:100%;background:linear-gradient(90deg,#d9ad45,#f2d27a);transition:width .5s}#lp .rw{background:linear-gradient(135deg,#fff3c4,#f2d27a);border:2px solid #d9ad45;border-radius:14px;padding:10px;margin:8px 0;font-weight:bold;color:#5a1426}";document.head.appendChild(st);
+const dn=()=>S.orders.filter(o=>o.uid===S.user.id&&o.status==="done").length,
+html=()=>{const n=dn(),r=n%N;return'<h3>⭐ نقاط الولاء</h3><b style="font-size:26px;color:#9a7a12">'+n*PO+' نقطة</b><div class="bar"><i style="width:'+(n&&!r?100:r*100/N)+'%"></i></div><small>كل طلب مستلم = '+PO+' نقطة. كل '+N+' طلبات ('+N*PO+' نقطة) تحصل على مكافأة: توصيل مجاني أو خصم 5%.'+(n&&!r?"":" باقي "+(N-r)+" طلبات للمكافأة.")+'</small>'+(n&&!r?'<div class="rw">🎁 مبروك! عندك مكافأة: توصيل مجاني أو خصم 5%. اطلبها عبر واتساب.</div>':"")},
+mk=()=>{if(!S.user)return;if(location.hash!=="#/profile"||!v.querySelector(".box"))return;
+let d=document.getElementById("ac");if(!d){d=document.createElement("div");d.id="ac";v.querySelector(".box").after(d)}
+let b=document.getElementById("lp");if(!b){b=[...d.querySelectorAll(".box")].find(x=>(x.querySelector("h3")||{}).textContent&&x.querySelector("h3").textContent.indexOf("نقاط الولاء")>-1);if(!b){b=document.createElement("div");b.className="box";d.appendChild(b)}b.id="lp"}
+const h=html();if(b.dataset.h!==h){b.innerHTML=h;b.dataset.h=h}};
+new MutationObserver(mk).observe(v,{childList:true});setInterval(mk,1500);mk()})();
 </script></body></html>
