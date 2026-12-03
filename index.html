@@ -189,4 +189,13 @@ const h=location.hash,n=av();
 if(h==="#/checkout"){const bt=v.querySelector('[data-a="order"]');if(n>0&&bt&&!document.getElementById("rwb")){const d=document.createElement("div");d.id="rwb";const o=(r,t)=>'<button class="'+((S.rw||"")===r?"btn":"gh")+'" data-r="'+r+'">'+t+'</button>';d.innerHTML='<b>🎁 عندك مكافأة ولاء، اختر وحدة:</b><br>'+(S.type==="delivery"?o("fee","🚚 توصيل مجاني"):"")+o("pct","٪ خصم 5%"+(S.c0&&S.rw!=="pct"?"":""))+o("","بدون مكافأة")+'<br><small>بتتطبق تلقائياً على الإجمالي. الخصم 5% بيحل مكان كود الخصم.</small>';bt.before(d)}}
 if(h==="#/profile"&&v.querySelector(".box")){let a=document.getElementById("lr");const t=n>0?'🎁 عندك '+n+' مكافأة جاهزة! اختر توصيل مجاني أو خصم 5% عند تأكيد الطلب، بتتطبق تلقائياً.':"";if(t&&!a){const lp=document.getElementById("lp");if(lp){a=document.createElement("div");a.id="lr";lp.after(a)}}if(a){if(!t)a.remove();else if(a.textContent!==t)a.textContent=t}}};
 new MutationObserver(mk).observe(v,{childList:true});setInterval(mk,1500);mk()})();
+(()=>{const v=document.getElementById("v");let F=Number(localStorage.getItem("shopfee"))||0;
+Object.defineProperty(CFG,"FEE",{configurable:true,get(){return S.rw==="fee"?0:F},set(x){}});
+const ref=()=>fb.collection("settings").doc("shop");
+const ld=async()=>{try{if(!fb)return;const d=await ref().get();if(d.exists){const f=Number(d.data().fee);if(f>=0&&f!==F){F=f;localStorage.setItem("shopfee",f);const h=location.hash;if(h==="#/cart"||h==="#/checkout"||h==="#/admin")draw()}}}catch(e){}};
+ld();setInterval(ld,60000);
+const st=document.createElement("style");st.textContent="#fe{margin:10px 0}#fe input{width:100%;box-sizing:border-box;margin:6px 0}";document.head.appendChild(st);
+document.addEventListener("click",async e=>{if(!(e.target.id==="fes"))return;const n=Number((document.getElementById("fei").value||"").replace(/[^0-9.]/g,""));if(!(n>=0)||n>10000000)return toast("رقم غير صحيح");try{await ref().set({fee:n});F=n;localStorage.setItem("shopfee",n);toast("تم حفظ رسوم التوصيل ✓")}catch(x){toast("ما انحفظ: "+(x.code||x.message))}});
+const mk=()=>{if(location.hash!=="#/admin"||!isAdm()||document.getElementById("fe"))return;const h=v.querySelector("h2");if(!h)return;const d=document.createElement("div");d.id="fe";d.className="box";d.innerHTML='<h3>🚚 رسوم التوصيل</h3><input id="fei" type="number" min="0" inputmode="numeric" value="'+F+'" placeholder="الرسوم ('+CFG.CUR+')"><button class="btn w" id="fes">حفظ الرسوم</button><small>0 = توصيل مجاني. بتنطبق على كل الزبائن.</small>';h.after(d)};
+new MutationObserver(mk).observe(v,{childList:true});setInterval(mk,1500);mk()})();
 </script></body></html>
