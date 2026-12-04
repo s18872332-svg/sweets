@@ -345,4 +345,18 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 const os=db.save;
 db.save=async function(n,o){let ids=[];if(n==="orders"&&!o.id){const L=lines();if(L.length===o.items.length){L.forEach((l,i)=>{const t=String(S.nts[l.i.id]||"").replace(/\s+/g," ").trim().slice(0,60);if(t)o.items[i].n=o.items[i].n+" ("+t+")"});ids=L.map(l=>l.i.id)}}const r=await os.apply(this,arguments);if(ids.length){ids.forEach(k=>delete S.nts[k]);sv2()}return r};
 new MutationObserver(mk).observe(v,{childList:true});setInterval(mk,1500);mk()})();
+(()=>{const v=document.getElementById("v"),st=document.createElement("style");
+st.textContent=".rvx{margin:8px 0 0}.rvs{margin:4px 0}.sx{font-size:30px;color:#d4af37;cursor:pointer;padding:0 3px}.stv{color:#d4af37;letter-spacing:2px}#rvh .rc{padding:10px 0;border-bottom:1px dashed #dcc597}#rvh .rc small{color:#7a4a3a}";document.head.appendChild(st);
+S.rv=[];S.rvd={};let bz=0;
+const stars=n=>"★".repeat(n)+"☆".repeat(5-n),
+ld=async()=>{if(bz)return;bz=1;try{S.rv=(await db.list("reviews")).sort((a,b)=>(b.ts||0)-(a.ts||0))}catch(e){S.rv=[]}S.rvT=Date.now();bz=0;mk()},
+rvd=id=>S.rvd[id]||(S.rvd[id]={s:0,t:""}),
+mk=()=>{const h=location.hash;if(h==="#/home"||h==="#/"||h===""||h==="#/orders"){if(!S.rvT||Date.now()-S.rvT>120000){S.rvT=Date.now();ld()}}
+if((h==="#/home"||h==="#/"||h==="")&&S.rv.length&&v.querySelector(".hero")){let d=document.getElementById("rvh");if(!d){d=document.createElement("div");d.id="rvh";d.className="box";v.appendChild(d)}const av=S.rv.reduce((s,r)=>s+(r.stars||0),0)/S.rv.length,x='<b>⭐ آراء زبائننا</b> <span class="stv">'+stars(Math.round(av))+'</span> <b>'+av.toFixed(1)+'</b> <small>('+S.rv.length+' تقييم)</small>'+S.rv.slice(0,5).map(r=>'<div class="rc"><b>'+esc(r.name||"زبون")+'</b> <span class="stv">'+stars(r.stars||0)+'</span>'+(r.text?'<br><small>'+esc(r.text)+'</small>':"")+'</div>').join("");if(d._h!==x){d._h=x;d.innerHTML=x}}
+if(h==="#/orders"&&S.user){v.querySelectorAll(".box").forEach(bx=>{const b=bx.querySelector(".row b");if(!b)return;const k=b.textContent.replace("#","").trim(),o=S.orders.find(x=>x.uid===S.user.id&&x.id.slice(-5)===k);if(!o||o.status!=="done")return;let z=bx.querySelector(".rvz");if(!z){z=document.createElement("div");z.className="rvz";bx.appendChild(z)}const r=S.rv.find(x=>x.oid===o.id||x.id===o.id),d=rvd(o.id);let x;if(r)x='<div class="rvx">تقييمك: <span class="stv">'+stars(r.stars)+'</span>'+(r.text?'<br><small>'+esc(r.text)+'</small>':"")+'</div>';else x='<div class="rvx"><b>كيف كان طلبك؟</b><div class="rvs">'+[1,2,3,4,5].map(n=>'<span class="sx" data-s="'+n+'" data-o="'+esc(o.id)+'">'+(n<=d.s?"★":"☆")+'</span>').join("")+'</div><input class="rt" maxlength="200" placeholder="رأيك بجملة (اختياري)" data-o="'+esc(o.id)+'" value="'+esc(d.t)+'"><button class="btn w" data-rs="'+esc(o.id)+'">إرسال التقييم</button></div>';if(z._h!==x){z._h=x;z.innerHTML=x}})}};
+document.addEventListener("input",e=>{const t=e.target;if(t.classList&&t.classList.contains("rt"))rvd(t.dataset.o).t=t.value.slice(0,200)});
+document.addEventListener("click",async e=>{const s=e.target.closest&&e.target.closest(".sx");if(s){rvd(s.dataset.o).s=Number(s.dataset.s);mk();return}
+const b=e.target.closest&&e.target.closest("[data-rs]");if(!b)return;const id=b.dataset.rs,d=rvd(id);if(!d.s)return toast("اختر عدد النجوم");
+try{const r={id,uid:S.user.id,name:String(S.user.name||"").trim().split(" ")[0].slice(0,40)||"زبون",oid:id,stars:d.s,text:d.t.trim().slice(0,200),ts:Date.now()};await db.save("reviews",r);S.rv.unshift(r);toast("شكراً لتقييمك ⭐");mk()}catch(err){toast("ما انحفظ التقييم: تحتاج تحديث قواعد فايربيس")}});
+new MutationObserver(mk).observe(v,{childList:true});setInterval(mk,1500);mk()})();
 </script></body></html>
