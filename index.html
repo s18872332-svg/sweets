@@ -672,4 +672,17 @@ const o=(i,t)=>'<button class="'+((S.wz?S.wz.id:"")===i?"btn":"gh")+'" data-wz="
 const h='<b>🎡 عندك جائزة من عجلة الحظ، اختر وحدة:</b><br>'+L.map(e=>o(e.id,W.L[e.p])).join("")+o("","بدون")+'<br><small>جائزة وحدة بكل طلب. الخصم بيحل مكان كود الخصم.</small>';
 if(!d){d=document.createElement("div");d.id="wzb";bt.before(d)}if(d.dataset.h!==h){d.innerHTML=h;d.dataset.h=h}};
 new MutationObserver(mk).observe(v,{childList:true});setInterval(mk,1500);mk()})();
+(()=>{if(!window._wh||!window._wh||window._w4||/[?&]old=1/.test(location.search))return;window._w4=1;
+const W=window._wh,v=document.getElementById("v"),MK="🎁 مكافأة ولاء: ",rd=()=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/4294967296},
+pk=()=>{let r=rd()*100;for(const[k,n]of[["free",32],["p3",34],["p5",26],["pf",6],["p10",2]]){if((r-=n)<0)return k}return"p3"},
+plan=()=>{const m={};S.orders.forEach(o=>{if(!o.uid)return;const c=m[o.uid]||(m[o.uid]={u:o.uid,n:o.name,d:0,k:0});if(o.status==="done")c.d++;if(o.status!=="cancel"&&String(o.note||"").indexOf(MK)>-1)c.k++});
+return Object.values(m).map(c=>({...c,g:Math.max(0,Math.floor(c.d/5)-c.k),t:Math.floor(c.d/5)})).filter(c=>c.g>0)},
+txt=()=>{const p=plan(),n=p.reduce((s,c)=>s+c.g,0);return p.length?p.length+" زبون عندهم "+n+" مكافأة ولاء قديمة غير مستعملة":"ما في مكافآت قديمة غير مستعملة"};
+document.addEventListener("click",async e=>{if(e.target.id!=="w4b"||!isAdm()||!fb)return;const b=e.target;if(b.dataset.b)return;b.dataset.b=1;let a=0,z=0;
+try{for(const c of plan()){const rf=fb.collection("wheel").doc(c.u),d=await rf.get(),l=d.exists&&Array.isArray(d.data().e)?d.data().e:[],t=Date.now();let ch=0;
+for(let k=c.t-c.g+1;k<=c.t;k++){const id="s"+k*5;if(!l.some(x=>x.id===id)){l.push({id,p:pk(),t,x:t+12096e5});ch++;a++}else z++}
+if(ch)await rf.set({e:l})}toast("🎡 انمنحت "+a+" لفّة"+(z?" (تخطيت "+z+" موجودة)":""))}catch(x){toast("🎡 ما انحفظ: "+(x.code||x.message))}b.dataset.b="";const s=document.getElementById("w4t");if(s)s.textContent=txt()});
+const mk=()=>{if(location.hash!=="#/admin"||!isAdm()||document.getElementById("w4"))return;const h=v.querySelector("h2");if(!h)return;
+const d=document.createElement("div");d.id="w4";d.className="box";d.innerHTML='<h3>🎡 مكافآت ولاء قديمة</h3><small id="w4t"></small><button class="btn w" id="w4b">امنحهم لفّة عجلة</button><small>بتنمنح مرة وحدة، والضغط مرة تانية ما بيكرر.</small>';h.after(d);d.querySelector("#w4t").textContent=txt()};
+new MutationObserver(mk).observe(v,{childList:true});setInterval(mk,1500);mk()})();
 </script></body></html>
