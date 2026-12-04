@@ -552,4 +552,12 @@ let p=0;const fx=()=>{p=0;if(!/#\/orders/.test(location.hash))return;let ch=null
 v.querySelectorAll(":scope>.box").forEach(b=>{const t=b.querySelector(".row b");if(!t||b.querySelector(".stp"))return;const o=(S.orders||[]).find(x=>"#"+x.id.slice(-5)===t.textContent.trim());if(!o)return;const i=L.findIndex(x=>x[0]===o.status);if(pv[o.id]!==undefined&&pv[o.id]!==o.status)ch=o;pv[o.id]=o.status;if(i<0)return;const d=document.createElement("div");d.className="stp";d.innerHTML=L.map((x,k)=>'<div class="'+(k<i?"d":k==i?"n":"")+'">'+x[1]+"</div>").join("");b.querySelector(".row").after(d)});
 if(ch&&!v.querySelector(".ob")){const o=document.createElement("div");o.className="ob";o.textContent="طلبك #"+ch.id.slice(-5)+" صار «"+ST[ch.status]+"»";const h=v.querySelector("h2");h&&h.after(o);setTimeout(()=>o.remove(),7000)}};
 new MutationObserver(()=>{if(!p){p=1;requestAnimationFrame(fx)}}).observe(v,{childList:true});fx()})();
+(()=>{if(window._sp9||/[?&]old=1/.test(location.search))return;window._sp9=1;try{if(sessionStorage.sp9)return;sessionStorage.sp9=1}catch(e){}
+const d=document,s=d.createElement("div");s.id="sp9";s.style.cssText="position:fixed;inset:0;z-index:99999;visibility:visible;background:#f3e4c3 url(IMG-20261204-WA0173.jpg) center/cover no-repeat;transition:transform .7s cubic-bezier(.7,0,.3,1);border-bottom:4px solid #d9b24c";
+let x=0;const end=()=>{if(x)return;x=1;s.style.transform="translateY(-105%)";setTimeout(()=>s.remove(),800)};
+s.onclick=end;const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;let v=null;
+if(!rm){v=d.createElement("video");v.muted=true;v.disableRemotePlayback=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute("playsinline","");v.preload="auto";v.src="VID-20261204-WA0172.mp4";
+v.style.cssText="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s";
+v.onplaying=()=>{v.style.opacity=1;v.playbackRate=1.6};v.onended=end;v.onerror=()=>setTimeout(end,500);s.appendChild(v);const p=v.play();p&&p.catch&&p.catch(()=>{})}
+d.body.appendChild(s);setTimeout(()=>{if(!v||v.style.opacity!="1")end()},rm?1200:3000);setTimeout(end,6500)})();
 </script></body></html>
