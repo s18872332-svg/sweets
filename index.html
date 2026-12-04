@@ -409,4 +409,17 @@ if(a==="open"){await ld();show(true)}else if(a==="back")show(false);
 else if(a==="del"){if(!confirm("حذف هالتقييم؟"))return;try{await db.del("reviews",b.dataset.id);S.rv=(S.rv||[]).filter(r=>r.id!==b.dataset.id);panel();toast("انحذف التقييم ✓")}catch(err){toast("ما انحذف: تحتاج تحديث قواعد فايربيس")}}});
 addEventListener("hashchange",()=>{if(RS)show(false)});
 new MutationObserver(mk).observe(v,{childList:true,subtree:true});setInterval(mk,1500);mk()})();
- </script></body></html>
+(()=>{const o=document.getElementById("rf2");if(o)o.remove();const P=3,v=document.getElementById("v"),st=document.createElement("style");st.id="rf2";
+st.textContent="#rgb{margin:10px 0}#rgb small{display:block;margin:4px 0}#rgb input{width:100%;box-sizing:border-box;margin:6px 0}";document.head.appendChild(st);
+const first=()=>!!S.user&&S.orders.filter(o=>o.uid===S.user.id).length===0,
+getRef=async c=>{if(fb){const d=await fb.collection("refs").doc(c).get();return d.exists?d.data():null}return J("db_refs",[]).find(x=>x.id===c)||null},
+mk=()=>{if(location.hash!=="#/cart"||!S.user)return;const cp=document.getElementById("cp");if(!cp)return;const row=cp.parentNode;let x="";
+if(S.coupon==="__F"&&S.ref)x='✅ خصم الإحالة '+P+'% مفعّل (كود '+esc(S.ref.code)+') <button class="gh" data-rg="x">إلغاء</button>';
+else if(S.coupon==="__G")x='✅ مكافأة الإحالة '+P+'% مفعّلة <button class="gh" data-rg="x">إلغاء</button>';
+else if(first())x='<b>🤝 عندك كود صديق؟</b><input id="rgi" maxlength="8" placeholder="اكتب كود صديقك"><button class="gh" data-rg="ap">طبّق</button><small>خصم '+P+'% على أول طلب</small>';
+let d=document.getElementById("rgb");if(!x){if(d)d.remove();return}if(!d){d=document.createElement("div");d.id="rgb";d.className="box"}if(row.nextElementSibling!==d)row.after(d);if(d._h!==x){d._h=x;d.innerHTML=x}};
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-rg]");if(!b||!S.user)return;const a=b.dataset.rg;
+try{if(a==="ap"){const c=((document.getElementById("rgi")||{}).value||"").trim().toUpperCase();if(!c)return toast("اكتب الكود");if(!first())return toast("الكود للطلب الأول فقط");const r=await getRef(c);if(!r)return toast("الكود غير صحيح");if(r.uid===S.user.id)return toast("ما بتقدر تستخدم كودك");S.ref={code:c,uid:r.uid};CFG.COUPONS.__F=P;S.coupon="__F";sv();toast("تم تفعيل خصم "+P+"% ✓");draw()}
+else if(a==="x"){S.ref=null;delete CFG.COUPONS.__F;delete CFG.COUPONS.__G;S.coupon="";sv();draw()}}catch(err){toast("صار خطأ، جرّب مرة تانية")}});
+new MutationObserver(mk).observe(v,{childList:true});setInterval(mk,1500);mk()})();
+</script></body></html>
