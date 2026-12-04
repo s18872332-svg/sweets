@@ -459,4 +459,7 @@ v.querySelectorAll(".grid").forEach(e=>{if(e.parentNode!==r&&e.style.display!=="
 document.addEventListener("input",e=>{if(e.target.id==="hq"){e.stopPropagation();S.hq=e.target.value;home()}},true);
 const mk=()=>{nav();home()};
 new MutationObserver(mk).observe(tb,{childList:true,subtree:true});new MutationObserver(mk).observe(v,{childList:true,subtree:true});addEventListener("hashchange",()=>setTimeout(mk,50));setInterval(mk,1500);mk()})();
+(()=>{if(window._nv)return;window._nv=1;const v=document.getElementById("v");if(!v)return;const o=document.getElementById("nvs");if(o)o.remove();const s=document.createElement("style");s.id="nvs";s.textContent="#v h2{display:block!important;width:max-content;max-width:90%;margin:14px 16px 14px auto!important;text-align:center;font-size:26px!important;font-weight:900!important;color:#5a0f26!important;background:linear-gradient(180deg,#fffaf0,#f7e9cc)!important;border:2px solid #d9ad45!important;border-radius:22px;padding:6px 26px!important;box-shadow:0 0 0 3px #fff8e8,0 5px 14px #4a0a1e30}#v h2:before,#v h2:after{display:none!important}";document.head.appendChild(s);
+const re=/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,fx=()=>v.querySelectorAll("h2").forEach(h=>{if(h.children.length)return;const t=h.textContent;if(re.test(t)){re.lastIndex=0;h.textContent=t.replace(re,"").trim()}re.lastIndex=0});
+new MutationObserver(fx).observe(v,{childList:true,subtree:true});fx()})();
 </script></body></html>
