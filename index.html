@@ -541,4 +541,15 @@ w:'<path d="M21 12a8 8 0 01-11.6 7.1L4 20l1.1-4.6A8 8 0 1121 12z"/><path d="M8.5
 const st=document.createElement("style");st.textContent="#tl i{display:flex!important;align-items:center;justify-content:center;border-radius:14px!important;width:46px!important;height:46px!important;line-height:0!important}#tl i svg{width:26px;height:26px;fill:none;stroke:#6b1631;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}";document.head.appendChild(st);
 let p=0;const fx=()=>{p=0;v.querySelectorAll("#tl button").forEach(b=>{const i=b.querySelector("i");if(i&&!i.firstElementChild&&S[b.dataset.t])i.innerHTML='<svg viewBox="0 0 24 24">'+S[b.dataset.t]+"</svg>"})};
 new MutationObserver(()=>{if(!p){p=1;requestAnimationFrame(fx)}}).observe(v,{childList:true});fx()})();
+(()=>{if(window._cs1)return;window._cs1=1;const v=document.getElementById("v"),L=[["new","جديد"],["prep","قيد التحضير"],["way","بالطريق"],["done","تم التسليم"]],pv={};
+const st=document.createElement("style");st.textContent=`.stp{display:flex;margin:14px 0 6px}.stp>div{flex:1;text-align:center;font-size:11px;font-weight:700;position:relative;color:#a99673}
+.stp>div:before{content:"";display:block;width:26px;height:26px;border-radius:50%;margin:0 auto 5px;background:#eadbb5;border:2px solid #eadbb5;position:relative;z-index:1;color:#fff;line-height:22px;font-size:14px}
+.stp>div:after{content:"";position:absolute;top:12px;left:50%;width:100%;height:3px;background:#eadbb5}.stp>div:first-child:after{display:none}
+.stp>div.d{color:#6b1631}.stp>div.d:before{background:#d9b24c;border-color:#d9b24c;content:"✓"}.stp>div.d:after,.stp>div.n:after{background:#d9b24c}
+.stp>div.n{color:#6b1631}.stp>div.n:before{background:#6b1631;border-color:#d9b24c;box-shadow:0 0 0 5px #d9b24c44}
+.ob{background:#6b1631;color:#fff8e8;border-radius:14px;padding:10px 14px;font-size:13px;font-weight:700;margin:0 0 12px;text-align:center}`;document.head.appendChild(st);
+let p=0;const fx=()=>{p=0;if(!/#\/orders/.test(location.hash))return;let ch=null;
+v.querySelectorAll(":scope>.box").forEach(b=>{const t=b.querySelector(".row b");if(!t||b.querySelector(".stp"))return;const o=(S.orders||[]).find(x=>"#"+x.id.slice(-5)===t.textContent.trim());if(!o)return;const i=L.findIndex(x=>x[0]===o.status);if(pv[o.id]!==undefined&&pv[o.id]!==o.status)ch=o;pv[o.id]=o.status;if(i<0)return;const d=document.createElement("div");d.className="stp";d.innerHTML=L.map((x,k)=>'<div class="'+(k<i?"d":k==i?"n":"")+'">'+x[1]+"</div>").join("");b.querySelector(".row").after(d)});
+if(ch&&!v.querySelector(".ob")){const o=document.createElement("div");o.className="ob";o.textContent="طلبك #"+ch.id.slice(-5)+" صار «"+ST[ch.status]+"»";const h=v.querySelector("h2");h&&h.after(o);setTimeout(()=>o.remove(),7000)}};
+new MutationObserver(()=>{if(!p){p=1;requestAnimationFrame(fx)}}).observe(v,{childList:true});fx()})();
 </script></body></html>
