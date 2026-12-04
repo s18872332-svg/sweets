@@ -638,4 +638,17 @@ q("#wg").onclick=function(){if(sp)return;sp=1;this.style.display="none";q("#wc")
 const an=n=>{const u=Math.min(1,(n-t0)/5200);a=fin*(1-Math.pow(1-u,4));if(u<1)return requestAnimationFrame(an);
 localStorage.setItem("ws_"+e.id,"1");q("#wm").innerHTML="🎉 ربحت: "+W.L[e.p]+"<br><small>بتلاقيها عند تأكيد الطلب. صالحة 14 يوم</small>";const b=q("#wc");b.textContent="تمام";b.style.display=""};requestAnimationFrame(an)};
 q("#wc").onclick=()=>{run=0;d.remove();window._wm&&window._wm()}};window._wo=op})();
+(()=>{if(!window._wo||window._w2||/[?&]old=1/.test(location.search))return;window._w2=1;
+const W=window._wh,v=document.getElementById("v"),st=document.createElement("style");
+st.textContent="#wh{background:linear-gradient(135deg,#fff3c4,#f2d27a);border:2px solid #d9ad45;border-radius:14px;padding:12px;margin:8px 0;color:#5a1426;font-weight:bold}";document.head.appendChild(st);
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-wo]");if(b){const x=W.av().find(z=>z.id===b.dataset.wo);x&&window._wo(x)}});
+const mk=async()=>{if(!S.user||location.hash!=="#/profile"||!v.querySelector(".box"))return;await W.get();
+const lp=document.getElementById("lp"),sm=lp&&lp.querySelector("small");if(sm&&sm.textContent.indexOf("توصيل مجاني أو خصم 5%")>-1)sm.textContent=sm.textContent.replace("مكافأة: توصيل مجاني أو خصم 5%","لفّة على عجلة الحظ 🎡");
+let a=document.getElementById("wh");if(!a){const p=document.getElementById("lb")||document.getElementById("lr")||lp;if(!p)return;a=document.createElement("div");a.id="wh";p.after(a)}
+const L=W.av(),u=L.filter(e=>!W.seen(e.id)),s=L.filter(e=>W.seen(e.id)),n=5-S.orders.filter(o=>o.uid===S.user.id&&o.status==="done").length%5;
+let h="🎡 عجلة الحظ: كل 5 طلبات مستلمة = لفّة. باقي "+n+" طلب للفّة الجاية.";
+if(s.length)h="🎁 جوائزك: "+s.map(e=>W.L[e.p]+" (باقي "+Math.max(1,Math.ceil((e.x-Date.now())/864e5))+" يوم)").join("، ")+"<br><small>بتختارها عند تأكيد الطلب.</small><br>"+h;
+if(u.length)h='<b>🎡 عندك لفّة جاهزة على عجلة الحظ!</b><br><button class="btn" data-wo="'+u[0].id+'">لف العجلة</button><br>'+h;
+if(a.dataset.h!==h){a.innerHTML=h;a.dataset.h=h}};
+window._wm=mk;new MutationObserver(mk).observe(v,{childList:true});setInterval(mk,1500);mk()})();
 </script></body></html>
