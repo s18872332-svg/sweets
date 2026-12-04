@@ -484,4 +484,12 @@ upl=()=>{const l=$("ofl");if(!l)return;const pc=Number($("ofp").value),pr=Number
 document.addEventListener("input",e=>{if(e.target.id==="ofp"||e.target.id==="ofd"||e.target.id==="ap")upl()});
 const os=db.save.bind(db);db.save=function(n,o){if(n==="items"&&$("ofp")&&!("badge" in o)&&!("offer" in o)){const pc=Number($("ofp").value),e=new Date($("ofd").value).getTime();if($("ofp").value===""&&!$("ofd").value)o.offer=null;else{if(!(pc>=1&&pc<=90))throw Error("نسبة الخصم من 1 إلى 90");if(!(e>Date.now()))throw Error("حط تاريخ انتهاء بالمستقبل");o.offer={pct:pc,end:e}}}return os.apply(null,arguments)};
 const tk=()=>{form();mk2()};new MutationObserver(tk).observe(v,{childList:true,subtree:true});setInterval(tk,1000);tk()})();
+(()=>{if(window._of||!window._tx)return;window._of=1;const tb=document.getElementById("tb"),X=window._tx,st=document.createElement("style");
+st.textContent=".tabs .ci{width:52px!important}.tabs a.on .ci{width:66px!important;height:66px!important;transform:translateY(-18px)!important}.tabs .ci em{font-size:10.5px!important;white-space:nowrap}.od{position:absolute;top:2px;right:6px;width:10px;height:10px;border-radius:50%;background:#e11d2e;box-shadow:0 0 0 2px #fff8e8}.tabs a.on .od{top:6px;right:10px}";document.head.appendChild(st);
+const TG='<path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8z"/><circle cx="7.5" cy="7.5" r="1.3"/>',
+any=()=>S.items.some(X.act);
+V.offers=()=>{const a=S.items.filter(X.act);return"<h2>عروض</h2>"+(a.length?list(a):"<div class='box' style='text-align:center;padding:30px 10px'>ما في عروض هلق<br><small>رجع شوف قريباً</small></div>")};
+const d0=draw;draw=function(){d0.apply(this,arguments);const c=tb.querySelector('a[href="#/cart"]');if(c&&!tb.querySelector(".ofr")){const o=document.createElement("a");o.className="ofr";o.href="#/offers";o.innerHTML="<span>🏷️</span>عروض";c.before(o)}};
+const fix=()=>{const o=tb.querySelector(".ofr");if(!o)return;const s=o.querySelectorAll("svg")[1];if(s&&!s.firstChild)s.innerHTML=TG;const on=location.hash==="#/offers";if(o.classList.contains("on")!==on)o.classList.toggle("on",on);const d=o.querySelector(".od"),k=o.querySelector(".ci"),a=any();if(k&&a&&!d){const i=document.createElement("i");i.className="od";k.appendChild(i)}else if(!a&&d)d.remove()};
+addEventListener("hashchange",()=>draw());setInterval(fix,500);draw()})();
 </script></body></html>
