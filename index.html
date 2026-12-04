@@ -433,4 +433,20 @@ poll=async()=>{if(!S.user||location.hash!=="#/orders"||document.hidden)return;tr
 go2=()=>{try{un=fb.collection("orders").where("uid","==",uid).onSnapshot(sn=>{const a=sn.docs.map(d=>({...d.data(),id:d.id})),sg=x=>x.map(o=>o.id+o.status).sort().join();a.forEach(o=>{if(ini&&prev[o.id]!==undefined&&prev[o.id]!==o.status)toast("📦 طلبك #"+o.id.slice(-5)+": "+(ST[o.status]||o.status))});const ch=sg(a)!==sg(S.orders);prev={};a.forEach(o=>prev[o.id]=o.status);ini=1;S.orders=a;if(ch&&location.hash==="#/orders")draw()},()=>{if(!pt)pt=setInterval(poll,60000)})}catch(e){if(!pt)pt=setInterval(poll,60000)}},
 mk=()=>{if(!fb)return;if(!S.user||isAdm()){if(uid)stop();return}if(uid!==S.user.id){stop();uid=S.user.id;go2()}};
 setInterval(mk,1500);mk()})();
+(()=>{if(window._wt)return;window._wt=1;const v=document.getElementById("v"),st=document.createElement("style");
+st.textContent=".wg{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}.wg button{border:0;padding:7px 12px;border-radius:14px;font:inherit;font-size:13px;font-weight:bold;background:#f1e2c3;color:#5a1a2a;cursor:pointer;box-shadow:2px 2px 6px #c9a97a66}.wg button.on{background:#6b1427;color:#f3d88a}.wsm{font-size:12px;color:#7a4a3a;font-weight:normal}";document.head.appendChild(st);
+const WS=[250,500,750,1000],LB={250:"250 غ",500:"500 غ",750:"750 غ",1000:"1 كغ"},vk=(id,w)=>id+"~"+w,
+virt=(it,w)=>Object.assign({},it,{id:vk(it.id,w),name:it.name+" ("+LB[w]+")",price:Math.round(it.price*w/1000),bid:it.id,w:w}),
+patch=a=>{if(a&&!a._wt){const f=a.find;Object.defineProperty(a,"_wt",{value:1,enumerable:false});Object.defineProperty(a,"find",{value:function(p){const r=f.call(this,p);if(r)return r;for(const it of this)for(const w of WS){const x=virt(it,w);if(p(x))return x}},enumerable:false,writable:true,configurable:true})}return a};
+let _it=patch(S.items);Object.defineProperty(S,"items",{get:()=>_it,set:x=>{_it=patch(x)},configurable:true,enumerable:true});
+S.wsel=S.wsel||{};
+const real=id=>Array.prototype.find.call(S.items,x=>x.id===id),
+mig=()=>{let c=0;Object.keys(S.cart).forEach(k=>{if(k.indexOf("~")<0&&S.cart[k]>0){const n=vk(k,1000);S.cart[n]=(S.cart[n]||0)+S.cart[k];delete S.cart[k];c=1}});if(c)sv()},
+chips=(id,sel)=>WS.map(w=>'<button data-wi="'+esc(id)+'" data-w="'+w+'" class="'+(w===sel?"on":"")+'">'+LB[w]+'</button>').join(""),
+setc=(host,id,sel,after)=>{let g=host.querySelector(".wg");const x=chips(id,sel);if(!g){g=document.createElement("div");g.className="wg";after.after(g)}if(g._h!==x){g._h=x;g.innerHTML=x}},
+mk=()=>{mig();
+v.querySelectorAll(".card").forEach(c=>{const a=c.querySelector('[data-a="add"]');if(!a)return;const id=a.dataset.base||(a.dataset.base=a.dataset.id),it=real(id),pr=c.querySelector(".pr");if(!it||!pr)return;const sel=S.wsel[id]||500,k=vk(id,sel);if(a.dataset.id!==k)a.dataset.id=k;const x=fmt(Math.round(it.price*sel/1000))+' <span class="wsm">لـ '+LB[sel]+'</span>';if(pr._h!==x){pr._h=x;pr.innerHTML=x}setc(c.querySelector(".b")||c,id,sel,pr)});
+const h=location.hash;if(h.indexOf("#/item/")===0){const id=h.slice(7),it=real(id),bx=v.querySelector(".box"),p3=bx&&bx.querySelector("h3");if(it&&p3){const sel=S.wsel[id]||500,k=vk(id,sel);bx.querySelectorAll('[data-a="add"],[data-a="dec"]').forEach(b=>{if(b.dataset.id!==k)b.dataset.id=k});const q=bx.querySelector(".q b");if(q&&q.textContent!==String(S.cart[k]||0))q.textContent=S.cart[k]||0;const x=fmt(Math.round(it.price*sel/1000))+' <span class="wsm">لـ '+LB[sel]+' (سعر الكيلو '+fmt(it.price)+')</span>';if(p3._h!==x){p3._h=x;p3.innerHTML=x}let g=bx.querySelector(".wg");const y=chips(id,sel);if(!g){g=document.createElement("div");g.className="wg";p3.before(g)}if(g._h!==y){g._h=y;g.innerHTML=y}}}};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-wi]");if(!b)return;e.stopPropagation();S.wsel[b.dataset.wi]=Number(b.dataset.w);mk()},true);
+new MutationObserver(mk).observe(v,{childList:true,subtree:true});setInterval(mk,1500);mk()})();
 </script></body></html>
