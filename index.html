@@ -359,4 +359,31 @@ document.addEventListener("click",async e=>{const s=e.target.closest&&e.target.c
 const b=e.target.closest&&e.target.closest("[data-rs]");if(!b)return;const id=b.dataset.rs,d=rvd(id);if(!d.s)return toast("اختر عدد النجوم");
 try{const r={id,uid:S.user.id,name:String(S.user.name||"").trim().split(" ")[0].slice(0,40)||"زبون",oid:id,stars:d.s,text:d.t.trim().slice(0,200),ts:Date.now()};await db.save("reviews",r);S.rv.unshift(r);toast("شكراً لتقييمك ⭐");mk()}catch(err){toast("ما انحفظ التقييم: تحتاج تحديث قواعد فايربيس")}});
 new MutationObserver(mk).observe(v,{childList:true});setInterval(mk,1500);mk()})();
-</script></body></html>
+(()=>{const P=3,K1="🤝 إحالة صديق: ",K2="🤝 مكافأة إحالة: ",v=document.getElementById("v"),st=document.createElement("style");
+st.textContent="#rfb,#rfp{margin:10px 0}#rfb small,#rfp small{display:block;margin:4px 0}.rfc{font-size:24px;letter-spacing:4px;font-weight:800}";document.head.appendChild(st);
+if(S.coupon==="__F"||S.coupon==="__G"){S.coupon="";sv()}
+const own=()=>S.user?S.orders.filter(o=>o.uid===S.user.id):[],first=()=>!!S.user&&own().length===0,
+avail=()=>(S.rf||[]).length-own().filter(o=>String(o.note||"").indexOf(K2)>-1&&o.status!=="cancel").length,
+col=n=>fb.collection(n),
+getRef=async c=>{if(fb){const d=await col("refs").doc(c).get();return d.exists?d.data():null}return J("db_refs",[]).find(x=>x.id===c)||null},
+myCode=async()=>{if(fb){const q=await col("refs").where("uid","==",S.user.id).get();return q.docs.length?q.docs[0].id:""}const r=J("db_refs",[]).find(x=>x.uid===S.user.id);return r?r.id:""},
+mkCode=async()=>{const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",nm=String(S.user.name||"").trim().split(" ")[0].slice(0,40)||"زبون";for(let i=0;i<6;i++){let c="";for(let j=0;j<6;j++)c+=A[Math.floor(Math.random()*A.length)];try{if(fb)await col("refs").doc(c).set({uid:S.user.id,name:nm});else{if(J("db_refs",[]).some(x=>x.id===c))continue;await db.save("refs",{id:c,uid:S.user.id,name:nm})}return c}catch(e){}}throw Error("x")},
+loadRf=async()=>{try{if(fb)S.rf=(await col("refrewards").where("ownerUid","==",S.user.id).get()).docs.map(d=>d.id);else S.rf=J("db_refrewards",[]).filter(x=>x.ownerUid===S.user.id).map(x=>x.id)}catch(e){S.rf=[]}mk()},
+rd=()=>{const I=["nm","ph","ad","nt"],o={};I.forEach(i=>{const e=document.getElementById(i);if(e)o[i]=e.value});draw();I.forEach(i=>{const e=document.getElementById(i);if(e&&o[i]!==undefined)e.value=o[i]})},
+clr=()=>{S.ref=null;delete CFG.COUPONS.__F;delete CFG.COUPONS.__G;S.coupon="";sv()},
+grant=async o=>{try{const r=await getRef(o.ref);if(!r)return;const g={ownerUid:r.uid,code:o.ref,ts:Date.now(),by:String(o.name||"").trim().split(" ")[0].slice(0,40)};if(fb)await col("refrewards").doc(o.id).set(g);else await db.save("refrewards",{...g,id:o.id});toast("🤝 انضافت مكافأة إحالة لصاحب الكود")}catch(e){toast("ما انحفظت مكافأة الإحالة: تحتاج تحديث قواعد فايربيس")}},
+mk=()=>{if(!S.user)return;const h=location.hash;
+if(S.coupon==="__F"&&(!S.ref||!first())||S.coupon==="__G"&&avail()<1){clr();if(h==="#/cart"||h==="#/checkout"){rd();return}}else if(S.ref&&S.coupon!=="__F"){S.ref=null;delete CFG.COUPONS.__F}
+if(h==="#/profile"||h==="#/checkout"||h==="#/cart"){if(!S.rfT||Date.now()-S.rfT>60000){S.rfT=Date.now();loadRf()}}
+if(h==="#/cart"){const c=document.getElementById("cp");if(c&&/^__[FG]$/.test(c.value)){c.value="";c.placeholder="خصم الإحالة مفعّل ✓"}}
+if(h==="#/checkout"){const bt=v.querySelector('[data-a="order"]');if(bt){let x="";if(S.coupon==="__F")x='✅ خصم الإحالة '+P+'% مفعّل (كود '+esc(S.ref.code)+') -'+fmt(calc().disc)+' <button class="gh" data-rf="x">إلغاء</button>';else if(S.coupon==="__G")x='✅ مكافأة الإحالة '+P+'% مفعّلة -'+fmt(calc().disc)+' <button class="gh" data-rf="x">إلغاء</button>';else{if(first())x+='<b>🤝 عندك كود صديق؟</b><input id="rfi" maxlength="8" placeholder="الكود"><button class="gh" data-rf="ap">طبّق</button><small>خصم '+P+'% على أول طلب</small>';if(avail()>0)x+='<div><b>🎁 عندك '+avail()+' مكافأة إحالة</b> <button class="gh" data-rf="g">استخدم خصم '+P+'%</button></div>'}let d=document.getElementById("rfb");if(!x){if(d)d.remove()}else{if(!d){d=document.createElement("div");d.id="rfb";bt.before(d)}if(d._h!==x){d._h=x;d.innerHTML=x}}}}
+if(h==="#/profile"&&v.querySelector(".box")){if(S.mcU!==S.user.id){S.mcU=S.user.id;S.mc="";myCode().then(c=>{S.mc=c;mk()}).catch(()=>{})}const c=S.mc||"",n=avail(),x='<b>🤝 ادعُ صديق وخذوا خصم</b><small>صديقك بياخد '+P+'% على أول طلب، وإنت بتاخد '+P+'% على طلبك الجاي لما يوصله طلبه.</small>'+(c?'<div class="row"><span class="rfc">'+esc(c)+'</span><a class="gh" target="_blank" href="https://wa.me/?text='+encodeURIComponent("جرّب حلويات صبحي 🍰 استخدم كودي "+c+" واحصل على خصم "+P+"% على أول طلب: "+location.origin+location.pathname)+'">📲 شارك</a></div>':'<button class="btn w" data-rf="mk">أنشئ كودي</button>')+(n>0?'<div style="margin-top:8px;font-weight:bold">🎁 عندك '+n+' مكافأة إحالة جاهزة</div>':"");let d=document.getElementById("rfp");if(!d){d=document.createElement("div");d.id="rfp";d.className="box";v.querySelector(".box").after(d)}if(d._h!==x){d._h=x;d.innerHTML=x}}};
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-rf]");if(!b||!S.user)return;const a=b.dataset.rf;
+try{if(a==="ap"){const c=((document.getElementById("rfi")||{}).value||"").trim().toUpperCase();if(!c)return toast("اكتب الكود");if(!first())return toast("الكود للطلب الأول فقط");const r=await getRef(c);if(!r)return toast("الكود غير صحيح");if(r.uid===S.user.id)return toast("ما بتقدر تستخدم كودك");S.ref={code:c,uid:r.uid};CFG.COUPONS.__F=P;S.coupon="__F";sv();toast("تم تفعيل خصم "+P+"% ✓")}
+else if(a==="g"){if(avail()<1)return;S.ref=null;CFG.COUPONS.__G=P;S.coupon="__G";sv();toast("تم تفعيل مكافأتك ✓")}
+else if(a==="x")clr();
+else if(a==="mk"){S.mc=await mkCode();toast("هذا كودك ✓")}}catch(err){toast(a==="mk"?"ما انحفظ الكود: تحتاج تحديث قواعد فايربيس":"صار خطأ، جرّب مرة تانية")}if(a==="mk")mk();else if(location.hash==="#/checkout")rd();else mk()});
+const os=db.save;
+db.save=async function(n,o){let u=0;if(n==="orders"&&!o.id){if(S.coupon==="__F"&&S.ref&&first()){o.ref=S.ref.code;o.note=(o.note?o.note+"\n":"")+K1+S.ref.code;u=1}else if(S.coupon==="__G"&&avail()>0){o.note=(o.note?o.note+"\n":"")+K2+P+"%";u=1}}const r=await os.apply(this,arguments);if(u){clr();S.rfT=0}if(n==="orders"&&o.id&&o.status==="done"&&o.ref&&isAdm())await grant(o);return r};
+new MutationObserver(mk).observe(v,{childList:true});setInterval(mk,1500);mk()})();
+ </script></body></html>
