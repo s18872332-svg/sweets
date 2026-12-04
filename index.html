@@ -617,4 +617,25 @@ try{if(n==="orders"&&o.status==="done"&&o.uid&&isAdm()&&fb){const c=S.orders.fil
 if(c>0&&c%5===0){const id="s"+c,rf=fb.collection("wheel").doc(o.uid),d=await rf.get(),e=d.exists&&Array.isArray(d.data().e)?d.data().e:[];
 if(!e.some(x=>x.id===id)){const t=Date.now();e.push({id,p:pk(),t,x:t+12096e5});await rf.set({e});toast("🎡 "+(o.name||"الزبون")+" ربح لفة عجلة")}}}}
 catch(x){toast("🎡 ما انحفظت اللفة: "+(x.code||x.message))}return r}})();
+(()=>{if(!window._wh||window._wo||/[?&]old=1/.test(location.search))return;
+const W=window._wh,H=new Image();H.src="IMG-20261204-WA0186.jpg";
+
+const SG=[["free","توصيل","مجاني","#fffaf0","#6b1631"],["p5","خصم","5%","#6b1631","#f6e6bd"],["p3","خصم","3%","#f0d98c","#4a0b19"],["p10","خصم","10%","#3a0812","#f2cf62"],["pf","بتي فور","250 غ","#8fae52","#2c3b10"]];
+const dr=(c,a,t)=>{const x=c.getContext("2d"),R=270;x.clearRect(0,0,700,700);x.save();x.translate(350,350);
+const g=x.createLinearGradient(-R,-R,R,R);g.addColorStop(0,"#f6e27a");g.addColorStop(.5,"#c9962c");g.addColorStop(1,"#f0d070");x.beginPath();x.arc(0,0,R+26,0,7);x.fillStyle=g;x.fill();
+x.save();x.rotate(a*Math.PI/180);x.direction="rtl";x.textAlign="center";x.textBaseline="middle";
+SG.forEach((s,k)=>{const a0=(k*72-90)*Math.PI/180;x.beginPath();x.moveTo(0,0);x.arc(0,0,R,a0,a0+1.2566);x.closePath();x.fillStyle=s[3];x.fill();x.strokeStyle="#d9b24c";x.lineWidth=4;x.stroke();
+x.save();x.rotate(a0+.6283);x.translate(R*.62,0);x.rotate(1.5708);x.fillStyle=s[4];x.font="bold 30px sans-serif";x.fillText(s[1],0,-18);x.font="bold 40px sans-serif";x.fillText(s[2],0,24);x.restore()});x.restore();
+for(let i=0;i<20;i++){const q=i/20*6.283;x.beginPath();x.arc(Math.cos(q)*(R+13),Math.sin(q)*(R+13),8,0,7);x.fillStyle=(Math.floor(t*6)+i)%2==0?"#fffbe0":"#a8741f";x.fill()}
+x.save();x.beginPath();x.arc(0,0,72,0,7);x.clip();if(H.complete&&H.naturalWidth)x.drawImage(H,-72,-72,144,144);else{x.fillStyle="#4a2a1a";x.fillRect(-72,-72,144,144)}x.restore();
+x.beginPath();x.moveTo(-26,-R-40);x.lineTo(26,-R-40);x.lineTo(0,-R+8);x.closePath();x.fillStyle="#6b1631";x.strokeStyle="#f2cf62";x.lineWidth=5;x.fill();x.stroke();x.restore()};
+const op=e=>{if(document.getElementById("wo"))return;const d=document.createElement("div");d.id="wo";
+d.innerHTML='<h2>🎡 عجلة الحظ</h2><canvas width="700" height="700"></canvas><div id="wm">دوّر العجلة وشوف شو ربحت</div><button class="btn" id="wg">لف العجلة</button><button class="gh" id="wc">إغلاق</button>';
+document.body.appendChild(d);const c=d.querySelector("canvas"),q=s=>d.querySelector(s);let a=0,sp=0,run=1;
+const tk=t=>{if(run){dr(c,a,t/1e3);requestAnimationFrame(tk)}};requestAnimationFrame(tk);
+const k=Math.max(0,SG.findIndex(s=>s[0]===e.p)),fin=1800-(k*72+36)+(Math.random()-.5)*40;
+q("#wg").onclick=function(){if(sp)return;sp=1;this.style.display="none";q("#wc").style.display="none";const t0=performance.now();
+const an=n=>{const u=Math.min(1,(n-t0)/5200);a=fin*(1-Math.pow(1-u,4));if(u<1)return requestAnimationFrame(an);
+localStorage.setItem("ws_"+e.id,"1");q("#wm").innerHTML="🎉 ربحت: "+W.L[e.p]+"<br><small>بتلاقيها عند تأكيد الطلب. صالحة 14 يوم</small>";const b=q("#wc");b.textContent="تمام";b.style.display=""};requestAnimationFrame(an)};
+q("#wc").onclick=()=>{run=0;d.remove();window._wm&&window._wm()}};window._wo=op})();
 </script></body></html>
