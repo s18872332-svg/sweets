@@ -651,4 +651,25 @@ if(s.length)h="🎁 جوائزك: "+s.map(e=>W.L[e.p]+" (باقي "+Math.max(1,M
 if(u.length)h='<b>🎡 عندك لفّة جاهزة على عجلة الحظ!</b><br><button class="btn" data-wo="'+u[0].id+'">لف العجلة</button><br>'+h;
 if(a.dataset.h!==h){a.innerHTML=h;a.dataset.h=h}};
 window._wm=mk;new MutationObserver(mk).observe(v,{childList:true});setInterval(mk,1500);mk()})();
+(()=>{if(!window._wh||window._w3||/[?&]old=1/.test(location.search))return;window._w3=1;
+const W=window._wh,v=document.getElementById("v"),st=document.createElement("style");
+st.textContent="#lr,#rwb{display:none!important}#wzb{margin:10px 0;padding:10px;border:2px solid #d9ad45;border-radius:14px;background:#fff8e0}#wzb button{margin:4px 3px}";document.head.appendChild(st);
+if(S.coupon==="__W"){S.coupon="";sv()}
+const g=Object.getOwnPropertyDescriptor(CFG,"FEE");if(g&&g.get){const og=g.get;Object.defineProperty(CFG,"FEE",{configurable:true,get(){return S.wz&&S.wz.p==="free"&&S.type==="delivery"?0:og()},set(x){}})}
+const cl=()=>{S.wz=null;delete CFG.COUPONS.__W;if(S.coupon==="__W")S.coupon="";sv()},
+sel=e=>{S.wz=e;S.rw="";S.rb="";const n={p3:3,p5:5,p10:10}[e.p];if(n){CFG.COUPONS.__W=n;S.coupon="__W"}else if(S.coupon==="__W"){delete CFG.COUPONS.__W;S.coupon=""}sv();draw()};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-wz]");if(b){const x=W.av().find(z=>z.id===b.dataset.wz);if(x)sel(x);else if(S.wz){cl();draw()}}
+else if(S.wz&&e.target.closest&&e.target.closest("[data-r],[data-b]"))cl()},true);
+const os=db.save;db.save=async function(n,o){if(n==="orders"&&!o.id&&S.wz&&W.av().some(e=>e.id===S.wz.id)&&(S.wz.p!=="free"||o.type==="delivery"))o.note=(o.note?o.note+"\n":"")+"🎡 جايزة العجلة: "+W.L[S.wz.p]+" ["+S.wz.id+"]";
+const r=await os.apply(this,arguments);if(n==="orders"&&S.wz){cl()}return r};
+const mk=async()=>{if(!S.user||!window._wh)return;if(location.hash!=="#/checkout")return;await W.get();
+const L=W.av().filter(e=>W.seen(e.id)&&(e.p!=="free"||S.type==="delivery"));
+if(S.wz&&(!L.some(e=>e.id===S.wz.id)||(["p3","p5","p10"].includes(S.wz.p)&&S.coupon!=="__W"))){cl();draw();return}
+const tr=[...v.querySelectorAll(".row")].find(r=>r.querySelector("b")&&r.textContent.indexOf("الإجمالي")>-1);let x=document.getElementById("wzr");
+if(S.wz&&S.coupon==="__W"&&calc().disc&&tr){const t="<span>🎡 خصم العجلة</span><span>-"+fmt(calc().disc)+"</span>";if(!x){x=document.createElement("div");x.id="wzr";x.className="row";tr.before(x)}if(x.innerHTML!==t)x.innerHTML=t}else if(x)x.remove();
+const bt=v.querySelector('[data-a="order"]');let d=document.getElementById("wzb");if(!bt||!L.length){d&&d.remove();return}
+const o=(i,t)=>'<button class="'+((S.wz?S.wz.id:"")===i?"btn":"gh")+'" data-wz="'+i+'">'+t+'</button>';
+const h='<b>🎡 عندك جائزة من عجلة الحظ، اختر وحدة:</b><br>'+L.map(e=>o(e.id,W.L[e.p])).join("")+o("","بدون")+'<br><small>جائزة وحدة بكل طلب. الخصم بيحل مكان كود الخصم.</small>';
+if(!d){d=document.createElement("div");d.id="wzb";bt.before(d)}if(d.dataset.h!==h){d.innerHTML=h;d.dataset.h=h}};
+new MutationObserver(mk).observe(v,{childList:true});setInterval(mk,1500);mk()})();
 </script></body></html>
