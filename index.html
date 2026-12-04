@@ -579,4 +579,23 @@ d.body.appendChild(s);setTimeout(()=>{if(!v||v.style.opacity!="1")end()},rm?1200
 #lf.nl .btn.ld{color:transparent!important}
 #lf.nl .btn.ld:after{content:"";position:absolute;left:calc(50% - 11px);top:16px;width:22px;height:22px;border-radius:50%;border:3px solid #ffffff55;border-top-color:#fff;animation:sp9 .7s linear infinite}
 @keyframes sp9{to{transform:rotate(360deg)}}`;document.head.appendChild(s)})();
+(()=>{if(window._lj9||/[?&]old=1/.test(location.search))return;window._lj9=1;
+const v=document.getElementById("v"),I={em:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/>',pw:'<rect x="5" y="11" width="14" height="9" rx="3"/><path d="M8 11V8a4 4 0 018 0v3"/>',sn:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'},
+EY='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#b8902a" stroke-width="1.6" stroke-linecap="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+chk={em:x=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x)?"":"اكتب إيميل صحيح، مثال: name@gmail.com",pw:x=>x.length>=6?"":"كلمة السر 6 أحرف على الأقل",sn:x=>x.trim()?"":"اكتب اسمك"};
+const val=i=>{const w=i.parentNode,m=chk[i.id](i.value);w.classList.toggle("ok",!m&&!!i.value);w.classList.toggle("er",!!m&&!!i.value);w.querySelector(".ht").textContent=i.value?m:"";return !m};
+const rs=f=>{const i=f.querySelector("#em"),e=i.value.trim().toLowerCase(),T=toast;
+if(chk.em(e)){i.focus();i.parentNode.classList.add("er");i.parentNode.querySelector(".ht").textContent="اكتب إيميلك أولاً لنبعتلك الرابط";return}
+const A=typeof au!="undefined"&&au;if(!A){T("غير متاح بدون اتصال");return}
+Promise.resolve().then(()=>A.sendPasswordResetEmail(e)).then(()=>T("أرسلنا رابط تغيير كلمة السر لإيميلك (شوف Spam كمان)")).catch(x=>T(x&&x.code=="auth/invalid-email"?"الإيميل غير صحيح":"تعذر الإرسال، جرب بعد شوي"))};
+const enh=()=>{try{const f=v.querySelector("#lf");if(!f||f.classList.contains("nl"))return;f.classList.add("nl");const su=!!f.querySelector("#sn"),h=f.querySelector("h2"),L=document.createElement("div");
+L.className="lg9";L.innerHTML="<b>ص</b><i></i>";f.prepend(L);
+if(h){const s=document.createElement("div");s.className="sb";s.textContent=su?"أنشئ حسابك وتابع طلباتك":"سجّل دخولك لمتابعة طلباتك";h.after(s)}
+["sn","em","pw"].forEach(k=>{const i=f.querySelector("#"+k);if(!i)return;const w=document.createElement("div"),t=i.placeholder.replace(/\s*\(.*\)/,"");w.className="fl";i.before(w);i.placeholder=" ";
+w.innerHTML='<svg class="ic" viewBox="0 0 24 24">'+I[k]+"</svg>";w.appendChild(i);w.insertAdjacentHTML("beforeend",'<span class="lb">'+t+'</span><div class="ht"></div>');
+i.addEventListener("input",()=>val(i));i.addEventListener("blur",()=>val(i));
+if(k=="pw"){const b=document.createElement("button");b.type="button";b.className="ey";b.innerHTML=EY;b.onclick=()=>{i.type=i.type=="password"?"text":"password"};w.appendChild(b);
+if(!su){const a=document.createElement("a");a.href="#";a.className="fg9";a.textContent="نسيت كلمة السر؟";a.onclick=e=>{e.preventDefault();rs(f)};w.after(a)}}});
+const bt=f.querySelector(".btn");if(bt)bt.addEventListener("click",()=>{let ok=1;["sn","em","pw"].forEach(k=>{const i=f.querySelector("#"+k);if(i&&!val(i))ok=0});if(ok){bt.classList.add("ld");setTimeout(()=>bt.classList.remove("ld"),2200)}},true)}catch(e){}};
+new MutationObserver(enh).observe(v,{childList:true});enh()})();
 </script></body></html>
