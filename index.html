@@ -449,4 +449,14 @@ v.querySelectorAll(".card").forEach(c=>{const a=c.querySelector('[data-a="add"]'
 const h=location.hash;if(h.indexOf("#/item/")===0){const id=h.slice(7),it=real(id),bx=v.querySelector(".box"),p3=bx&&bx.querySelector("h3");if(it&&p3){const sel=S.wsel[id]||500,k=vk(id,sel);bx.querySelectorAll('[data-a="add"],[data-a="dec"]').forEach(b=>{if(b.dataset.id!==k)b.dataset.id=k});const q=bx.querySelector(".q b");if(q&&q.textContent!==String(S.cart[k]||0))q.textContent=S.cart[k]||0;const x=fmt(Math.round(it.price*sel/1000))+' <span class="wsm">لـ '+LB[sel]+' (سعر الكيلو '+fmt(it.price)+')</span>';if(p3._h!==x){p3._h=x;p3.innerHTML=x}let g=bx.querySelector(".wg");const y=chips(id,sel);if(!g){g=document.createElement("div");g.className="wg";p3.before(g)}if(g._h!==y){g._h=y;g.innerHTML=y}}}};
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-wi]");if(!b)return;e.stopPropagation();S.wsel[b.dataset.wi]=Number(b.dataset.w);mk()},true);
 new MutationObserver(mk).observe(v,{childList:true,subtree:true});setInterval(mk,1500);mk()})();
+(()=>{if(window._fv)return;window._fv=1;const v=document.getElementById("v"),tb=document.getElementById("tb");S.hq=S.hq||"";
+const HP="M12 20.5s-7.5-4.6-9-9.2C2 8 4 5 7 5c2 0 3.6 1.2 5 3 1.4-1.8 3-3 5-3 3 0 5 3 4 6.3-1.5 4.6-9 9.2-9 9.2z",
+nav=()=>{const a=tb.querySelector('a[href="#/menu"]');if(a){a.setAttribute("href","#/fav");const e=a.querySelector("em");if(e)e.textContent="المفضلة";const s=a.querySelectorAll("svg")[1];if(s)s.innerHTML='<path d="'+HP+'"></path>'}const f=tb.querySelector('a[href="#/fav"]');if(f){const on=location.hash==="#/fav";if(f.classList.contains("on")!==on)f.classList.toggle("on",on)}},
+home=()=>{const h=location.hash;if(!(h==="#/home"||h==="#/"||h===""))return;const g=v.querySelector(".grid"),ch=v.querySelector(".chips");if(!ch)return;let i=document.getElementById("hq");if(!i){i=document.createElement("input");i.id="hq";i.placeholder="🔍 ابحث عن حلوى...";i.value=S.hq;v.prepend(i)}
+let r=document.getElementById("hsr");const q=S.hq.trim();if(!q){if(r)r.remove();if(g&&g.style.display)g.style.display="";return}
+const L=S.items.filter(it=>(S.cat==="الكل"||it.cat===S.cat)&&(it.name+(it.desc||"")).indexOf(q)>-1),x=list(L);if(!r){r=document.createElement("div");r.id="hsr";ch.after(r)}if(r._h!==x){r._h=x;r.innerHTML=x}
+v.querySelectorAll(".grid").forEach(e=>{if(e.parentNode!==r&&e.style.display!=="none")e.style.display="none"})};
+document.addEventListener("input",e=>{if(e.target.id==="hq"){e.stopPropagation();S.hq=e.target.value;home()}},true);
+const mk=()=>{nav();home()};
+new MutationObserver(mk).observe(tb,{childList:true,subtree:true});new MutationObserver(mk).observe(v,{childList:true,subtree:true});addEventListener("hashchange",()=>setTimeout(mk,50));setInterval(mk,1500);mk()})();
 </script></body></html>
