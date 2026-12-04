@@ -698,4 +698,12 @@ h+=u.length?'<div class="w5t"><b>عندك لفّة جاهزة!</b><br><button cl
 if(s.length)h+='<div class="w5p">🎁 جوائزك: '+s.map(e=>W.L[e.p]+" (باقي "+Math.max(1,Math.ceil((e.x-Date.now())/864e5))+" يوم)").join("، ")+"<br>بتختارها عند تأكيد الطلب</div>";
 a.innerHTML=h};
 new MutationObserver(mk).observe(v,{childList:true,subtree:true});setInterval(mk,700);mk()})();
+(()=>{if(!window._wh||window._w6||/[?&]old=1/.test(location.search))return;window._w6=1;
+const W=window._wh;let un=null,uu="",ini=0;
+const sub=()=>{const id=S.user&&S.user.id;if(id===uu)return;if(un){try{un()}catch(e){}un=null}uu=id||"";ini=0;if(!id||!fb)return;
+try{un=fb.collection("wheel").doc(id).onSnapshot(d=>{const old=new Set(W.E.map(e=>e.id)),e=d.exists&&Array.isArray(d.data().e)?d.data().e:[];
+W.E=e;W.U=id;W.T=Date.now();
+if(ini&&e.some(x=>!old.has(x.id)&&x.x>Date.now()))toast("🎡 وصلتك لفّة عجلة الحظ! روح على حسابي");
+ini=1;if(window._wm)window._wm()},()=>{})}catch(e){}};
+sub();setInterval(sub,1000)})();
 </script></body></html>
