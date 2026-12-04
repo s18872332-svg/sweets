@@ -530,4 +530,6 @@ new MutationObserver(()=>{if(!pend){pend=1;requestAnimationFrame(fix)}}).observe
 addEventListener("hashchange",()=>v.removeAttribute("data-s"));
 v.addEventListener("click",e=>{const b=e.target.closest("#tl button");if(!b)return;const k=b.dataset.t;if(k==="w"){const w=q(".wa");w&&w.click();return}
 if(v.dataset.s===k)v.removeAttribute("data-s");else v.dataset.s=k;b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.t===v.dataset.s))});fix()})();
+(()=>{if(window._acf)return;window._acf=1;const R=[["#v>.box:not(#rfp):not(#lp),#ac>.box:not(#lp){","#v:has(#tl)>.box:not(#rfp):not(#lp),#v:has(#tl) #ac>.box:not(#lp){"],["#v[data-s=i]>.box:not(#rfp):not(#lp),#v[data-s=a] #ac>.box:not(#lp){","#v[data-s=i]:has(#tl)>.box:not(#rfp):not(#lp),#v[data-s=a]:has(#tl) #ac>.box:not(#lp){"]];
+document.querySelectorAll("style").forEach(s=>{let t=s.textContent,c=0;R.forEach(r=>{if(t.indexOf(r[0])>-1){t=t.replace(r[0],r[1]);c=1}});if(c)s.textContent=t})})();
 </script></body></html>
