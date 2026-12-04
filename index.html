@@ -335,4 +335,14 @@ document.addEventListener("change",e=>{if(e.target.id==="tmh"){S.tm.h=e.target.v
 const os=db.save;
 db.save=async function(n,o){let ok=false;if(n==="orders"&&!o.id){if(S.tm.d!=="now"){if(!S.tm.h||(S.tm.d==="0"&&slots("0").indexOf(S.tm.h)<0))throw Error("اختر ساعة صحيحة للتسليم");}ok=true;o.due=lab();o.addr=(o.addr||"")+" ⏰ "+(o.type==="delivery"?"التسليم: ":"الاستلام: ")+o.due}const r=await os.apply(this,arguments);if(ok)S.tm={d:"now",h:""};return r};
 new MutationObserver(mk).observe(v,{childList:true});setInterval(mk,1500);mk()})();
+(()=>{const v=document.getElementById("v"),st=document.createElement("style");
+st.textContent="#v .ni{margin:2px 0 4px;font-size:13px;padding:9px 16px!important}.nw{margin:0 0 8px}.nq{display:flex;gap:6px;flex-wrap:wrap}#v .nq button{font-size:12px;padding:5px 12px!important;border-radius:14px!important}";document.head.appendChild(st);
+S.nts=J("nts",{});
+const sv2=()=>W("nts",S.nts),
+mk=()=>{if(location.hash!=="#/cart")return;v.querySelectorAll(".row").forEach(r=>{const a=r.querySelector('[data-a="add"]');if(!a)return;const id=a.dataset.id,nx=r.nextElementSibling;if(nx&&nx.classList.contains("nw"))return;const d=document.createElement("div");d.className="nw";d.innerHTML='<input class="ni" maxlength="60" placeholder="ملاحظة لهذا الصنف (مثال: سكر أقل)">'+'<div class="nq"><button data-nq="سكر أقل">سكر أقل</button><button data-nq="تغليف هدية">🎁 تغليف هدية</button></div>';const i=d.querySelector("input");i.dataset.nid=id;i.value=S.nts[id]||"";d.querySelectorAll("[data-nq]").forEach(b=>b.dataset.nid=id);r.after(d)})};
+document.addEventListener("input",e=>{const t=e.target;if(t.classList&&t.classList.contains("ni")){S.nts[t.dataset.nid]=t.value.slice(0,60);sv2()}});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-nq]");if(!b)return;const id=b.dataset.nid,i=b.closest(".nw").querySelector("input"),c=(S.nts[id]||"").split("، ").filter(Boolean);if(c.indexOf(b.dataset.nq)<0)c.push(b.dataset.nq);S.nts[id]=c.join("، ").slice(0,60);i.value=S.nts[id];sv2()});
+const os=db.save;
+db.save=async function(n,o){let ids=[];if(n==="orders"&&!o.id){const L=lines();if(L.length===o.items.length){L.forEach((l,i)=>{const t=String(S.nts[l.i.id]||"").replace(/\s+/g," ").trim().slice(0,60);if(t)o.items[i].n=o.items[i].n+" ("+t+")"});ids=L.map(l=>l.i.id)}}const r=await os.apply(this,arguments);if(ids.length){ids.forEach(k=>delete S.nts[k]);sv2()}return r};
+new MutationObserver(mk).observe(v,{childList:true});setInterval(mk,1500);mk()})();
 </script></body></html>
