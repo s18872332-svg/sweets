@@ -500,4 +500,34 @@ let hc=0;addEventListener("hashchange",()=>{hc=1;setTimeout(()=>hc=0,0)},true);
 const d1=draw;draw=function(){if(hc)return;return d1.apply(this,arguments)};
 const fx=()=>{const o=tb.querySelector(".ofr");if(!o)return;const s=o.querySelectorAll("svg")[1];if(s&&!s.firstChild)s.innerHTML=TG;const on=location.hash==="#/offers";if(o.classList.contains("on")!==on)o.classList.toggle("on",on);const d=o.querySelector(".od"),k=o.querySelector(".ci"),a=S.items.some(X.act);if(k&&a&&!d){const i=document.createElement("i");i.className="od";k.appendChild(i)}else if(!a&&d)d.remove()};
 new MutationObserver(fx).observe(tb,{childList:true});draw()})();
+(()=>{if(window._ac2a)return;window._ac2a=1;const st=document.createElement("style");st.textContent=`
+#v:has(#tl){display:flex;flex-wrap:wrap;gap:10px}
+#v:has(#tl)>*{order:20;width:100%}#v:has(#tl)>br{display:none}
+#v:has(#tl)>h2{order:1;margin-bottom:2px!important}
+#v:has(#tl) #ac{display:contents}
+#v:has(#tl) #lp{order:2;width:100%;margin:0!important;padding:12px 14px!important;background:linear-gradient(160deg,#fffaf0,#f6e6bd)!important;border:1.5px solid #d9b24c!important;border-radius:20px!important}
+#v:has(#tl) #lp h3{font-size:14px;margin:0}#v:has(#tl) #lp b{font-size:28px!important;line-height:1.2}#v:has(#tl) #lp .bar{height:8px;margin:6px 0}
+#v:has(#tl) #lp small,#v:has(#tl) #lb{display:none}
+#v[data-s=r]:has(#tl) #lp small{display:block!important;font-size:12px}#v[data-s=r]:has(#tl) #lb{display:block!important;order:4;margin:0;padding:10px 14px;font-size:13px;border-radius:16px;background:#f6e9c6}
+#tl{order:3!important;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+#tl button{border:1px solid #ecd9a8;background:#fffaf0;color:#5a1428;border-radius:20px;padding:12px 2px;font-family:inherit;font-weight:800;font-size:12px;box-shadow:0 4px 12px #8a5a1a22}
+#tl i{display:block;width:40px;height:40px;line-height:40px;margin:0 auto 6px;border-radius:12px;background:#f3e2b8;font-style:normal;font-size:20px}
+#tl button.on{border-color:#d9b24c;background:#f6e6bd}
+#v>.box:not(#rfp):not(#lp),#ac>.box:not(#lp){display:none!important;order:4;margin:0!important;padding:12px 14px!important;border-radius:20px!important}
+#v[data-s=i]>.box:not(#rfp):not(#lp),#v[data-s=a] #ac>.box:not(#lp){display:block!important}
+#v:has(#tl) #rfp{display:none;order:5;margin:0!important;padding:12px 14px!important;border-radius:20px!important}
+#v:has(#tl) #ac>.wa{display:none!important}#v[data-s=f]:has(#tl) #rfp{display:block}
+#v:has(#tl)>button.btn{order:8;width:calc(50% - 5px)!important;margin:0!important;box-shadow:none;background:#f3e2b8!important;color:#6b1631}
+#v:has(#tl)>button.red{order:9;width:100%!important;margin:0!important;background:transparent!important;border:1.5px solid #d9b24c!important;color:#8a1c2c}
+#v:has(#tl)>button.btn~button.red{width:calc(50% - 5px)!important}
+`;document.head.appendChild(st);
+})();
+(()=>{if(window._ac2b)return;window._ac2b=1;const v=document.getElementById("v"),q=s=>v.querySelector(s);
+const T=[["i","👤","معلوماتي"],["a","📍","ملاحظة العنوان"],["r","⭐","المكافآت"],["f","🤝","ادعُ صديق"],["w","💬","تواصل معنا"]];
+let pend=0;const fix=()=>{pend=0;if(!q("#rfp"))return;const o=q(".red");if(o&&o.textContent!="تسجيل خروج")o.textContent="تسجيل خروج";
+if(q("#tl"))return;const d=document.createElement("div");d.id="tl";d.innerHTML=T.map(t=>`<button data-t="${t[0]}"><i>${t[1]}</i>${t[2]}</button>`).join("");v.appendChild(d)};
+new MutationObserver(()=>{if(!pend){pend=1;requestAnimationFrame(fix)}}).observe(v,{childList:true});
+addEventListener("hashchange",()=>v.removeAttribute("data-s"));
+v.addEventListener("click",e=>{const b=e.target.closest("#tl button");if(!b)return;const k=b.dataset.t;if(k==="w"){const w=q(".wa");w&&w.click();return}
+if(v.dataset.s===k)v.removeAttribute("data-s");else v.dataset.s=k;b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.t===v.dataset.s))});fix()})();
 </script></body></html>
