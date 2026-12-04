@@ -685,4 +685,17 @@ if(ch)await rf.set({e:l})}toast("🎡 انمنحت "+a+" لفّة"+(z?" (تخط�
 const mk=()=>{if(location.hash!=="#/admin"||!isAdm()||document.getElementById("w4"))return;const h=v.querySelector("h2");if(!h)return;
 const d=document.createElement("div");d.id="w4";d.className="box";d.innerHTML='<h3>🎡 مكافآت ولاء قديمة</h3><small id="w4t"></small><button class="btn w" id="w4b">امنحهم لفّة عجلة</button><small>بتنمنح مرة وحدة، والضغط مرة تانية ما بيكرر.</small>';h.after(d);d.querySelector("#w4t").textContent=txt()};
 new MutationObserver(mk).observe(v,{childList:true});setInterval(mk,1500);mk()})();
+(()=>{if(!window._wh||!window._wo||window._w5||/[?&]old=1/.test(location.search))return;window._w5=1;
+const W=window._wh,v=document.getElementById("v"),st=document.createElement("style");
+st.textContent="#wh{order:2!important;width:100%!important;box-sizing:border-box!important;background:linear-gradient(135deg,#fff6cf,#f0cf6e)!important;border:2px solid #d9ad45!important;border-radius:18px!important;padding:14px!important;margin:10px 0!important;box-shadow:0 6px 16px rgba(138,90,26,.25)}#wh .w5r{display:flex;align-items:center;gap:12px;flex-direction:row-reverse}#wh .w5r div{flex:1;text-align:right;color:#5a1426}#wh .w5d{text-align:center;margin:12px 0 12px;direction:rtl}#wh .w5d i{width:26px;height:26px;border-radius:50%;display:inline-block;margin:0 4px;text-align:center;font-style:normal;line-height:22px;font-size:14px;font-weight:bold;box-sizing:border-box;background:#fff8e0;border:2px dashed #c9a24a}#wh .w5d i.f{background:linear-gradient(135deg,#f6e27a,#c9962c);border:2px solid #a8741f;color:#5a1426}#wh .w5t{text-align:center;color:#5a1426}#wh .w5p{text-align:center;margin-top:8px;font-size:13px;color:#7a4a1a}";
+document.head.appendChild(st);
+const ic=()=>{let p="";["#fffaf0","#6b1631","#f0d98c","#3a0812","#8fae52"].forEach((c,k)=>{const a=(k*72-90)*Math.PI/180,b=((k+1)*72-90)*Math.PI/180,f=n=>n.toFixed(1);p+='<path d="M30 30L'+f(30+27*Math.cos(a))+" "+f(30+27*Math.sin(a))+"A27 27 0 0 1 "+f(30+27*Math.cos(b))+" "+f(30+27*Math.sin(b))+'Z" fill="'+c+'" stroke="#d9b24c"/>'});
+return'<svg width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="30" r="29" fill="#c9962c"/>'+p+'<circle cx="30" cy="30" r="8" fill="#4a2a1a" stroke="#f6e27a" stroke-width="1.5"/><path d="M26 0H34L30 8Z" fill="#6b1631" stroke="#f2cf62"/></svg>'};
+const mk=()=>{const a=document.getElementById("wh");if(!a||a.querySelector(".w5r")||!S.user)return;
+const L=W.av(),u=L.filter(e=>!W.seen(e.id)),s=L.filter(e=>W.seen(e.id)),d=S.orders.filter(o=>o.uid===S.user.id&&o.status==="done").length%5,n=u.length?5:d;
+let h='<div class="w5r">'+ic()+'<div><b style="font-size:19px">عجلة الحظ</b><br><small>كل 5 طلبات مستلمة = لفّة جوائز</small></div></div><div class="w5d">'+[0,1,2,3,4].map(k=>'<i class="'+(k<n?"f":"")+'">'+(k<n?"✓":"")+"</i>").join("")+"</div>";
+h+=u.length?'<div class="w5t"><b>عندك لفّة جاهزة!</b><br><button class="btn" data-wo="'+u[0].id+'">لف العجلة</button></div>':'<div class="w5t">باقي '+(5-d)+" طلب للفّة الجاية</div>";
+if(s.length)h+='<div class="w5p">🎁 جوائزك: '+s.map(e=>W.L[e.p]+" (باقي "+Math.max(1,Math.ceil((e.x-Date.now())/864e5))+" يوم)").join("، ")+"<br>بتختارها عند تأكيد الطلب</div>";
+a.innerHTML=h};
+new MutationObserver(mk).observe(v,{childList:true,subtree:true});setInterval(mk,700);mk()})();
 </script></body></html>
