@@ -964,4 +964,16 @@ const a=document.createElement("a");a.id="d1";a.href=U;a.setAttribute("download"
 a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#f6e9d2" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v12M6 10l6 6 6-6M5 21h14"/></svg>حمّل تطبيق الأندرويد';
 h.before(a)};
 new MutationObserver(mk).observe(v,{childList:true,subtree:true});mk()})();
+(()=>{if(window._p1)return;window._p1=1;
+const v=document.getElementById("v"),MK="🏆 مكافأة 1000 نقطة: ",B=50,st=document.createElement("style");
+st.textContent="#pz{order:3;width:100%;box-sizing:border-box;text-align:center;padding:16px;border-radius:20px;border:2px solid #d4af37;background:linear-gradient(145deg,#eef7d6,#cfe6a0);color:#5a1426;box-shadow:6px 6px 14px #d9c9a8,-4px -4px 10px #fff}#pz .t{font-size:34px}#pz h3{margin:4px 0;font-size:19px}#pz p{margin:0 0 12px;font-size:14px;color:#3f5a1c}#pz button{width:100%;border:0;border-radius:22px;padding:12px;font-size:16px;font-weight:bold;color:#4a0b19;background:linear-gradient(145deg,#e6c25a,#d4af37);box-shadow:4px 4px 10px rgba(120,90,20,.35)}#pz small{display:block;margin-top:8px;font-size:11px;color:#4f6b2a}";
+document.head.appendChild(st);
+const av=()=>{if(!S.user)return 0;const m=S.orders.filter(o=>o.uid===S.user.id);return Math.floor(m.filter(o=>o.status==="done").length/B)-m.filter(o=>String(o.note||"").indexOf(MK)>-1&&o.status!=="cancel").length},
+mk=()=>{const a=document.getElementById("pz"),ok=location.hash==="#/profile"&&v.querySelector("#lp")&&av()>0;
+if(!ok){if(a)a.remove();return}
+if(a)return;const d=document.createElement("div");d.id="pz";
+d.innerHTML='<div class="t">🏆</div><h3>وصلت 1000 نقطة!</h3><p>مكافأتك الكبرى جاهزة: خصم 30% أو خصم '+(window.CFG&&CFG.CUR?"3000 "+CFG.CUR:"3000")+'</p><button type="button">استخدم مكافأتك الآن ←</button><small>بتختار نوع الخصم عند تأكيد الطلب</small>';
+d.querySelector("button").onclick=()=>{location.hash="#/checkout"};
+v.querySelector("#lp").after(d)};
+new MutationObserver(mk).observe(v,{childList:true,subtree:true});setInterval(mk,1500);mk()})();
 </script></body></html>
