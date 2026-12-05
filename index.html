@@ -901,4 +901,7 @@ V.login=function(){return r?ol.apply(this,arguments):'<div class="mid box" id="f
 const done=()=>{if(r)return;r=1;try{draw()}catch(e){}};
 au.onAuthStateChanged(()=>setTimeout(done,0));
 setTimeout(done,5000)})();
+(()=>{if(window._f2||!au||/[?&]old=1/.test(location.search))return;window._f2=1;const k="_lu";
+au.onAuthStateChanged(u=>{try{u?localStorage.setItem(k,JSON.stringify({id:u.uid,email:u.email,name:u.displayName||u.email})):localStorage.removeItem(k)}catch(e){}});
+if(!S.user){try{const x=JSON.parse(localStorage.getItem(k)||"null");if(x&&x.id){S.user=x;draw()}}catch(e){}}})();
 </script></body></html>
