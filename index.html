@@ -797,4 +797,18 @@ document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.c
 addEventListener("hashchange",mk);new MutationObserver(mk).observe(cp,{childList:true});setInterval(mk,500);mk()})();
 (()=>{if(window._p2d||/[?&]old=1/.test(location.search))return;window._p2d=1;
 const s=document.createElement("style");s.textContent="html.curo #tb{display:none!important}html.curo body{padding-bottom:0!important}";document.head.appendChild(s)})();
+(()=>{if(!window._cu||window._p3a||/[?&]old=1/.test(location.search))return;window._p3a=1;
+const v=document.getElementById("v"),bar=document.createElement("div");bar.id="tk";
+bar.style.cssText="display:none;margin:10px 14px;padding:10px;border-radius:14px;background:#f6e9c6;font-size:13px;text-align:center;color:#5a1426";v.after(bar);
+let un=null,uid="",W=[],pos=null,wid=null,wl=null,done={},last=0;
+const geo=()=>{if(wid!==null)return;if(!navigator.geolocation){bar.dataset.m="الجهاز ما بيدعم الموقع";return}
+wid=navigator.geolocation.watchPosition(p=>{const f=!pos;pos={lat:p.coords.latitude,lng:p.coords.longitude,acc:Math.round(p.coords.accuracy||0)};bar.dataset.m="";if(f)send()},e=>{bar.dataset.m=e.code===1?"⚠️ فعّل إذن الموقع للمتصفح وارجع افتح الصفحة":"⚠️ ما قدرت أحدد موقعك"},{enableHighAccuracy:true,maximumAge:3000,timeout:30000})};
+const send=()=>{if(!pos||!W.length)return;last=Date.now();W.forEach(o=>{done[o.id]=1;fb.collection("track").doc(o.id).set({cid:uid,uid:o.uid,lat:pos.lat,lng:pos.lng,ts:last,acc:pos.acc}).catch(()=>{bar.dataset.m="⚠️ ما انبعت الموقع (القواعد)"})})};
+const clean=()=>{Object.keys(done).forEach(id=>{if(!W.some(o=>o.id===id)){delete done[id];fb.collection("track").doc(id).delete().catch(()=>{})}})};
+const wk=async()=>{try{if(W.length&&!wl&&document.visibilityState==="visible"&&navigator.wakeLock){wl=await navigator.wakeLock.request("screen");wl.addEventListener("release",()=>{wl=null})}else if(!W.length&&wl){wl.release();wl=null}}catch(e){}};
+const sub=u=>{if(un){un();un=null}W=[];clean();uid=u;if(!u)return;
+un=fb.collection("orders").where("cid","==",u).onSnapshot(s=>{W=s.docs.map(d=>({...d.data(),id:d.id})).filter(o=>o.status==="way");clean();if(W.length)geo();else if(wid!==null){navigator.geolocation.clearWatch(wid);wid=null;pos=null}wk()},()=>{})};
+setInterval(()=>{if(Date.now()-last>=15000)send();const c=window._cu.ok&&window._cu.u?window._cu.u:"";if(c!==uid)sub(c);wk();
+const on=location.hash==="#/courier"&&W.length;bar.style.display=on?"block":"none";if(on)bar.textContent=bar.dataset.m||(pos?"📡 موقعك عم يتبعت للزبون كل 15 ثانية. خلّي الشاشة مفتوحة":"جاري تحديد موقعك...")},1000);
+document.addEventListener("visibilitychange",wk)})();
 </script></body></html>
