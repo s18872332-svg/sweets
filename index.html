@@ -1008,4 +1008,5 @@ os=db.save;db.save=async function(n,o){const had=n==="items"&&o&&o.id,old=had?R(
 if(n==="items"&&r&&r.id){const ne=o.offer&&o.offer.end;if(!had){if(confirm("ابعت إشعار للزبائن عن هالصنف الجديد؟"))bc(r.id,"item")}else if(ne&&ne>Date.now()&&ne!==oe){if(confirm("ابعت إشعار للزبائن عن هالعرض؟"))bc(r.id,"offer")}}return r};
 })();
 (()=>{if(window._hm)return;window._hm=1;const o=V.home;V.home=function(){const h=o.apply(this,arguments),f=S.items.filter(i=>S.cat==="الكل"||i.cat===S.cat),a=list(f.slice(0,8)),l=list(f);return a===l?h:h.replace(a,l)}})();
+(()=>{if(window._hm2)return;window._hm2=1;const o=V.home;V.home=function(){return o.apply(this,arguments).replace("<h2>الأكثر طلباً</h2>","")}})();
 </script></body></html>
