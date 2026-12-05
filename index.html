@@ -832,4 +832,9 @@ new MutationObserver(mk).observe(v,{childList:true,subtree:true});setInterval(mk
 const v=document.getElementById("v"),mk=()=>{if(location.hash!=="#/orders"||!S.user)return;
 v.querySelectorAll(".box").forEach(bx=>{const b=bx.querySelector(".row b");if(!b)return;const k=b.textContent.replace("#","").trim().split(" ")[0],o=S.orders.find(x=>x.uid===S.user.id&&x.id.slice(-5)===k);if(o&&o.status==="way")window._tm(bx,o.id,"🗺️ وين المندوب هلق؟")})};
 new MutationObserver(mk).observe(v,{childList:true,subtree:true});setInterval(mk,1500)})();
+(()=>{if(window._c1f||/[?&]old=1/.test(location.search))return;window._c1f=1;
+const v=document.getElementById("v");let bz=0;
+const ov=()=>{const c=document.getElementById("cr");return location.hash==="#/admin"&&(document.getElementById("rvm")||(c&&c.style.display==="block"))};
+const fx=()=>{if(bz)return;if(ov()&&v.style.display!=="none"){bz=1;v.style.display="none";bz=0}};
+new MutationObserver(fx).observe(v,{attributes:true,attributeFilter:["style"]});setInterval(fx,300)})();
 </script></body></html>
