@@ -787,4 +787,12 @@ d.innerHTML="🛵 المندوب"+(o.arr?" <b>(وصل ✓)</b>":"")+'<select dat
 document.addEventListener("change",async e=>{const s=e.target;if(!s.dataset||!s.dataset.cid||!isAdm())return;
 try{await fb.collection("orders").doc(s.dataset.cid).update({cid:s.value||firebase.firestore.FieldValue.delete(),arr:firebase.firestore.FieldValue.delete()});toast(s.value?"انسند الطلب للمندوب ✓":"انلغى الإسناد")}catch(x){toast("ما انحفظ، تأكد من تحديث القواعد")}});
 new MutationObserver(mk).observe(v,{childList:true,subtree:true});setInterval(mk,1000);mk()})();
+(()=>{if(!window._cu||window._p2c||/[?&]old=1/.test(location.search))return;window._p2c=1;
+const cp=document.getElementById("cp");if(!cp)return;
+const mk=()=>{const u=S.user&&S.user.id||"",c=window._cu.ok&&window._cu.u===u&&u;
+document.documentElement.classList.toggle("curo",!!c);
+if(c&&location.hash!=="#/courier")location.hash="#/courier";
+if(c&&!cp.querySelector("#cpo")){const b=document.createElement("button");b.id="cpo";b.className="gh red w";b.style.cssText="width:100%;margin-top:14px";b.textContent="تسجيل خروج";cp.appendChild(b)}};
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("#cpo");if(!b)return;try{await au.signOut()}catch(x){}location.hash="#/home"});
+addEventListener("hashchange",mk);new MutationObserver(mk).observe(cp,{childList:true});setInterval(mk,500);mk()})();
 </script></body></html>
