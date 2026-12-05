@@ -916,4 +916,12 @@ const r=window._off;let q=0,l=Date.now();
 const rs=()=>{q=Date.now()+4000};
 document.addEventListener("visibilitychange",rs);addEventListener("pageshow",rs);addEventListener("focus",rs);addEventListener("online",rs);
 window._off=()=>{const n=Date.now();if(n-l>1500)rs();l=n;return n>=q&&r()}})();
+(()=>{if(!window._o1||window._o5||/[?&]old=1/.test(location.search)||typeof draw!=="function")return;window._o5=1;
+const st=document.createElement("style");st.textContent="html.o5 #v,html.o5 #v *{animation-duration:.001s!important;animation-delay:0s!important}";document.head.appendChild(st);
+let q=0,l=Date.now(),tm=0;const rs=()=>{if(performance.now()>4000)q=Date.now()+9000};
+document.addEventListener("visibilitychange",rs);addEventListener("pageshow",rs);addEventListener("focus",rs);addEventListener("online",rs);
+setInterval(()=>{const n=Date.now();if(n-l>1500)rs();l=n},500);
+const od=draw;
+draw=function(){if(Date.now()>=q)return od.apply(this,arguments);
+const e=document.documentElement;e.classList.add("o5");clearTimeout(tm);tm=setTimeout(()=>e.classList.remove("o5"),1600);return od.apply(this,arguments)}})();
 </script></body></html>
