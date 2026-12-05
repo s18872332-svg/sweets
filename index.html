@@ -1001,4 +1001,10 @@ P.addListener("registration",t=>{fb.collection("devices").doc(S.user.id).set({t:
 P.addListener("pushNotificationReceived",n=>{try{toast((n.title||"")+" "+(n.body||""))}catch(e){}});
 await P.register()}catch(e){}};
 setInterval(reg,3000);reg()})();
+(()=>{if(window._pn2)return;window._pn2=1;
+const U="https://sweets-relay.sweets-subhi.workers.dev",K="7fc43a6e122d3e13c989515300478762",R=id=>Array.prototype.find.call(S.items,x=>x.id===id),
+bc=async(iid,k)=>{try{const u=au&&au.currentUser;if(!u)return;const t=await u.getIdToken(),r=await fetch(U+"/broadcast",{method:"POST",headers:{"content-type":"application/json","authorization":"Bearer "+t,"x-k":K},body:JSON.stringify({iid,k})}),x=await r.text();toast(x==="ok"?"انبعت إشعار للزبائن ✓":x==="cap"?"وصلت للحد اليومي (إشعارين)":x==="dup"?"الإشعار انبعت قبل":"ما انبعت الإشعار")}catch(e){toast("ما انبعت الإشعار")}},
+os=db.save;db.save=async function(n,o){const had=n==="items"&&o&&o.id,old=had?R(o.id):null,oe=old&&old.offer&&old.offer.end,r=await os.apply(this,arguments);
+if(n==="items"&&r&&r.id){const ne=o.offer&&o.offer.end;if(!had){if(confirm("ابعت إشعار للزبائن عن هالصنف الجديد؟"))bc(r.id,"item")}else if(ne&&ne>Date.now()&&ne!==oe){if(confirm("ابعت إشعار للزبائن عن هالعرض؟"))bc(r.id,"offer")}}return r};
+})();
 </script></body></html>
