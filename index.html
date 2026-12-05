@@ -1018,4 +1018,12 @@ const go=()=>{document.querySelectorAll("#adh .hb").forEach(b=>{const i=b.queryS
 setInterval(go,500);go()})();
 /* H2X: hide leftover "الأصناف" heading under dashboard tiles */
 if(!window._h2x){window._h2x=1;var st=document.createElement("style");st.textContent="#v h2.hx,#v>h2.hx{display:none!important}";document.head.appendChild(st)}
+/* NP6: open the right page when a notification is tapped */
+if(!window._np6){window._np6=1;window._np=function(k,o,t){
+if(!S.user&&k==="order")return 0;
+var go=function(h){if(location.hash===h)draw();else location.hash=h};
+if(k==="item"){if(!S.items.length)return 0;go(S.items.some(function(x){return x.id===t})?"#/item/"+t:"#/menu");return 1}
+if(k==="offer"){if(!S.items.length)return 0;go("#/offers");return 1}
+if(k==="order"&&isAdm()){go("#/admin");setTimeout(function(){var b=document.querySelector('#adh .hb[data-ah="ord"]');if(b)b.click()},500);return 1}
+go("#/orders");return 1}}
 </script></body></html>
