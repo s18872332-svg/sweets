@@ -828,4 +828,8 @@ setInterval(()=>{R.forEach((r,i)=>{if(!document.body.contains(r.d)){if(r.u)r.u()
 const v=document.getElementById("v"),mk=()=>{if(location.hash!=="#/admin"||!isAdm())return;
 v.querySelectorAll('select[data-a="st"]').forEach(s=>{const o=S.orders.find(x=>x.id===s.dataset.id),b=s.closest(".box");if(o&&b&&o.status==="way"&&o.cid)window._tm(b,o.id,"🗺️ تتبع المندوب على الخريطة")})};
 new MutationObserver(mk).observe(v,{childList:true,subtree:true});setInterval(mk,1500)})();
+(()=>{if(!window._tm||window._p3c||/[?&]old=1/.test(location.search))return;window._p3c=1;
+const v=document.getElementById("v"),mk=()=>{if(location.hash!=="#/orders"||!S.user)return;
+v.querySelectorAll(".box").forEach(bx=>{const b=bx.querySelector(".row b");if(!b)return;const k=b.textContent.replace("#","").trim().split(" ")[0],o=S.orders.find(x=>x.uid===S.user.id&&x.id.slice(-5)===k);if(o&&o.status==="way")window._tm(bx,o.id,"🗺️ وين المندوب هلق؟")})};
+new MutationObserver(mk).observe(v,{childList:true,subtree:true});setInterval(mk,1500)})();
 </script></body></html>
