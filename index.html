@@ -795,4 +795,6 @@ if(c&&location.hash!=="#/courier")location.hash="#/courier";
 if(c&&!cp.querySelector("#cpo")){const b=document.createElement("button");b.id="cpo";b.className="gh red w";b.style.cssText="width:100%;margin-top:14px";b.textContent="تسجيل خروج";cp.appendChild(b)}};
 document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("#cpo");if(!b)return;try{await au.signOut()}catch(x){}location.hash="#/home"});
 addEventListener("hashchange",mk);new MutationObserver(mk).observe(cp,{childList:true});setInterval(mk,500);mk()})();
+(()=>{if(window._p2d||/[?&]old=1/.test(location.search))return;window._p2d=1;
+const s=document.createElement("style");s.textContent="html.curo #tb{display:none!important}html.curo body{padding-bottom:0!important}";document.head.appendChild(s)})();
 </script></body></html>
