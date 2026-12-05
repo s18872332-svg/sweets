@@ -904,4 +904,11 @@ setTimeout(done,5000)})();
 (()=>{if(window._f2||!au||/[?&]old=1/.test(location.search))return;window._f2=1;const k="_lu";
 au.onAuthStateChanged(u=>{try{u?localStorage.setItem(k,JSON.stringify({id:u.uid,email:u.email,name:u.displayName||u.email})):localStorage.removeItem(k)}catch(e){}});
 if(!S.user){try{const x=JSON.parse(localStorage.getItem(k)||"null");if(x&&x.id){S.user=x;draw()}}catch(e){}}})();
+(()=>{if(window._f3||!au||/[?&]old=1/.test(location.search))return;window._f3=1;const k="_lc";let ok=0,tm=0;
+au.onAuthStateChanged(u=>{ok=!!u;if(!u)try{localStorage.removeItem(k)}catch(e){}});
+setInterval(()=>{if(!ok||!S.user||!S.orders.length)return;try{let o=S.orders,e=(window._wh||{}).E||[],s=JSON.stringify({u:S.user.id,o,e});if(s.length>4e5)s=JSON.stringify({u:S.user.id,o:o.filter(x=>x.uid===S.user.id),e});localStorage.setItem(k,s)}catch(x){}},2000);
+if(!S.user||S.orders.length)return;let c=null;try{c=JSON.parse(localStorage.getItem(k)||"null")}catch(e){}
+if(!c||c.u!==S.user.id||!Array.isArray(c.o)||!c.o.length)return;
+let r=c.o;if(window._wh&&!window._wh.E.length)window._wh.E=c.e||[];
+Object.defineProperty(S,"orders",{configurable:true,get:()=>r,set:v=>{if(Array.isArray(v)&&!v.length&&r===c.o){clearTimeout(tm);tm=setTimeout(()=>{if(r===c.o){r=[];draw()}},4000);return}r=v}});draw()})();
 </script></body></html>
