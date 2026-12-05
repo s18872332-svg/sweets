@@ -755,4 +755,19 @@ const g=document.querySelector("#adh .g");if(g&&!g.querySelector("#crt")){const 
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("#crt,#crb");if(t)sh(t.id==="crt")});
 addEventListener("hashchange",()=>sh(0));
 new MutationObserver(mk).observe(v,{childList:true,subtree:true});setInterval(mk,1000);mk()})();
+(()=>{if(window._p2a||/[?&]old=1/.test(location.search))return;window._p2a=1;
+const v=document.getElementById("v"),st=document.createElement("style");
+st.textContent="#cp{display:none;padding:14px}#cp .box{margin:10px 0}#cp .cb{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}#cp .cb>*{flex:1;min-width:110px;text-align:center;box-sizing:border-box}#cp a{text-decoration:none}";document.head.appendChild(st);
+let un=null,uid="",O=[];const cp=document.createElement("div");cp.id="cp";v.after(cp);
+const C=window._cu={ok:false};
+const R=()=>{if(!C.ok){cp.innerHTML="<div class='box'>هالصفحة للمندوبين فقط</div>";return}
+const a=O.filter(o=>o.status!=="done"&&o.status!=="cancel").sort((x,y)=>x.ts-y.ts);
+cp.innerHTML="<h2>🛵 طلبات التوصيل</h2>"+(a.map(o=>'<div class="box"><div class="row"><b>#'+esc(o.id.slice(-5))+" "+esc(o.name)+"</b><b>"+fmt(o.total)+"</b></div><div>📞 <a href='tel:"+esc(o.phone)+"'>"+esc(o.phone)+"</a></div><div>📍 "+esc(o.addr)+"</div>"+(o.note?"<small>"+esc(o.note)+"</small>":"")+(o.items||[]).map(i=>"<div>"+esc(i.n)+" × "+i.q+"</div>").join("")+"<small>"+(o.pay==="cod"||!o.pay?"الدفع عند الاستلام":esc(o.pay))+"</small><div class='cb'><a class='gh' target='_blank' href='https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(o.addr||"")+"'>📍 افتح العنوان</a>"+(o.status!=="way"?"<button class='btn' data-cp='way' data-id='"+esc(o.id)+"'>🚚 انطلقت</button>":o.arr?"<small>وصلت ✓ بانتظار تأكيد الإدارة</small>":"<button class='btn' data-cp='arr' data-id='"+esc(o.id)+"'>✅ وصلت للزبون</button>")+"</div></div>").join("")||"<div class='box'>ما في طلبات مسندة إلك هلق</div>")};
+const L=u=>{if(un){try{un()}catch(e){}un=null}O=[];C.ok=false;if(!u){R();return}
+fb.collection("couriers").doc(u).get().then(d=>{C.u=u;C.ok=!!(d.exists&&d.data().active);C.name=d.exists?d.data().name:"";R();if(!C.ok)return;
+un=fb.collection("orders").where("cid","==",u).onSnapshot(s=>{O=s.docs.map(d=>({...d.data(),id:d.id}));R()},()=>{})}).catch(()=>{})};
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-cp]");if(!b||!C.ok||b.disabled)return;b.disabled=true;
+try{await fb.collection("orders").doc(b.dataset.id).update(b.dataset.cp==="way"?{status:"way"}:{arr:true});toast(b.dataset.cp==="way"?"تم، الزبون عرف إنك بالطريق":"تم إبلاغ الإدارة بوصولك")}catch(x){toast("ما زبطت، جرّب مرة تانية");b.disabled=false}});
+const mk=()=>{const u=S.user&&S.user.id||"";if(u!==uid){uid=u;L(u)}const on=location.hash==="#/courier";cp.style.display=on?"block":"none";v.style.display=on?"none":""};
+addEventListener("hashchange",mk);setInterval(mk,700);mk()})();
 </script></body></html>
