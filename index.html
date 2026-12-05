@@ -911,4 +911,9 @@ if(!S.user||S.orders.length)return;let c=null;try{c=JSON.parse(localStorage.getI
 if(!c||c.u!==S.user.id||!Array.isArray(c.o)||!c.o.length)return;
 let r=c.o;if(window._wh&&!window._wh.E.length)window._wh.E=c.e||[];
 Object.defineProperty(S,"orders",{configurable:true,get:()=>r,set:v=>{if(Array.isArray(v)&&!v.length&&r===c.o){clearTimeout(tm);tm=setTimeout(()=>{if(r===c.o){r=[];draw()}},4000);return}r=v}});draw()})();
+(()=>{if(!window._o1||window._o4||/[?&]old=1/.test(location.search))return;window._o4=1;
+const r=window._off;let q=0,l=Date.now();
+const rs=()=>{q=Date.now()+4000};
+document.addEventListener("visibilitychange",rs);addEventListener("pageshow",rs);addEventListener("focus",rs);addEventListener("online",rs);
+window._off=()=>{const n=Date.now();if(n-l>1500)rs();l=n;return n>=q&&r()}})();
 </script></body></html>
