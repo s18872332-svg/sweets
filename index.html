@@ -770,4 +770,21 @@ document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.c
 try{await fb.collection("orders").doc(b.dataset.id).update(b.dataset.cp==="way"?{status:"way"}:{arr:true});toast(b.dataset.cp==="way"?"تم، الزبون عرف إنك بالطريق":"تم إبلاغ الإدارة بوصولك")}catch(x){toast("ما زبطت، جرّب مرة تانية");b.disabled=false}});
 const mk=()=>{const u=S.user&&S.user.id||"";if(u!==uid){uid=u;L(u)}const on=location.hash==="#/courier";cp.style.display=on?"block":"none";v.style.display=on?"none":""};
 addEventListener("hashchange",mk);setInterval(mk,700);mk()})();
+(()=>{if(!window._cu||window._p2b||/[?&]old=1/.test(location.search))return;window._p2b=1;
+const v=document.getElementById("v"),st=document.createElement("style");
+st.textContent="#v #crl2{order:3!important;margin:10px 0;display:block!important}#crl2 button{display:block;width:100%;padding:16px!important;box-sizing:border-box}.cas{margin-top:8px;padding-top:8px;border-top:1px dashed #d9ad45}.cas select{width:100%;box-sizing:border-box;margin-top:4px}";document.head.appendChild(st);
+let rd=0,K=[],kt=0,u0="";
+const ldk=async()=>{kt=Date.now();try{K=(await fb.collection("couriers").get()).docs.map(d=>({...d.data(),id:d.id})).filter(c=>c.active)}catch(e){}};
+const mk=()=>{const h=location.hash,u=S.user&&S.user.id||"";if(u!==u0){u0=u;rd=0}
+const cu=window._cu.ok&&window._cu.u===u;
+if(cu&&!rd&&(h===""||h==="#/"||h==="#/home"||h==="#/login")){rd=1;location.hash="#/courier"}
+if(cu&&v.querySelector("#rfp")&&!document.getElementById("crl2")){const d=document.createElement("div");d.id="crl2";d.innerHTML='<button class="btn w">🛵 صفحة المندوب</button>';d.onclick=()=>{location.hash="#/courier"};v.appendChild(d)}
+if(h==="#/admin"&&isAdm()&&fb){if(Date.now()-kt>30000)ldk();
+v.querySelectorAll('select[data-a="st"]').forEach(s=>{const o=S.orders.find(x=>x.id===s.dataset.id),b=s.closest(".box");if(!o||!b)return;
+const t=(o.cid||"")+"|"+(o.arr?1:0)+"|"+K.map(c=>c.id).join();let d=b.querySelector(".cas");if(d&&d.dataset.h===t)return;
+if(!d){d=document.createElement("div");d.className="cas";b.appendChild(d)}d.dataset.h=t;
+d.innerHTML="🛵 المندوب"+(o.arr?" <b>(وصل ✓)</b>":"")+'<select data-cid="'+esc(o.id)+'"><option value="">بدون مندوب</option>'+K.map(c=>'<option value="'+esc(c.id)+'"'+(c.id===o.cid?" selected":"")+">"+esc(c.name)+"</option>").join("")+"</select>"})}};
+document.addEventListener("change",async e=>{const s=e.target;if(!s.dataset||!s.dataset.cid||!isAdm())return;
+try{await fb.collection("orders").doc(s.dataset.cid).update({cid:s.value||firebase.firestore.FieldValue.delete(),arr:firebase.firestore.FieldValue.delete()});toast(s.value?"انسند الطلب للمندوب ✓":"انلغى الإسناد")}catch(x){toast("ما انحفظ، تأكد من تحديث القواعد")}});
+new MutationObserver(mk).observe(v,{childList:true,subtree:true});setInterval(mk,1000);mk()})();
 </script></body></html>
