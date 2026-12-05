@@ -811,4 +811,21 @@ un=fb.collection("orders").where("cid","==",u).onSnapshot(s=>{W=s.docs.map(d=>({
 setInterval(()=>{if(Date.now()-last>=15000)send();const c=window._cu.ok&&window._cu.u?window._cu.u:"";if(c!==uid)sub(c);wk();
 const on=location.hash==="#/courier"&&W.length;bar.style.display=on?"block":"none";if(on)bar.textContent=bar.dataset.m||(pos?"📡 موقعك عم يتبعت للزبون كل 15 ثانية. خلّي الشاشة مفتوحة":"جاري تحديد موقعك...")},1000);
 document.addEventListener("visibilitychange",wk)})();
+(()=>{if(window._p3b||/[?&]old=1/.test(location.search))return;window._p3b=1;
+const Lf=()=>window._lf||(window._lf=new Promise((ok,no)=>{const c=document.createElement("link");c.rel="stylesheet";c.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";document.head.appendChild(c);const s=document.createElement("script");s.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";s.onload=()=>ok(window.L);s.onerror=no;document.head.appendChild(s)}));
+const R=[],OP={};
+const st=document.createElement("style");st.textContent=".trk{margin-top:8px}.trk .mp{height:230px;border-radius:14px;margin-top:8px;z-index:0}.trk .ti{display:block;margin-top:4px}.cdot{width:20px;height:20px;border-radius:50%;background:#7a1630;border:3px solid #f2d27a;box-shadow:0 0 0 4px #7a163044}";document.head.appendChild(st);
+window._tm=(box,oid,lb)=>{if(box.querySelector(".trk"))return;const d=document.createElement("div");d.className="trk";
+d.innerHTML='<button class="gh w" style="width:100%">'+lb+'</button><div class="tw" style="display:none"><div class="mp"></div><small class="ti">جاري التحميل...</small></div>';box.appendChild(d);
+const r={d,m:null,u:null,mk:null,ts:0};R.push(r);
+const open=async()=>{d.querySelector(".tw").style.display="block";const L=await Lf().catch(()=>0),ti=d.querySelector(".ti");if(!L){ti.textContent="ما انحملت الخريطة، تأكد من الإنترنت";return}
+r.m=L.map(d.querySelector(".mp"),{zoomControl:true}).setView([36.2,37.1],13);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(r.m);
+r.u=fb.collection("track").doc(oid).onSnapshot(s=>{if(!s.exists){ti.textContent="المندوب ما بعت موقعه بعد";return}const x=s.data();r.ts=x.ts;const p=[x.lat,x.lng];
+if(!r.mk){r.mk=L.marker(p,{icon:L.divIcon({className:"",html:'<div class="cdot"></div>',iconSize:[20,20]})}).addTo(r.m);r.m.setView(p,16)}else{r.mk.setLatLng(p);r.m.panTo(p)}},()=>{ti.textContent="ما في صلاحية لعرض الموقع"})};
+d.querySelector("button").onclick=()=>{if(OP[oid]){OP[oid]=0;if(r.u)r.u();r.u=null;if(r.m)r.m.remove();r.m=r.mk=null;d.querySelector(".tw").style.display="none"}else{OP[oid]=1;open()}};
+if(OP[oid])open()};
+setInterval(()=>{R.forEach((r,i)=>{if(!document.body.contains(r.d)){if(r.u)r.u();if(r.m)r.m.remove();R.splice(i,1);return}const t=r.d.querySelector(".ti");if(r.ts&&t)t.textContent="آخر تحديث قبل "+Math.max(0,Math.round((Date.now()-r.ts)/1000))+" ثانية"})},1000);
+const v=document.getElementById("v"),mk=()=>{if(location.hash!=="#/admin"||!isAdm())return;
+v.querySelectorAll('select[data-a="st"]').forEach(s=>{const o=S.orders.find(x=>x.id===s.dataset.id),b=s.closest(".box");if(o&&b&&o.status==="way"&&o.cid)window._tm(b,o.id,"🗺️ تتبع المندوب على الخريطة")})};
+new MutationObserver(mk).observe(v,{childList:true,subtree:true});setInterval(mk,1500)})();
 </script></body></html>
