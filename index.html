@@ -976,4 +976,19 @@ d.innerHTML='<div class="t">🏆</div><h3>وصلت 1000 نقطة!</h3><p>مكا�
 d.querySelector("button").onclick=()=>{location.hash="#/checkout"};
 v.querySelector("#lp").after(d)};
 new MutationObserver(mk).observe(v,{childList:true,subtree:true});setInterval(mk,1500);mk()})();
+(()=>{if(window._u1)return;window._u1=1;const v=document.getElementById("v"),st=document.createElement("style");
+st.textContent=".pcs .wg{display:none!important}";document.head.appendChild(st);
+const R=id=>Array.prototype.find.call(S.items,x=>x.id===id),pc=i=>i&&i.unit==="pc",
+wr=a=>{if(!a||a._u1)return a;Object.defineProperty(a,"_u1",{value:1,enumerable:false});const f=a.find;
+Object.defineProperty(a,"find",{value:function(p){for(const i of this)if(pc(i)){const x=Object.assign({},i,{id:i.id+"~500",bid:i.id});if(p(x))return x}return f.call(this,p)},enumerable:false,writable:true,configurable:true});return a},
+d=Object.getOwnPropertyDescriptor(S,"items");
+if(d&&d.get){Object.defineProperty(S,"items",{get:d.get,set:x=>{d.set(x);wr(d.get())},configurable:true,enumerable:true});wr(d.get())}
+const tx=(e,t)=>{if(e&&(e._u!==t||e.textContent.indexOf("للقطعة")<0)){e.innerHTML=t;e._u=t}},
+mk=()=>{let c=0;Object.keys(S.cart).forEach(k=>{const m=k.match(/^(.+)~(250|750|1000)$/);if(m&&pc(R(m[1]))){S.cart[m[1]+"~500"]=(S.cart[m[1]+"~500"]||0)+S.cart[k];delete S.cart[k];c=1}});if(c)sv();
+v.querySelectorAll(".card").forEach(e=>{const a=e.querySelector('[data-a="add"]');if(!a)return;const b=(a.dataset.base||a.dataset.id).split("~")[0],i=R(b);if(!pc(i))return;e.classList.add("pcs");S.wsel[b]=500;tx(e.querySelector(".pr"),fmt(i.price)+' <span class="wsm">للقطعة</span>')});
+const h=location.hash;if(h.indexOf("#/item/")===0){const i=R(h.slice(7)),x=v.querySelector(".box");if(pc(i)&&x){x.classList.add("pcs");S.wsel[i.id]=500;tx(x.querySelector("h3"),fmt(i.price)+' <span class="wsm">للقطعة</span>')}}
+if(h==="#/admin"&&isAdm())v.querySelectorAll('[data-a="del"]').forEach(b=>{const i=R(b.dataset.id);if(!i)return;const s=b.parentNode;let p=s.querySelector("[data-un]");if(!p){p=document.createElement("button");p.className="gh";p.dataset.un=i.id;s.prepend(p)}const t=pc(i)?"🔢 قطعة":"⚖️ وزن";if(p.textContent!==t)p.textContent=t})};
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-un]");if(!b)return;const i=R(b.dataset.un);if(!i)return;try{const u=pc(i)?"kg":"pc";await db.save("items",{...i,unit:u});i.unit=u;toast(u==="pc"?"انحسب بالقطعة ✓":"انحسب بالوزن ✓");draw()}catch(x){toast("ما انحفظ: "+(x.code||x.message))}});
+const os=db.save;db.save=function(n,o){if(n==="items"&&o&&o.id&&!("unit" in o)){const e=R(o.id);if(e&&e.unit)o.unit=e.unit}return os.apply(this,arguments)};
+new MutationObserver(mk).observe(v,{childList:true,subtree:true});setInterval(mk,1500);mk()})();
 </script></body></html>
