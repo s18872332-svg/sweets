@@ -721,4 +721,26 @@ try{au&&au.getRedirectResult&&au.getRedirectResult().then(r=>{if(r&&r.user)ok()}
 const mk=()=>{const f=document.getElementById("lf");if(!f||!au||document.getElementById("gg"))return;const b=f.querySelector(".btn");if(!b)return;
 const d=document.createElement("div");d.id="gg";d.innerHTML='<div class="gd"><span></span>أو<span></span></div><button type="button">'+G+"المتابعة عبر Google</button>";b.after(d)};
 new MutationObserver(mk).observe(v,{childList:true,subtree:true});mk()})();
+(()=>{if(window._c1||/[?&]old=1/.test(location.search))return;window._c1=1;
+const st=document.createElement("style");
+st.textContent="#cr input{width:100%;box-sizing:border-box;margin:5px 0}#cr .cl{display:flex;gap:6px;margin:4px 0 10px}#cr .cl button{flex:1}";document.head.appendChild(st);
+const E={"auth/email-already-in-use":"الإيميل مستخدم، جرّب إيميل تاني","auth/invalid-email":"الإيميل غير صحيح","auth/weak-password":"كلمة السر ضعيفة (6 أحرف على الأقل)","auth/network-request-failed":"ما في اتصال بالإنترنت","permission-denied":"ما في صلاحية، لازم تحدّث القواعد (Rules)"};
+const em=x=>E[x&&x.code]||"ما زبطت ("+String(x&&(x.code||x.message)||"؟").replace("auth/","")+")";
+const val=i=>(document.getElementById(i)||{}).value||"";
+const ld=async()=>{const b=document.getElementById("crl");if(!b)return;
+try{const s=await fb.collection("couriers").get(),a=s.docs.map(d=>({...d.data(),id:d.id}));
+b.innerHTML=a.length?a.map(c=>'<div class="row"><span><b>'+esc(c.name)+'</b><br><small>'+esc(c.email)+'</small></span><span class="tag">'+(c.active?"فعّال":"موقوف")+'</span></div><div class="cl"><button class="gh" data-cr="rs" data-id="'+esc(c.id)+'" data-e="'+esc(c.email)+'">تغيير كلمة السر</button><button class="gh" data-cr="tg" data-id="'+esc(c.id)+'">'+(c.active?"إيقاف الحساب":"تفعيل الحساب")+"</button></div>").join(""):"<small>ما في مندوبين لسا</small>";
+window._cl=a}catch(x){b.innerHTML="<small>ما انقرأت القائمة: "+esc(em(x))+"</small>"}};
+document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest("[data-cr],#crs");if(!t||!isAdm()||t.disabled)return;
+const k=t.id==="crs"?"add":t.dataset.cr;t.disabled=true;
+try{if(k==="rs"){await au.sendPasswordResetEmail(t.dataset.e);toast("انبعت إيميل تغيير كلمة السر للمندوب ✓")}
+else if(k==="tg"){const c=(window._cl||[]).find(x=>x.id===t.dataset.id);if(c){await fb.collection("couriers").doc(c.id).set({name:c.name,email:c.email,active:!c.active,ts:c.ts||Date.now()});toast(c.active?"انوقف الحساب":"انفعّل الحساب")}await ld()}
+else{const n=val("crn").trim(),m=val("cre").trim(),p=val("crp");if(!n||!m||p.length<6){toast("عبّي الاسم والإيميل وكلمة سر 6 أحرف");t.disabled=false;return}
+const sa=firebase.apps.find(a=>a.name==="sec")||firebase.initializeApp(CFG.FIREBASE,"sec"),A=sa.auth();let u;
+try{u=(await A.createUserWithEmailAndPassword(m,p)).user;await u.updateProfile({displayName:n})}finally{}
+const id=u.uid;await A.signOut();
+try{await fb.collection("couriers").doc(id).set({name:n,email:m.toLowerCase(),active:true,ts:Date.now()})}catch(x){toast("انعمل الحساب بس ما انحفظ كمندوب: "+em(x));t.disabled=false;return}
+["crn","cre","crp"].forEach(i=>{document.getElementById(i).value=""});toast("انعمل حساب المندوب ✓ أعطيه الإيميل وكلمة السر");await ld()}}
+catch(x){toast("⚠️ "+em(x))}t.disabled=false});
+window._cf={ld}})();
 </script></body></html>
