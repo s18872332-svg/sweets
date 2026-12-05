@@ -991,4 +991,14 @@ if(h==="#/admin"&&isAdm())v.querySelectorAll('[data-a="del"]').forEach(b=>{const
 document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-un]");if(!b)return;const i=R(b.dataset.un);if(!i)return;try{const u=pc(i)?"kg":"pc";await db.save("items",{...i,unit:u});i.unit=u;toast(u==="pc"?"انحسب بالقطعة ✓":"انحسب بالوزن ✓");draw()}catch(x){toast("ما انحفظ: "+(x.code||x.message))}});
 const os=db.save;db.save=function(n,o){if(n==="items"&&o&&o.id&&!("unit" in o)){const e=R(o.id);if(e&&e.unit)o.unit=e.unit}return os.apply(this,arguments)};
 new MutationObserver(mk).observe(v,{childList:true,subtree:true});setInterval(mk,1500);mk()})();
+(()=>{if(window._pn)return;window._pn=1;
+const U="https://sweets-relay.sweets-subhi.workers.dev",K="7fc43a6e122d3e13c989515300478762",C=window.Capacitor,P=C&&C.Plugins&&C.Plugins.PushNotifications;
+const call=async(p,oid)=>{try{const u=au&&au.currentUser;if(!u)return;const t=await u.getIdToken();await fetch(U+p,{method:"POST",headers:{"content-type":"application/json","authorization":"Bearer "+t,"x-k":K},body:JSON.stringify({oid})})}catch(e){}};
+const os=db.save;db.save=async function(n,o){const had=o&&o.id,r=await os.apply(this,arguments);if(n==="orders"&&r&&r.id)call(had?"/status":"/new",r.id);return r};
+const reg=async()=>{if(!P||!S.user||!fb||window._pr===S.user.id)return;try{let p=await P.checkPermissions();if(p.receive!=="granted")p=await P.requestPermissions();if(p.receive!=="granted")return;window._pr=S.user.id;
+try{await P.createChannel({id:"orders",name:"الطلبات",importance:5,sound:"default",vibration:true})}catch(e){}
+P.addListener("registration",t=>{fb.collection("devices").doc(S.user.id).set({t:t.value,ts:Date.now()}).catch(()=>{})});
+P.addListener("pushNotificationReceived",n=>{try{toast((n.title||"")+" "+(n.body||""))}catch(e){}});
+await P.register()}catch(e){}};
+setInterval(reg,3000);reg()})();
 </script></body></html>
