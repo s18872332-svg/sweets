@@ -924,4 +924,30 @@ setInterval(()=>{const n=Date.now();if(n-l>1500)rs();l=n},500);
 const od=draw;
 draw=function(){if(Date.now()>=q)return od.apply(this,arguments);
 const e=document.documentElement;e.classList.add("o5");clearTimeout(tm);tm=setTimeout(()=>e.classList.remove("o5"),1600);return od.apply(this,arguments)}})();
+<script>
+/* N1: native Google sign-in inside the Android app only */
+(function(){
+if(window._n1)return;window._n1=1;
+var C=window.Capacitor;
+if(!(C&&C.isNativePlatform&&C.isNativePlatform()))return;
+document.addEventListener('click',function(e){
+var b=e.target.closest&&e.target.closest('#gg button');
+if(!b)return;
+e.stopImmediatePropagation();e.preventDefault();
+if(b._busy)return;b._busy=1;
+var P=(C.Plugins||{}).FirebaseAuthentication;
+if(!P){b._busy=0;toast('الميزة غير متاحة');return}
+P.signInWithGoogle({skipNativeAuth:true}).then(function(r){
+var t=r&&r.credential&&r.credential.idToken;
+if(!t)throw new Error('no token');
+return au.signInWithCredential(firebase.auth.GoogleAuthProvider.credential(t));
+}).then(function(){b._busy=0;if(/^#\/(login|signup)/.test(location.hash))location.hash="#/home"}).catch(function(x){
+b._busy=0;
+var m=String((x&&x.message)||x);
+if(/cancel/i.test(m))return;
+toast('تعذر تسجيل الدخول، حاول مرة ثانية');
+});
+},true);
+})();
+</script>
 </script></body></html>
