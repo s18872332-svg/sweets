@@ -1007,4 +1007,5 @@ bc=async(iid,k)=>{try{const u=au&&au.currentUser;if(!u)return;const t=await u.ge
 os=db.save;db.save=async function(n,o){const had=n==="items"&&o&&o.id,old=had?R(o.id):null,oe=old&&old.offer&&old.offer.end,r=await os.apply(this,arguments);
 if(n==="items"&&r&&r.id){const ne=o.offer&&o.offer.end;if(!had){if(confirm("ابعت إشعار للزبائن عن هالصنف الجديد؟"))bc(r.id,"item")}else if(ne&&ne>Date.now()&&ne!==oe){if(confirm("ابعت إشعار للزبائن عن هالعرض؟"))bc(r.id,"offer")}}return r};
 })();
+(()=>{if(window._hm)return;window._hm=1;const o=V.home;V.home=function(){const h=o.apply(this,arguments),f=S.items.filter(i=>S.cat==="الكل"||i.cat===S.cat),a=list(f.slice(0,8)),l=list(f);return a===l?h:h.replace(a,l)}})();
 </script></body></html>
