@@ -846,4 +846,23 @@ const set=x=>{if(x===off)return;off=x;d.classList.toggle("on",x);if(!x){try{if(t
 const chk=async()=>{if(busy)return;busy=1;if(!navigator.onLine){bad=2}else{try{const c=new AbortController(),t=setTimeout(()=>c.abort(),4000);await fetch("https://firestore.googleapis.com/?_="+Date.now(),{mode:"no-cors",cache:"no-store",signal:c.signal});clearTimeout(t);bad=0}catch(e){bad++}}
 set(bad>=2);busy=0};
 addEventListener("offline",chk);addEventListener("online",chk);document.getElementById("offr").onclick=chk;setInterval(chk,5000);chk()})();
+(()=>{if(!window._cu||window._t1||/[?&]old=1/.test(location.search))return;window._t1=1;
+const v=document.getElementById("v"),cp=document.getElementById("cp");if(!cp)return;
+const tb=document.createElement("div"),pg=document.createElement("div");tb.style.cssText="display:none;padding:0 14px";pg.style.cssText="display:none;padding:14px";
+tb.innerHTML='<button class="btn w" style="width:100%;padding:16px">📋 طلبات اليوم (<span id="ctn">0</span>)</button>';
+cp.before(tb);cp.after(pg);
+let O=[],un=null,uid="",op=0;
+const day=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()},tm=t=>new Date(t).toLocaleTimeString("ar",{hour:"numeric",minute:"2-digit"});
+const tg={new:["جديد","#8a6a3a"],prep:["تحضير","#8a6a3a"],way:["بالطريق","#c9852b"],done:["تم التسليم","#3d7a4a"]};
+const A=()=>O.filter(o=>o.status!=="cancel"&&(o.at||o.ts)>=day()).sort((a,b)=>(b.at||b.ts)-(a.at||a.ts));
+const R=()=>{const a=A(),n=document.getElementById("ctn");if(n)n.textContent=a.length;if(!op)return;
+const sum=x=>x.reduce((s,o)=>s+(+o.total||0),0),dn=a.filter(o=>o.status==="done"),cash=a.filter(o=>!o.pay||o.pay==="cod");
+pg.innerHTML='<div style="margin:6px 0 10px"><button class="gh" id="ctb">→ رجوع</button> <b>📋 طلبات اليوم</b></div><div class="box" style="text-align:center"><div style="font-size:30px;font-weight:800;color:#7a1630">'+a.length+' طلب</div><div>المجموع: <b>'+fmt(sum(a))+'</b></div><div>كاش عند الاستلام: <b>'+fmt(sum(cash))+'</b></div><small>سُلّم '+dn.length+' من '+a.length+'</small></div>'+(a.map(o=>{const s=tg[o.status]||tg.new;return'<div class="box"><div class="row"><b>#'+esc(o.id.slice(-5))+" "+esc(o.name)+"</b><b>"+fmt(o.total)+'</b></div><div class="row"><small>'+tm(o.at||o.ts)+'</small><span style="padding:3px 12px;border-radius:12px;background:'+s[1]+';color:#fff;font-size:12px;font-weight:700">'+s[0]+(o.arr&&o.status==="way"?" ✓ وصلت":"")+"</span></div></div>"}).join("")||"<div class='box'>ما في طلبات اليوم</div>")};
+const fx=()=>{const on=location.hash==="#/courier"&&window._cu.ok;if(!on){op=0;tb.style.display=pg.style.display="none";return}
+tb.style.display=op?"none":"block";pg.style.display=op?"block":"none";if(op&&cp.style.display!=="none")cp.style.display="none"};
+document.addEventListener("click",e=>{if(tb.contains(e.target)){op=1;R();fx()}else if(e.target.id==="ctb"){op=0;cp.style.display="block";fx()}});
+new MutationObserver(fx).observe(cp,{attributes:true,attributeFilter:["style"]});
+const sub=u=>{if(un){un();un=null}O=[];uid=u;if(!u)return;un=fb.collection("orders").where("cid","==",u).onSnapshot(s=>{O=s.docs.map(d=>({...d.data(),id:d.id}));R()},()=>{})};
+setInterval(()=>{const u=window._cu.ok&&window._cu.u?window._cu.u:"";if(u!==uid)sub(u);fx()},700);
+document.addEventListener("change",e=>{const s=e.target;if(s.dataset&&s.dataset.cid&&s.value&&isAdm())fb.collection("orders").doc(s.dataset.cid).update({at:Date.now()})})})();
 </script></body></html>
