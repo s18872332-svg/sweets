@@ -895,4 +895,10 @@ const d=document.getElementById("off");if(!d)return;let sh=0,t=0;
 new MutationObserver(()=>{if(d.classList.contains("on")&&!sh)d.classList.remove("on")}).observe(d,{attributes:true,attributeFilter:["class"]});
 setInterval(()=>{if(window._off()){if(!t)t=Date.now();if(!sh&&Date.now()-t>=8000){sh=1;d.classList.add("on")}}else{t=0;if(sh){sh=0;d.classList.remove("on")}}},500);
 if(d.classList.contains("on"))d.classList.remove("on")})();
+(()=>{if(window._f1||!au||/[?&]old=1/.test(location.search))return;window._f1=1;let r=0;
+const ol=V.login;
+V.login=function(){return r?ol.apply(this,arguments):'<div class="mid box" id="f1w" style="text-align:center;opacity:.5;min-height:220px"></div>'};
+const done=()=>{if(r)return;r=1;try{draw()}catch(e){}};
+au.onAuthStateChanged(()=>setTimeout(done,0));
+setTimeout(done,5000)})();
 </script></body></html>
