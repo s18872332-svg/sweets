@@ -743,4 +743,16 @@ try{await fb.collection("couriers").doc(id).set({name:n,email:m.toLowerCase(),ac
 ["crn","cre","crp"].forEach(i=>{document.getElementById(i).value=""});toast("انعمل حساب المندوب ✓ أعطيه الإيميل وكلمة السر");await ld()}}
 catch(x){toast("⚠️ "+em(x))}t.disabled=false});
 window._cf={ld}})();
+(()=>{if(!window._cf||window._c1b||/[?&]old=1/.test(location.search))return;window._c1b=1;
+const v=document.getElementById("v"),ld=window._cf.ld;let d=null;
+const sh=on=>{if(!d)return;d.style.display=on?"block":"none";v.style.display=on?"none":"";if(on){ld();scrollTo(0,0)}};
+const mk=()=>{const adm=location.hash==="#/admin"&&isAdm()&&fb;
+if(!adm){if(d&&d.style.display!=="none")sh(0);return}
+if(!d){d=document.createElement("div");d.id="cr";d.style.cssText="display:none;padding:14px";
+d.innerHTML='<button class="gh" id="crb">→ رجوع للوحة المدير</button><div class="box"><h3>🛵 المندوبين</h3><div id="crl"><small>جاري التحميل...</small></div></div><div class="box"><h3>إضافة مندوب جديد</h3><input id="crn" placeholder="اسم المندوب" maxlength="40"><input id="cre" type="email" placeholder="الإيميل"><input id="crp" type="text" placeholder="كلمة السر (6 أحرف على الأقل)"><button class="btn w" id="crs">إنشاء حساب المندوب</button></div>';
+v.after(d)}
+const g=document.querySelector("#adh .g");if(g&&!g.querySelector("#crt")){const b=document.createElement("button");b.className="hb";b.id="crt";b.innerHTML="<i>🛵</i>المندوبين";g.appendChild(b)}};
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("#crt,#crb");if(t)sh(t.id==="crt")});
+addEventListener("hashchange",()=>sh(0));
+new MutationObserver(mk).observe(v,{childList:true,subtree:true});setInterval(mk,1000);mk()})();
 </script></body></html>
