@@ -1492,4 +1492,14 @@ cp.querySelectorAll(".box").forEach(b=>{const x=b.querySelector("[data-cp][data-
 const d=document.createElement("div");d.className="tr9";d.textContent="📍 الزبون حدد موقعه على الخريطة";cb.before(d);
 const a=document.createElement("a");a.className="tr9m";a.target="_blank";a.href="https://www.google.com/maps/dir/?api=1&destination="+l.lat+","+l.lng;a.textContent="🗺️ افتح بالخرائط";cb.before(a)})}catch(e){}},800);
 })();
+(()=>{if(window._tr10)return;window._tr10=1;
+const PH="📍 موقع الزبون على الخريطة",$=i=>document.getElementById(i);
+const hasLoc=()=>{try{const l=JSON.parse(localStorage.getItem("tr7loc_"+(S.user?S.user.id:"")));return !!(l&&l.lat&&l.lng)}catch(e){return false}};
+const hide=(e,h)=>{if(h)e.style.setProperty("display","none","important");else e.style.removeProperty("display")};
+setInterval(()=>{try{const v=$("v"),ph=$("ph"),ad=$("ad");if(!v||!ph||!ad||!v.querySelector('[data-a="order"]'))return;
+const w=v.querySelector(".tr7w");if(w&&ph.nextElementSibling!==w)ph.after(w);
+const on=hasLoc()&&S.type==="delivery";
+if(on){if(!ad.value.trim())ad.value=PH;hide(ad,1)}else{if(ad.value===PH)ad.value="";hide(ad,0)}}catch(e){}},400);
+window.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-a="order"]');if(!b)return;const p=$("ph");if(!p||String(p.value||"").replace(/\D/g,"").length<6){e.stopImmediatePropagation();e.preventDefault();if(typeof toast==="function")toast("اكتب رقم الهاتف أول");try{p&&p.focus()}catch(x){}}},true);
+})();
 </script></body></html>
