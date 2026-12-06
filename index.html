@@ -1506,4 +1506,24 @@ window.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('
 const st=document.createElement("style");st.textContent="html.tr11c #tkv a.tr7m{display:none!important}";document.head.appendChild(st);
 setInterval(()=>{try{const ok=(typeof isAdm==="function"&&isAdm())||(window._cu&&window._cu.ok);document.documentElement.classList.toggle("tr11c",!ok)}catch(e){}},300);
 })();
+(()=>{if(window._tr12)return;window._tr12=1;
+const st=document.createElement("style");st.textContent="#ts,#ts.on{position:fixed!important;top:50%!important;bottom:auto!important;left:50%!important;right:auto!important;transform:translate(-50%,-50%)!important;width:max-content;max-width:80vw;box-sizing:border-box;text-align:center;white-space:normal;line-height:1.7;z-index:2147483600!important;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility .3s!important}#ts.t12{opacity:1;visibility:visible}";
+document.head.appendChild(st);
+const t=document.getElementById("ts");if(t){let tm=0,last="";const show=()=>{if(!t.textContent.trim())return;t.classList.add("t12");clearTimeout(tm);tm=setTimeout(()=>t.classList.remove("t12"),5000)};
+new MutationObserver(()=>{const on=t.classList.contains("on"),tx=t.textContent;if(on&&(tx!==last||!t.classList.contains("t12"))){last=tx;show()}if(!on&&!t.classList.contains("t12"))last=""}).observe(t,{attributes:true,attributeFilter:["class"],childList:true,characterData:true,subtree:true})}
+// more forgiving location fix
+const K=()=>"tr7loc_"+(S.user?S.user.id:""),tt=m=>{if(typeof toast==="function")toast(m)};
+const paint=b=>{let l=null;try{l=JSON.parse(localStorage.getItem(K()))}catch(e){}b.className="tr7b"+(l?" ok":"");b.textContent=l?"✓ تم تحديد موقعك (اضغط للتحديث)":"📍 حدد موقعي"};
+let busy=0;
+window.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#tr7b");if(!b)return;e.stopImmediatePropagation();e.preventDefault();if(busy)return;busy=1;
+const g=navigator.geolocation;let done=0,best=null,wid=null,tk=0,n=0;b.disabled=true;b.className="tr7b";b.textContent="جاري تحديد موقعك...";
+const fin=(p,why)=>{if(done)return;done=1;busy=0;b.disabled=false;clearTimeout(tk);clearInterval(cd);if(wid!==null){try{g.clearWatch(wid)}catch(x){}}
+if(p){try{localStorage.setItem(K(),JSON.stringify({lat:+p.coords.latitude.toFixed(6),lng:+p.coords.longitude.toFixed(6),ts:Date.now()}))}catch(x){}paint(b);tt("تم تحديد موقعك ✓")}else{paint(b);tt(why===1?"فعّل صلاحية الموقع للتطبيق من الإعدادات وجرّب مرة ثانية":"ما قدرنا نحدد موقعك. شغّل الموقع (GPS) وجرّب برا أو قرب شباك. بتقدر تكمل الطلب بالعنوان")}};
+if(!g){fin(null,0);return}
+const cd=setInterval(()=>{if(!done&&++n<=30)b.textContent="جاري تحديد موقعك... "+n},1000);
+tk=setTimeout(()=>fin(best,0),30000);
+const bad=x=>{if(x&&x.code===1)fin(null,1)};
+g.getCurrentPosition(p=>fin(p),x=>{bad(x)},{timeout:10000,maximumAge:600000,enableHighAccuracy:false});
+if(g.watchPosition)wid=g.watchPosition(p=>{if(done)return;if(!best||p.coords.accuracy<best.coords.accuracy)best=p;if(p.coords.accuracy<=300)fin(p)},bad,{enableHighAccuracy:true,timeout:25000,maximumAge:0})},true);
+})();
 </script></body></html>
