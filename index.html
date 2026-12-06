@@ -1397,4 +1397,11 @@ setInterval(()=>{const v=$("tkv");if(!v){ob=null;t0=0;return}
 if(!t0)t0=Date.now();
 const b=$("tkbub");if(b&&!ob){ob=new MutationObserver(fix);ob.observe(b,{childList:true,subtree:true,characterData:true});fix()}
 const l=$("tkloc");if(l&&Date.now()-t0>15000&&!v.querySelector(".hm"))l.style.display="block"},500)})();
+(()=>{if(window._tr4)return;window._tr4=1;const $=i=>document.getElementById(i);
+const st=document.createElement("style");st.textContent="html.tkord #v .trk{display:none!important}";document.head.appendChild(st);
+const cls=()=>document.documentElement.classList.toggle("tkord",location.hash==="#/orders");cls();addEventListener("hashchange",cls);
+const mk=()=>{cls();if(location.hash!=="#/orders"||!S.user)return;const v=$("v");if(!v)return;
+v.querySelectorAll(".box").forEach(bx=>{const b=bx.querySelector(".row b");if(!b||bx.querySelector(".tk2"))return;const k=b.textContent.replace("#","").trim().split(" ")[0],o=S.orders.find(x=>x.uid===S.user.id&&x.id.slice(-5)===k);
+if(o&&o.status==="way"&&o.cid){const n=document.createElement("button");n.className="btn w tk2";n.dataset.oid=o.id;n.textContent="🛵 تتبع مندوب التوصيل";bx.appendChild(n)}})};
+const v=$("v");if(v)new MutationObserver(mk).observe(v,{childList:true,subtree:true});setInterval(mk,500)})();
 </script></body></html>
