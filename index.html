@@ -1255,4 +1255,86 @@ if(e.target.closest("#pgb button")){if(history.state&&history.state.pg)history.b
 addEventListener("popstate",()=>{if(v.dataset.s){v.removeAttribute("data-s");sync();scrollTo(0,0)}})})();
 (()=>{if(window._pg2)return;window._pg2=1;const st=document.createElement("style");
 st.textContent="#v[data-s]:has(#tl) #wh{display:none!important}#v[data-s]:not([data-s=r]):has(#tl) #lp,#v[data-s]:not([data-s=r]):has(#tl) #lr,#v[data-s]:not([data-s=r]):has(#tl) #lb{display:none!important}";document.head.appendChild(st)})();
-</script></body></html>
+(()=>{if(window._tr1||/[?&]old=1/.test(location.search))return;window._tr1=1;
+const $=i=>document.getElementById(i),ph=s=>String(s||"").replace(/\D/g,""),FV=firebase.firestore.FieldValue;
+const pend={},cph={};
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("#crs");if(!t)return;const m=(($("cre")||{}).value||"").trim().toLowerCase(),p=ph(($("crh")||{}).value);if(m&&p)pend[m]=p},true);
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-ph]");if(!b||!isAdm())return;
+const c=(window._cl||[]).find(x=>x.id===b.dataset.ph),p=ph(prompt("رقم المندوب مع 963 (مثال 963944123456)",c&&c.phone||""));
+if(p.length<10){toast("الرقم غير صحيح");return}
+try{await fb.collection("couriers").doc(b.dataset.ph).set({phone:p},{merge:true});if(c)c.phone=p;cph[b.dataset.ph]=p;b.textContent="📞 "+p;toast("انحفظ الرقم ✓")}catch(x){toast("ما انحفظ، تأكد من القواعد")}});
+let sy=0;
+setInterval(async()=>{if(!isAdm()||!$("crn"))return;
+if(!$("crh")&&$("crs")){const i=document.createElement("input");i.id="crh";i.type="tel";i.placeholder="رقم المندوب مع 963 (مثال 963944123456)";$("crs").before(i)}
+(window._cl||[]).forEach(c=>{document.querySelectorAll('[data-cr="tg"][data-id="'+c.id+'"]').forEach(t=>{const w=t.parentNode;if(w&&!w.querySelector("[data-ph]")){const b=document.createElement("button");b.className="gh";b.dataset.ph=c.id;b.textContent=c.phone?"📞 "+c.phone:"📞 أضف رقم";w.appendChild(b)}})});
+if(Date.now()-sy<4000)return;sy=Date.now();
+try{(await fb.collection("couriers").get()).docs.forEach(d=>{const c=d.data();if(c.phone){cph[d.id]=c.phone;return}
+const m=String(c.email||"").toLowerCase(),p=pend[m]||cph[d.id];if(p){fb.collection("couriers").doc(d.id).set({phone:p},{merge:true}).catch(()=>{});cph[d.id]=p;delete pend[m]}})}catch(x){}},1500);
+document.addEventListener("change",async e=>{const s=e.target;if(!s.dataset||!s.dataset.cid||!isAdm())return;
+try{let u={cname:FV.delete(),cphone:FV.delete()};if(s.value){const d=await fb.collection("couriers").doc(s.value).get();if(d.exists)u={cname:d.data().name||"",cphone:ph(d.data().phone)}}
+await fb.collection("orders").doc(s.dataset.cid).update(u)}catch(x){}});
+const st=document.createElement("style");st.textContent=`html.tkon,html.tkon body{overflow:hidden!important}
+#tkv{position:fixed;inset:0;z-index:99999;background:#fbf3dc;direction:rtl;display:flex;flex-direction:column;font-family:inherit}
+#tkv .hd{display:flex;align-items:center;justify-content:space-between;padding:14px 14px 10px;background:linear-gradient(180deg,#fff8e0,#f6e6b0);border-bottom:2px solid #d9ad45;color:#5a1426;font-weight:800;font-size:18px}
+#tkv .bk{width:36px;height:36px;min-width:36px;padding:0;border-radius:50%;background:#fff;border:2px solid #d9ad45;color:#5a1426;font-size:18px;display:flex;align-items:center;justify-content:center}
+#tkv #tkm{flex:1;position:relative;z-index:0}
+#tkv .bub{position:absolute;top:14px;right:50%;transform:translateX(50%);z-index:1000;background:#fff;border:2px solid #d9ad45;border-radius:14px;padding:6px 12px;font-size:13px;font-weight:bold;color:#5a1426;box-shadow:0 4px 12px #0003;text-align:center;max-width:80%}
+#tkv .bub small{display:block;font-weight:normal;color:#777;font-size:10px}
+#tkv .cd{background:#fffaf0;border-radius:22px 22px 0 0;padding:14px 16px 18px;box-shadow:0 -6px 18px #4a0b1930;border-top:2px solid #d9ad45;position:relative;z-index:1000}
+#tkv .cr{display:flex;align-items:center;gap:10px}
+#tkv .av{width:54px;height:54px;min-width:54px;border-radius:50%;background:linear-gradient(135deg,#7a1c36,#4a0b19);color:#ffe9a8;font-size:24px;font-weight:800;display:flex;align-items:center;justify-content:center;border:3px solid #d9ad45}
+#tkv .nm{flex:1;color:#5a1426;font-weight:800;font-size:17px}#tkv .nm small{display:block;color:#8a7a50;font-weight:normal;font-size:12px}
+#tkv .ab{width:46px;height:46px;min-width:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;text-decoration:none;box-shadow:0 3px 8px #0003}
+#tkv .tks{display:flex;justify-content:space-between;margin-top:16px;position:relative}
+#tkv .tks:before{content:"";position:absolute;top:13px;right:16.6%;left:16.6%;height:3px;background:#e4d6a8}
+#tkv .tks .tkf{position:absolute;top:13px;right:16.6%;height:3px;background:#7a1c36;transition:width .5s}
+#tkv .tkp{width:33.3%;text-align:center;font-size:12px;font-weight:bold;color:#9a8a60;position:relative;z-index:1}
+#tkv .tkp i{display:flex;width:28px;height:28px;border-radius:50%;margin:0 auto 4px;background:#e4d6a8;color:#fff;align-items:center;justify-content:center;font-style:normal;font-size:14px}
+#tkv .tkp.on{color:#5a1426}#tkv .tkp.on i{background:#7a1c36;box-shadow:0 0 0 3px #d9ad4588}
+#tkv #tkab{display:flex;gap:8px}
+#tkv .cdot{width:22px;height:22px;border-radius:50%;background:#7a1630;border:3px solid #f2d27a;box-shadow:0 0 0 5px #7a163044}
+#tkv .hm{font-size:26px;line-height:26px}
+.tk2{margin-top:8px}`;document.head.appendChild(st);
+const Lf=()=>window.L?Promise.resolve(window.L):window._lf2||(window._lf2=new Promise((ok,no)=>{const c=document.createElement("link");c.rel="stylesheet";c.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";document.head.appendChild(c);const s=document.createElement("script");s.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";s.onload=()=>ok(window.L);s.onerror=no;document.head.appendChild(s)}));
+const hv=(a,b)=>{const r=x=>x*Math.PI/180,q=Math.sin(r(b[0]-a[0])/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(r(b[1]-a[1])/2)**2;return 12742000*Math.asin(Math.sqrt(q))};
+const fd=m=>m<1000?"حوالي "+Math.max(10,Math.round(m/10)*10)+" متر":"حوالي "+(m/1000).toFixed(1)+" كم";
+let cl=null;
+const open=oid=>{if(cl)cl();
+const o=document.createElement("div");o.id="tkv";
+o.innerHTML='<div class="hd"><button class="bk" id="tkb">→</button><span>تتبع مندوب التوصيل</span><span style="width:36px"></span></div><div id="tkm"><div class="bub" id="tkbub">جاري التحميل...</div></div><div class="cd"><div class="cr"><div class="av" id="tkav">🛵</div><div class="nm"><span id="tkn">المندوب</span><small>مندوب التوصيل</small></div><span id="tkab"></span></div><div class="tks"><span class="tkf" id="tku" style="width:0"></span><div class="tkp" id="s1"><i>✓</i>قيد التجهيز</div><div class="tkp" id="s2"><i>🛵</i>في الطريق</div><div class="tkp" id="s3"><i>🏠</i>تم التوصيل</div></div></div>';
+document.body.appendChild(o);document.documentElement.classList.add("tkon");history.pushState({tkv:1},"");
+let info2="",m=null,L=null,cm=null,hm=null,ln=null,dest=null,cp=null,ts=0,lr=0,lo=null,info="",dead=0,unO=null,unT=null,fit=0,tm=0;
+const bub=$("tkbub");
+const close=()=>{if(dead)return;dead=1;if(unO)unO();if(unT)unT();clearInterval(tm);if(m)m.remove();o.remove();document.documentElement.classList.remove("tkon");cl=null;removeEventListener("popstate",pop)};
+const pop=()=>close();addEventListener("popstate",pop);cl=close;
+$("tkb").onclick=()=>{if(history.state&&history.state.tkv)history.back();else close()};
+const draw=(pts,dash)=>{if(ln)ln.remove();ln=L.polyline(pts,dash?{color:"#7a1c36",weight:4,dashArray:"6 8"}:{color:"#7a1c36",weight:5}).addTo(m)};
+const route=async()=>{if(!cp||!dest||!m)return;if(lo&&Date.now()-lr<45000)return;if(lo&&hv(lo,cp)<150)return;lr=Date.now();lo=cp;
+const ac=new AbortController(),t=setTimeout(()=>ac.abort(),5000);
+try{const r=await fetch("https://router.project-osrm.org/route/v1/driving/"+cp[1]+","+cp[0]+";"+dest[1]+","+dest[0]+"?overview=full&geometries=geojson",{signal:ac.signal});const j=await r.json();clearTimeout(t);
+if(j.code!=="Ok"||!j.routes||!j.routes[0])throw 0;const q=j.routes[0];if(dead)return;draw(q.geometry.coordinates.map(c=>[c[1],c[0]]));
+info="المندوب على بعد "+fd(q.distance);info2=" حسب الطريق · حوالي "+Math.max(1,Math.round(q.duration/60))+" دقائق"
+}catch(x){clearTimeout(t);if(dead)return;draw([cp,dest],1);info="المندوب على بعد "+fd(hv(cp,dest));info2=" بخط مستقيم (الخدمة غير متاحة)";lr=Date.now()-30000}
+txt2()};
+const txt2=()=>{if(!cp){bub.innerHTML="المندوب لسا ما بعت موقعه";return}
+const ago=ts?Math.max(0,Math.round((Date.now()-ts)/1000)):0;
+bub.innerHTML=(info||"موقع المندوب على الخريطة")+"<small>"+(dest?(info2||""):"فعّل إذن الموقع لتشوف المسافة")+" · تحديث قبل "+ago+" ثانية</small>"};
+const mkIc=(L,h)=>L.divIcon({className:"",html:h,iconSize:[26,26]});
+Lf().then(l=>{if(dead)return;L=l;
+m=L.map("tkm",{zoomControl:false,attributionControl:false}).setView([35.4475,36.65],14);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19}).addTo(m);
+const pt=p=>{cp=p;if(!cm)cm=L.marker(p,{icon:mkIc(L,'<div class="cdot"></div>')}).addTo(m);else cm.setLatLng(p);
+if(!fit){fit=1;m.setView(p,16)}else if(!m.getBounds().contains(p))m.panTo(p);route();txt2()};
+unT=fb.collection("track").doc(oid).onSnapshot(s=>{if(!s.exists){txt2();return}const x=s.data();ts=x.ts;pt([x.lat,x.lng])},()=>{bub.textContent="ما في صلاحية لعرض الموقع"});
+if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>{if(dead)return;dest=[p.coords.latitude,p.coords.longitude];hm=L.marker(dest,{icon:mkIc(L,'<div class="hm">🏠</div>')}).addTo(m);if(cp){m.fitBounds([cp,dest],{paddingTopLeft:[50,110],paddingBottomRight:[50,40]});route()}},()=>{},{timeout:10000,maximumAge:60000})}).catch(()=>{bub.textContent="ما انحملت الخريطة، تأكد من الإنترنت"});
+unO=fb.collection("orders").doc(oid).onSnapshot(s=>{if(!s.exists)return;const x=s.data(),n=x.cname||"",p=ph(x.cphone),a=$("tkab");
+$("tkn").textContent=n||"المندوب";$("tkav").textContent=n?n.trim().charAt(0):"🛵";
+if(a)a.innerHTML=p?'<a class="ab" style="background:#25a244" target="_blank" href="https://wa.me/'+p+'">💬</a> <a class="ab" style="background:#2e9b4e" href="tel:+'+p+'">📞</a>':"";
+const k=x.status==="done"?3:x.status==="way"?2:1;[1,2,3].forEach(i=>$("s"+i).classList.toggle("on",i<=k));$("tku").style.width=((k-1)*33.3)+"%"},()=>{});
+tm=setInterval(txt2,1000)};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".tk2");if(b)open(b.dataset.oid)});
+setInterval(()=>{if(location.hash!=="#/orders"||!S.user)return;const v=$("v");
+v.querySelectorAll(".box").forEach(bx=>{const b=bx.querySelector(".row b");if(!b)return;const k=b.textContent.replace("#","").trim().split(" ")[0],o=S.orders.find(x=>x.uid===S.user.id&&x.id.slice(-5)===k);
+if(o&&o.status==="way"&&o.cid){const t=bx.querySelector(".trk");if(t)t.style.display="none";if(!bx.querySelector(".tk2")){const n=document.createElement("button");n.className="btn w tk2";n.dataset.oid=o.id;n.textContent="🛵 تتبع مندوب التوصيل";bx.appendChild(n)}}})},1500);
+})();
+ </script></body></html>
