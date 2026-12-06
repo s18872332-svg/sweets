@@ -1158,4 +1158,9 @@ const s=[...document.querySelectorAll('select[data-a="st"]')].find(x=>x.dataset.
 e.stopPropagation();e.preventDefault();s.value="cancel";s.dispatchEvent(new Event("change",{bubbles:true}))},true)}
 /* ND4: bring back the normal Android permission dialog right after login (checkout card stays as fallback) */
 if(!window._nd4){window._nd4=1;try{Object.defineProperty(window,"_pr",{configurable:true,writable:true,value:undefined})}catch(e){window._pr=undefined}}
+/* ND6: Android permission dialog once (no retry loop). Add after ND4. */
+if(!window._nd6){window._nd6=1;const P=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.PushNotifications;
+if(P){let g=null,pr,K="nd6a";const gp=async()=>{try{g=(await P.checkPermissions()).receive}catch(e){}};gp();setInterval(gp,2000);
+try{Object.defineProperty(window,"_pr",{configurable:true,get(){const u=S.user&&S.user.id;if(!u||pr===u)return pr;if(g===null)return u;
+if(g==="granted")return pr;if(/^prompt/.test(g)&&localStorage[K]!==u){localStorage[K]=u;return pr}return u},set(x){pr=x}})}catch(e){}}}
 </script></body></html>
