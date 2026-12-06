@@ -1191,4 +1191,8 @@ if(!f)return;e.stopPropagation();e.preventDefault();f()},true)}
 /* CP1: bring back the discount code box in the cart (the couriers page used the same id "cp" and hid it) */
 if(!window._cp1){window._cp1=1;const s=document.createElement("style");
 s.textContent="#v input#cp{display:block!important;flex:1;min-width:0;box-sizing:border-box;padding:10px 12px!important}";document.head.appendChild(s)}
+(()=>{if(window._asg1)return;window._asg1=1;
+const U="https://sweets-relay.sweets-subhi.workers.dev",K="7fc43a6e122d3e13c989515300478762";
+const go=async(oid,n)=>{try{const u=firebase.auth().currentUser;if(!u)return;const t=await u.getIdToken(),r=await fetch(U+"/assign",{method:"POST",headers:{"content-type":"application/json","authorization":"Bearer "+t,"x-k":K},body:JSON.stringify({oid})}),x=await r.text();if(x==="nocid"&&n<2)setTimeout(()=>go(oid,n+1),2500);else if(x==="ok")toast("انبعت إشعار للمندوب ✓");else if(x==="nodev")toast("المندوب ما فتح التطبيق بعد (ما في إشعار)")}catch(e){}};
+document.addEventListener("change",e=>{const s=e.target;if(!s||!s.dataset||!s.dataset.cid||!s.value)return;const oid=s.dataset.cid;setTimeout(()=>go(oid,0),1500)})})();
 </script></body></html>
