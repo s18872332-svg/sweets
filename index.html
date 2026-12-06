@@ -1211,4 +1211,8 @@ const t0=Date.now(),q=setInterval(()=>{const e=Date.now()-t0,c=document.getEleme
 if(!d){clearInterval(q);return}
 if(cl.ok&&c&&c.style.display==="block"&&c.innerHTML.indexOf("طلبات التوصيل")>=0&&e>600){clearInterval(q);off(0)}
 else if(e>7000){clearInterval(q);if(!cl.ok)sv(0);off(!cl.ok)}},150)})();
+(()=>{if(window._ar1)return;window._ar1=1;
+const U="https://sweets-relay.sweets-subhi.workers.dev",K="7fc43a6e122d3e13c989515300478762";
+const go=async(oid,n)=>{try{const u=firebase.auth().currentUser;if(!u)return;const t=await u.getIdToken(),r=await fetch(U+"/arrived",{method:"POST",headers:{"content-type":"application/json","authorization":"Bearer "+t,"x-k":K},body:JSON.stringify({oid})}),x=await r.text();if(x==="noarr"&&n<2)setTimeout(()=>go(oid,n+1),2500)}catch(e){}};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-cp="arr"]');if(!b||!b.dataset.id)return;const oid=b.dataset.id;setTimeout(()=>go(oid,0),1500)})})();
 </script></body></html>
