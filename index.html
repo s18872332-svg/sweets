@@ -1467,4 +1467,15 @@ setInterval(()=>{try{if(typeof isAdm!=="function"||!isAdm()||!fb||!Array.isArray
 S.orders.forEach(o=>{if(!o||!o.id||!o.loc||dn[o.id]||(o.status!=="done"&&o.status!=="cancel"))return;dn[o.id]=1;
 fb.collection("orders").doc(o.id).update({loc:firebase.firestore.FieldValue.delete()}).then(()=>{delete o.loc}).catch(()=>{delete dn[o.id]})})}catch(e){}},5000);
 })();
+(()=>{if(window._tr7b)return;window._tr7b=1;
+const $=i=>document.getElementById(i);let oid=null;
+const pick=e=>{const b=e.target.closest&&e.target.closest(".tk2,.tk5");if(b&&b.dataset.oid)oid=b.dataset.oid};
+window.addEventListener("click",pick,true);window.addEventListener("pointerdown",pick,true);
+const g0=navigator.geolocation&&navigator.geolocation.getCurrentPosition.bind(navigator.geolocation);
+if(g0)navigator.geolocation.getCurrentPosition=function(ok,er,o){const t=$("tkv");if(t&&oid&&typeof fb!=="undefined"&&fb){const id=oid,x=(S.orders||[]).find(q=>q.id===id);if(!(x&&x.loc)){fb.collection("orders").doc(id).get().then(d=>{const l=d.exists&&d.data().loc;if(l&&l.lat&&l.lng){document.documentElement.classList.remove("tk5a");ok({coords:{latitude:l.lat,longitude:l.lng,accuracy:20}})}else g0(ok,er,o)}).catch(()=>g0(ok,er,o));return}}return g0(ok,er,o)};
+const sv=db.save.bind(db);db.save=async function(n,o){const r=await sv(n,o);try{if(n==="orders"&&o&&!o.id&&o.type==="delivery"&&r&&r.id&&typeof toast==="function")setTimeout(()=>toast(r.loc?"انرسل الطلب مع موقعك 📍":"انرسل الطلب بدون موقع"),1200)}catch(e){}return r};
+const st=document.createElement("style");st.textContent=".tr7d{font-size:12px;margin:4px 0;color:#8a6a3a}.tr7d.y{color:#2d6a1f;font-weight:bold}";document.head.appendChild(st);
+setInterval(()=>{try{if(typeof isAdm!=="function"||!isAdm()||location.hash!=="#/admin")return;const v=$("v");if(!v)return;
+v.querySelectorAll('select[data-a="st"]').forEach(s=>{const o=(S.orders||[]).find(x=>x.id===s.dataset.id),b=s.closest(".box");if(!o||!b||o.type!=="delivery")return;let d=b.querySelector(".tr7d");if(!d){d=document.createElement("div");d.className="tr7d";b.appendChild(d)}const h=!!(o.loc&&o.loc.lat);d.className="tr7d"+(h?" y":"");d.textContent=h?"📍 الزبون حدد موقعه":"بدون موقع محدد"})}catch(e){}},1000);
+})();
 </script></body></html>
