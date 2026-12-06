@@ -1188,4 +1188,7 @@ if(b=T.closest('button[data-a="del"]')){const it=((typeof S!=="undefined"&&S.ite
 else if(T.dataset&&T.dataset.cd){b=T;const c=b.dataset.cd;f=()=>ask("🏷️","حذف كود الخصم؟","ما رح يشتغل الكود بعد هلق.",c,0,()=>{const n=[...document.querySelectorAll("[data-cd]")].find(y=>y.dataset.cd===c);if(n)run(n)})}
 else if(b=T.closest("#st2rs")){f=()=>ask("⚠️","مسح كل الطلبات؟","رح ينمسحو نهائياً وما بتقدر ترجعن. اكتب كلمة «مسح» للتأكيد.","","مسح",()=>{const n=document.getElementById("st2rs");if(n)run(n)})}
 if(!f)return;e.stopPropagation();e.preventDefault();f()},true)}
+/* CP1: bring back the discount code box in the cart (the couriers page used the same id "cp" and hid it) */
+if(!window._cp1){window._cp1=1;const s=document.createElement("style");
+s.textContent="#v input#cp{display:block!important;flex:1;min-width:0;box-sizing:border-box;padding:10px 12px!important}";document.head.appendChild(s)}
 </script></body></html>
