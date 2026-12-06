@@ -1226,4 +1226,9 @@ const t0=Date.now(),q=setInterval(()=>{const e=Date.now()-t0,c=document.getEleme
 if(!on){clearInterval(q);return}
 if(window._cu.ok&&c&&c.style.display==="block"&&c.innerHTML.indexOf("طلبات التوصيل")>=0&&e>400){clearInterval(q);off(0)}
 else if(e>7000){clearInterval(q);off(!window._cu.ok)}},150)})();
+(()=>{if(window._wy1)return;window._wy1=1;
+const U="https://sweets-relay.sweets-subhi.workers.dev",K="7fc43a6e122d3e13c989515300478762";
+const go=async(oid,n)=>{try{const u=firebase.auth().currentUser;if(!u)return;const d=await fb.collection("orders").doc(oid).get();if(!d.exists||d.data().status!=="way"){if(n<6)setTimeout(()=>go(oid,n+1),1000);return}
+const t=await u.getIdToken();await fetch(U+"/status",{method:"POST",headers:{"content-type":"application/json","authorization":"Bearer "+t,"x-k":K},body:JSON.stringify({oid})})}catch(e){}};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-cp="way"]');if(!b||!b.dataset.id)return;const oid=b.dataset.id;setTimeout(()=>go(oid,0),1000)})})();
 </script></body></html>
