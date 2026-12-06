@@ -1163,4 +1163,14 @@ if(!window._nd6){window._nd6=1;const P=window.Capacitor&&Capacitor.Plugins&&Capa
 if(P){let g=null,pr,K="nd6a";const gp=async()=>{try{g=(await P.checkPermissions()).receive}catch(e){}};gp();setInterval(gp,2000);
 try{Object.defineProperty(window,"_pr",{configurable:true,get(){const u=S.user&&S.user.id;if(!u||pr===u)return pr;if(g===null)return u;
 if(g==="granted")return pr;if(/^prompt/.test(g)&&localStorage[K]!==u){localStorage[K]=u;return pr}return u},set(x){pr=x}})}catch(e){}}}
+/* RV1: nice card instead of the old "حذف هالتقييم؟" box (admin reviews) */
+if(!window._rv1){window._rv1=1;const st=document.createElement("style");
+st.textContent="#rv1{position:fixed;inset:0;z-index:99999;background:rgba(40,12,20,.55);display:flex;align-items:center;justify-content:center;padding:20px}#rv1 .c{background:linear-gradient(160deg,#fffaf0,#f7e8c4);border:2px solid #d9ad45;border-radius:22px;padding:20px 16px;max-width:340px;width:100%;direction:rtl;text-align:center;color:#5a1426;box-shadow:0 12px 40px rgba(0,0,0,.35)}#rv1 .i{font-size:40px}#rv1 h3{margin:6px 0 4px;font-size:18px}#rv1 .q{margin:10px 0 14px;padding:10px;border-radius:12px;background:#fff;border:1px solid #e6cf94;font-size:14px;line-height:1.6;color:#5a3a2a;text-align:right;word-break:break-word}#rv1 .a{display:flex;gap:8px}#rv1 button{flex:1;width:auto!important;height:auto!important;min-width:0!important;border-radius:14px!important;padding:12px!important;font-size:15px;font-weight:bold;font-family:inherit;box-shadow:none!important}#rv1 .go{background:#b3261e!important;color:#fff!important;border:0!important}#rv1 .bk{background:#fff!important;color:#5a1426!important;border:1px solid #d9ad45!important}";
+document.head.appendChild(st);let ok=0;
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-rvm="del"]');if(!b||ok||document.getElementById("rv1"))return;
+e.stopPropagation();e.preventDefault();const id=b.dataset.id,r=((typeof S!=="undefined"&&S.rv)||[]).find(x=>x.id===id)||{},d=document.createElement("div");d.id="rv1";
+d.innerHTML='<div class="c"><div class="i">🗑️</div><h3>حذف هالتقييم؟</h3><div class="q"></div><div class="a"><button class="bk" data-x="bk">تراجع</button><button class="go" data-x="go">حذف</button></div></div>';
+d.querySelector(".q").textContent=(r.stars?"⭐".repeat(Math.min(5,r.stars))+" ":"")+(r.name||"")+(r.text?": "+r.text:"");
+document.body.appendChild(d);d.onclick=x=>{const t=x.target.closest("[data-x]");if(!t&&x.target!==d)return;d.remove();if(!t||t.dataset.x!=="go")return;
+const nb=document.querySelector('[data-rvm="del"][data-id="'+id.replace(/"/g,"")+'"]');if(!nb)return;const oc=window.confirm;window.confirm=()=>true;ok=1;try{nb.click()}finally{ok=0;window.confirm=oc}}},true)}
 </script></body></html>
