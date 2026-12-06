@@ -1710,4 +1710,15 @@ const d=document.createElement("div");d.id="t19";go.before(d);d.innerHTML="<smal
 rd().then(r=>{O=r;fill()}).catch(x=>{d.innerHTML="<small style='color:#8a1f1f'>ما انقرأت الطلبات: "+esc(x.code||x.message)+"</small>"})}catch(x){}};
 setInterval(mk,600);mk();
 })();
+(()=>{if(window._tr20)return;window._tr20=1;
+const patch=a=>{if(!Array.isArray(a)||a._t20)return a;
+Object.defineProperty(a,"_t20",{value:1,enumerable:false});
+Object.defineProperty(a,"push",{configurable:true,writable:true,enumerable:false,value:function(...x){x.forEach(o=>{if(o&&o.id!=null&&this.some(z=>z&&z.id===o.id))return;Array.prototype.push.call(this,o)});return this.length}});
+return a};
+let cur=patch(S.orders);
+try{Object.defineProperty(S,"orders",{configurable:true,enumerable:true,get(){return cur},set(v){cur=patch(v)}})}catch(e){}
+const dd=()=>{try{const a=S.orders;if(!Array.isArray(a))return;const seen={};let d=0;for(let i=a.length-1;i>=0;i--){const o=a[i];if(o&&o.id!=null){if(seen[o.id]){a.splice(i,1);d++}else seen[o.id]=1}}
+if(d&&(location.hash==="#/orders"||location.hash==="#/admin")&&typeof draw==="function")draw()}catch(e){}};
+setInterval(dd,1000);dd();
+})();
 </script></body></html>
