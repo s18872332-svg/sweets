@@ -1437,4 +1437,34 @@ o.querySelector("#tr6n").onclick=close;o.addEventListener("click",x=>{if(x.targe
 o.querySelector("#tr6y").onclick=()=>{val=i.value;close();redo=true;try{b.click()}finally{redo=false;val=null}};
 },true);
 })();
+(()=>{if(window._tr7)return;window._tr7=1;
+const $=i=>document.getElementById(i),K=()=>"tr7loc_"+(S.user?S.user.id:"");
+const rd=()=>{try{return JSON.parse(localStorage.getItem(K()))}catch(e){return null}};
+const wr=o=>{try{localStorage.setItem(K(),JSON.stringify(o))}catch(e){}};
+const st=document.createElement("style");st.textContent=".tr7w{margin:8px 0}#v#v#v .tr7w button.tr7b{display:block;width:100%!important;min-width:0!important;height:auto!important;box-sizing:border-box;padding:12px!important;border-radius:14px!important;border:2px dashed #d9ad45!important;background:#fff!important;background-image:none!important;box-shadow:none!important;color:#5a1426!important;font-weight:bold;font-size:15px;font-family:inherit;cursor:pointer}#v#v#v .tr7w button.tr7b.ok{border:2px solid #7bb26a!important;background:#e9f6e3!important;background-image:none!important;color:#2d6a1f!important}.tr7n{font-size:12px;color:#8a6a3a;margin:4px 2px;line-height:1.6}#tkv a.tr7m{display:block;width:100%!important;min-width:0!important;height:auto!important;box-sizing:border-box;margin-top:8px;padding:11px!important;border-radius:14px!important;background:#5a1426!important;color:#f7e3a1!important;border:0!important;font-weight:bold;font-size:15px;font-family:inherit}";
+document.head.appendChild(st);
+const paint=b=>{const l=rd();b.className="tr7b"+(l?" ok":"");b.textContent=l?"✓ تم تحديد موقعك (اضغط للتحديث)":"📍 حدد موقعي"};
+const fix=(b,note)=>{b.disabled=true;b.className="tr7b";b.textContent="جاري تحديد موقعك...";let done=0;
+const fin=(p,why)=>{if(done)return;done=1;b.disabled=false;if(p){wr({lat:+p.coords.latitude.toFixed(6),lng:+p.coords.longitude.toFixed(6),ts:Date.now()});paint(b);if(typeof toast==="function")toast("تم تحديد موقعك ✓")}else{paint(b);if(typeof toast==="function")toast(why===1?"فعّل صلاحية الموقع للتطبيق وجرّب مرة ثانية":"ما قدرنا نحدد موقعك، جرّب مرة ثانية. بتقدر تكمل الطلب بالعنوان")}};
+const g=navigator.geolocation;if(!g){fin(null,0);return}
+const tm=setTimeout(()=>fin(null,0),15000);
+g.getCurrentPosition(p=>{clearTimeout(tm);fin(p)},e1=>{if(e1&&e1.code===1){clearTimeout(tm);fin(null,1);return}g.getCurrentPosition(p=>{clearTimeout(tm);fin(p)},e=>{clearTimeout(tm);fin(null,e&&e.code)},{timeout:12000,maximumAge:0,enableHighAccuracy:true})},{timeout:8000,maximumAge:60000,enableHighAccuracy:false})};
+const add=()=>{if(!S.user)return;const v=$("v");if(!v||v.querySelector(".tr7w"))return;
+const a=v.querySelector('[data-a="prof"]')||(S.type==="delivery"?v.querySelector('[data-a="order"]'):null);if(!a)return;
+const w=document.createElement("div");w.className="tr7w";const b=document.createElement("button");b.type="button";b.id="tr7b";paint(b);b.onclick=()=>fix(b);
+const n=document.createElement("div");n.className="tr7n";n.textContent="بنستخدمه بس للتوصيل، وما بيشوفه غير المحل والمندوب.";w.appendChild(b);w.appendChild(n);a.before(w)};
+setInterval(add,500);
+const sv=db.save.bind(db);db.save=async function(n,o){if(n==="orders"&&o&&!o.id&&o.type==="delivery"){const l=rd();if(l&&l.lat&&l.lng)o={...o,loc:{lat:l.lat,lng:l.lng}}}return sv(n,o)};
+let oid=null;const pick=e=>{const b=e.target.closest&&e.target.closest(".tk2,.tk5");if(b&&b.dataset.oid)oid=b.dataset.oid};
+window.addEventListener("click",pick,true);window.addEventListener("pointerdown",pick,true);
+const g0=navigator.geolocation&&navigator.geolocation.getCurrentPosition.bind(navigator.geolocation);
+if(g0)navigator.geolocation.getCurrentPosition=function(ok,er,o){const t=$("tkv");if(t&&oid){const x=(S.orders||[]).find(q=>q.id===oid);if(x&&x.loc&&x.loc.lat&&x.loc.lng){document.documentElement.classList.remove("tk5a");setTimeout(()=>ok({coords:{latitude:x.loc.lat,longitude:x.loc.lng,accuracy:20}}),0);return}}return g0(ok,er,o)};
+let lk=0;setInterval(()=>{const t=$("tkv");if(!t){lk=0;return}const x=(S.orders||[]).find(q=>q.id===oid);if(x&&x.loc&&!t.querySelector(".tr7m")){const a=document.createElement("a");a.className="tr7m";a.style.cssText="position:absolute;z-index:1001;bottom:175px;left:50%;transform:translateX(-50%);width:auto!important;padding:9px 18px!important;text-align:center;text-decoration:none";a.target="_blank";a.href="https://www.google.com/maps/search/?api=1&query="+x.loc.lat+","+x.loc.lng;a.textContent="🗺️ افتح موقع البيت بالخرائط";t.appendChild(a)}},700);
+})();
+(()=>{if(window._tr8)return;window._tr8=1;
+const dn={};
+setInterval(()=>{try{if(typeof isAdm!=="function"||!isAdm()||!fb||!Array.isArray(S.orders))return;
+S.orders.forEach(o=>{if(!o||!o.id||!o.loc||dn[o.id]||(o.status!=="done"&&o.status!=="cancel"))return;dn[o.id]=1;
+fb.collection("orders").doc(o.id).update({loc:firebase.firestore.FieldValue.delete()}).then(()=>{delete o.loc}).catch(()=>{delete dn[o.id]})})}catch(e){}},5000);
+})();
 </script></body></html>
