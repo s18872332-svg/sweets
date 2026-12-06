@@ -1236,4 +1236,21 @@ const H=document.documentElement;if(!H.classList.contains("cz2"))return;
 const fix=()=>{if(H.classList.contains("cz2")){if(!H.classList.contains("curo"))H.classList.add("curo")}else{mo.disconnect();if(!(window._cu&&window._cu.ok))H.classList.remove("curo")}};
 const mo=new MutationObserver(fix);mo.observe(H,{attributes:true,attributeFilter:["class"]});fix()})();
 (()=>{if(window._nw1)return;window._nw1=1;try{Object.defineProperty(CFG,"WA",{configurable:true,get(){return""},set(x){}})}catch(e){CFG.WA=""}})();
+(()=>{if(window._pg1)return;window._pg1=1;const v=document.getElementById("v"),q=s=>v.querySelector(s),N={i:"معلوماتي",a:"ملاحظة العنوان",r:"المكافآت",f:"ادعُ صديق",w:"تواصل معنا"};
+const st=document.createElement("style");st.textContent=`#pgb{display:none}
+#v[data-s]:has(#tl) #pgb{display:flex!important;order:-5;align-items:center;gap:10px;margin:0 0 12px!important}
+#pgb button{width:46px!important;min-width:46px!important;height:46px!important;border-radius:50%!important;padding:0!important;font-size:22px!important;line-height:1!important;background:#f3e2b8!important;color:#6b1631!important;border:1.5px solid #d9b24c!important;box-shadow:none!important}
+#pgb b{font-size:20px;color:#6b1631}
+#v[data-s]:has(#tl) #tl,#v[data-s]:has(#tl)>button.btn,#v[data-s]:has(#tl)>button.red,#v[data-s]:has(#tl)>br,#v[data-s]:has(#tl)>h2{display:none!important}
+#v[data-s]:has(#tl) #ac>:nth-child(5){display:none!important}
+#v[data-s]:not([data-s=r]):has(#tl) #ac>:nth-child(3){display:none!important}
+#v[data-s=w]:has(#tl) #ac>.wa{display:block!important;width:100%!important;box-sizing:border-box;text-align:center;padding:18px 14px!important;font-size:18px!important;margin:6px 0!important}`;document.head.appendChild(st);
+let p=0;const fix=()=>{p=0;if(!q("#tl")||q("#pgb"))return;const d=document.createElement("div");d.id="pgb";d.innerHTML='<button type="button">→</button><b></b>';v.appendChild(d)};
+new MutationObserver(()=>{if(!p){p=1;requestAnimationFrame(fix)}}).observe(v,{childList:true});fix();
+const sync=()=>{const s=v.dataset.s||"",b=q("#pgb b");if(b)b.textContent=N[s]||"";v.querySelectorAll("#tl button").forEach(x=>x.classList.toggle("on",x.dataset.t===s))};
+const enter=()=>{sync();scrollTo(0,0);if(!(history.state&&history.state.pg))history.pushState({pg:1},"")};
+v.addEventListener("click",e=>{const b=e.target.closest("#tl button");if(!b||b.dataset.t!=="w")return;e.stopImmediatePropagation();v.dataset.s="w";enter()},true);
+v.addEventListener("click",e=>{const b=e.target.closest("#tl button");if(b&&b.dataset.t!=="w"){setTimeout(()=>{if(v.dataset.s)enter();else sync()},0);return}
+if(e.target.closest("#pgb button")){if(history.state&&history.state.pg)history.back();else{v.removeAttribute("data-s");sync()}}});
+addEventListener("popstate",()=>{if(v.dataset.s){v.removeAttribute("data-s");sync();scrollTo(0,0)}})})();
 </script></body></html>
