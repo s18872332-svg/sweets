@@ -1064,4 +1064,6 @@ document.addEventListener("click",async e=>{const t=e.target,r=t.closest&&t.clos
 if(c){const it=S.items.find(x=>x.id===r._g.dataset.bg),n=c.dataset.bd;if(!it||(it.badge||"")===n)return;try{await db.save("items",{...it,badge:n});it.badge=n;toast(n?"الشارة: "+C.find(x=>x[0]===n)[1]:"انشالت الشارة ✓");draw()}catch(x){toast("ما انحفظ: "+(x.code||x.message))}}
 else if(t.closest("[data-w]")&&r._u)r._u.click()});
 new MutationObserver(mk).observe(v,{childList:true,subtree:true});setInterval(mk,1500);mk()})();
+/* IM6: keep item cards hidden on the dashboard home (fixes IM4 override) */
+if(!window._im6){window._im6=1;var st=document.createElement("style");st.textContent="#v .ic4.hx,#v .ic4.box.row.hx{display:none!important}";document.head.appendChild(st)}
 </script></body></html>
