@@ -1073,4 +1073,10 @@ if(typeof au!=="undefined"&&au)au.onAuthStateChanged(()=>setTimeout(chk,0));else
 const v=document.getElementById("v"),gb=()=>{const f=document.getElementById("lf");if(!f||location.hash!=="#/login"||S.next||S.user||f.querySelector("#il1g")||!f.querySelector('[data-a="login"]'))return;
 const b=document.createElement("button");b.id="il1g";b.className="gh w";b.style.cssText="margin-top:8px;width:100%";b.textContent="متابعة بدون تسجيل دخول";b.onclick=()=>{location.hash="#/home"};const G=[...f.querySelectorAll("button")].find(x=>/Google/.test(x.textContent));if(G)G.after(b);else f.appendChild(b)};
 new MutationObserver(gb).observe(v,{childList:true,subtree:true});gb()})();
+/* IL2: add-only fix, moves the guest button out of the Google block (works with old IL1) */
+(()=>{if(window._il2)return;window._il2=1;const v=document.getElementById("v");if(!v)return;
+const fx=()=>{const b=document.getElementById("il1g"),g=document.getElementById("gg");if(!b||!g)return;
+if(g.contains(b)||g.nextElementSibling!==b)g.after(b);
+if(!b._il2){b._il2=1;b.onclick=e=>{e.stopPropagation();location.hash="#/home"}}};
+new MutationObserver(fx).observe(v,{childList:true,subtree:true});fx()})();
 </script></body></html>
