@@ -1404,4 +1404,20 @@ const mk=()=>{cls();if(location.hash!=="#/orders"||!S.user)return;const v=$("v")
 v.querySelectorAll(".box").forEach(bx=>{const b=bx.querySelector(".row b");if(!b||bx.querySelector(".tk2"))return;const k=b.textContent.replace("#","").trim().split(" ")[0],o=S.orders.find(x=>x.uid===S.user.id&&x.id.slice(-5)===k);
 if(o&&o.status==="way"&&o.cid){const n=document.createElement("button");n.className="btn w tk2";n.dataset.oid=o.id;n.textContent="🛵 تتبع مندوب التوصيل";bx.appendChild(n)}})};
 const v=$("v");if(v)new MutationObserver(mk).observe(v,{childList:true,subtree:true});setInterval(mk,500)})();
+(()=>{if(window._tr5)return;window._tr5=1;const $=i=>document.getElementById(i),H=document.documentElement;
+const st=document.createElement("style");st.textContent="html.tkadm #v .trk{display:none!important}html.tk5a #tkv #tkloc,html.tk5a #tkv #tkerr{display:none!important}.tk5{margin-top:8px}";document.head.appendChild(st);
+const g=navigator.geolocation&&navigator.geolocation.getCurrentPosition.bind(navigator.geolocation);
+if(g)navigator.geolocation.getCurrentPosition=function(ok,er,o){if(H.classList.contains("tk5a")){setTimeout(()=>er&&er({code:99}),0);return}return g(ok,er,o)};
+document.addEventListener("pointerdown",e=>{if(e.target.closest&&e.target.closest(".tk5"))H.classList.add("tk5a")},true);
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest(".tk5"))H.classList.add("tk5a")},true);
+let seen=0,ob=null;
+const fixb=()=>{const b=$("tkbub");if(!b||!H.classList.contains("tk5a"))return;const t=b.textContent;if(/لسا ما بعت|جاري التحميل|صلاحية|انحملت/.test(t))return;if(b.querySelector("small"))b.textContent="موقع المندوب على الخريطة"};
+const mk=()=>{H.classList.toggle("tkadm",location.hash==="#/admin");if(location.hash!=="#/admin"){H.classList.remove("tk5a");return}
+if(typeof isAdm!=="function"||!isAdm())return;const v=$("v");if(!v)return;
+v.querySelectorAll('select[data-a="st"]').forEach(s=>{const o=S.orders.find(x=>x.id===s.dataset.id),b=s.closest(".box");if(!o||!b)return;
+const has=b.querySelector(".tk5");if(o.status==="way"&&o.cid){if(!has){const n=document.createElement("button");n.className="btn w tk5";n.dataset.oid=o.id;n.textContent="🛵 تتبع مندوب التوصيل";b.appendChild(n)}}else if(has)has.remove()})};
+const open5=e=>{const b=e.target.closest&&e.target.closest(".tk5");if(!b)return;e.stopImmediatePropagation();e.preventDefault();let t=document.createElement("button");t.className="tk2";t.dataset.oid=b.dataset.oid;t.style.display="none";document.body.appendChild(t);t.click();t.remove()};
+document.addEventListener("click",open5,true);
+const v=$("v");if(v)new MutationObserver(mk).observe(v,{childList:true,subtree:true});
+setInterval(()=>{mk();const t=$("tkv");if(t){seen=1;const b=$("tkbub");if(b&&!ob){ob=new MutationObserver(fixb);ob.observe(b,{childList:true,subtree:true,characterData:true})}fixb()}else{ob=null;if(seen){seen=0;H.classList.remove("tk5a")}}},400)})();
 </script></body></html>
