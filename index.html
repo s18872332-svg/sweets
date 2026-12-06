@@ -1618,4 +1618,62 @@ if(s)s.classList.toggle("t17on",on);
 if(on){const bb=document.querySelector("#adb b");if(bb&&bb.textContent!=="🎁 امنح لفّة عجلة")bb.textContent="🎁 امنح لفّة عجلة"}}catch(x){}};
 setInterval(mk,500);mk();
 })();
-</script></body></html>
+(()=>{if(window._tr18)return;window._tr18=1;
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),
+st=document.createElement("style");
+st.textContent="#v>#tr18.t18on{display:block!important}#tr18 .t18r{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-top:1px solid #ecd9a0;color:#5a1426}#tr18 .t18r small{color:#8a6a3a;display:block}#v#v#v #tr18 input[type=checkbox]{width:24px!important;height:24px!important;min-width:24px!important;margin:2px 0 0!important;padding:0!important;flex:none;accent-color:#8a1f1f;-webkit-appearance:checkbox!important;appearance:auto!important}#tr18 .t18l{max-height:230px;overflow:auto;border:1px solid #ecd9a0;border-radius:10px;padding:0 8px;margin:6px 0}#v#v#v #tr18 button.t18go{width:100%!important;height:46px!important;background:#8a1f1f!important;color:#fff!important;border-radius:12px!important;font-weight:bold;margin-top:12px}#v#v#v #tr18 button.t18go:disabled{opacity:.5}#tr18o{position:fixed;inset:0;z-index:100003;background:rgba(40,8,18,.65);display:flex;align-items:center;justify-content:center;padding:20px}#tr18o div.t18d{background:#fff;color:#5a1426;border:3px solid #8a1f1f;border-radius:18px;padding:18px;text-align:center;max-width:330px;width:100%;font-size:15px;max-height:85vh;overflow:auto}#tr18o input{width:100%;box-sizing:border-box;margin:10px 0;padding:10px;border:1.5px solid #d9ad45;border-radius:10px;text-align:center;font-size:16px}#tr18o button{margin:8px 4px 0;min-width:110px;height:42px;border-radius:10px;border:1.5px solid #d9ad45;background:#fff;color:#5a1426;font-weight:bold;font-size:15px}#tr18o button.y{background:#8a1f1f;color:#fff;border-color:#8a1f1f}#tr18o button.y:disabled{opacity:.4}";
+document.head.appendChild(st);
+let on=false,D=null,busy=0;
+const isMe=c=>{const e=String(c.email||"").toLowerCase(),a=String((window.CFG&&CFG.ADMIN)||"").toLowerCase();return(S.user&&c.id===S.user.id)||(a&&e===a)||String(c.name||"").indexOf("صبحي")>-1};
+const col=async n=>{const s=await fb.collection(n).get();return s.docs.map(d=>({...d.data(),id:d.id}))};
+const load=async()=>{const o={err:[]};for(const n of["reviews","wheel","refs","refrewards","track","couriers","items"]){try{o[n]=await col(n)}catch(x){o[n]=[];o.err.push(n+": "+(x.code||x.message))}}
+try{const d=await fb.collection("settings").doc("coupons").get();o.cp=d.exists?Object.keys(d.data()).filter(k=>k.indexOf("__")!==0):[]}catch(x){o.cp=[];o.err.push("coupons: "+(x.code||x.message))}return o};
+const row=(id,t,sub,dis)=>'<label class="t18r"><input type="checkbox" '+(dis?"disabled ":"")+'data-k="'+id+'"><span><b>'+t+"</b>"+(sub?"<small>"+sub+"</small>":"")+"</span></label>";
+const render=()=>{const s=document.getElementById("tr18");if(!s)return;if(!D){s.innerHTML="<small>جاري القراءة…</small>";return}
+let h='<small>كل المربعات فاضية. اختر شو بدك تمسح، وبعدين بيطلب منك تكتب كلمة التأكيد. ما في رجعة.</small>';
+h+=row("reviews","التقييمات ("+D.reviews.length+")","كل تقييمات الزبائن");
+h+=row("wheel","جوائز العجلة ("+D.wheel.length+" زبون)","كل لفات وجوائز كل الزبائن");
+h+=row("refs","أكواد الدعوة ومكافآتها ("+D.refs.length+" + "+D.refrewards.length+")","");
+h+=row("track","مواقع تتبع المندوب ("+D.track.length+")","");
+h+=row("cp","أكواد الخصم ("+D.cp.length+")","<span style='color:#8a1f1f'>ملاحظة: الكود SUBHI10 موجود بكود الصفحة نفسها، فبيرجع يظهر بعد إعادة فتح التطبيق حتى لو مسحته. لحذفه نهائياً لازم تعديل بالصفحة.</span>");
+h+='<b style="display:block;margin-top:10px">المندوبين (واحد واحد)</b><div class="t18l">'+(D.couriers.map(c=>row("c:"+esc(c.id),esc(c.name||"مندوب")+(isMe(c)?" 🔒":""),isMe(c)?"محمي، ما بينمسح":esc(c.email||""),isMe(c))).join("")||"<small>ما في</small>")+"</div>";
+h+='<b style="display:block;margin-top:10px">الأصناف (واحد واحد)</b><div class="t18l">'+(D.items.map(i=>row("i:"+esc(i.id),esc(i.name||i.n||i.id),"")).join("")||"<small>ما في</small>")+"</div>";
+if(D.err.length)h+="<small style='color:#8a1f1f'>ما انقرأ: "+esc(D.err.join(" | "))+"</small>";
+h+='<small>الطلبات ما بتنمسح من هون.</small><button class="t18go">مسح المحدد…</button>';
+s.innerHTML=h};
+const sel=()=>[...document.querySelectorAll("#tr18 input[type=checkbox]:checked")].map(c=>c.dataset.k);
+const dlg=(html,confirm)=>new Promise(r=>{const o=document.createElement("div");o.id="tr18o";
+o.innerHTML='<div class="t18d">'+html+(confirm?'<input id="tr18w" placeholder="اكتب: امسح" autocomplete="off"><br><button class="y" disabled>مسح</button><button class="n">إلغاء</button>':'<br><button class="n">تمام</button>')+"</div>";
+const y=o.querySelector(".y"),w=o.querySelector("#tr18w");if(w)w.oninput=()=>{y.disabled=w.value.trim()!=="امسح"};
+if(y)y.onclick=()=>{if(w.value.trim()!=="امسح")return;o.remove();r(1)};o.querySelector(".n").onclick=()=>{o.remove();r(0)};document.body.appendChild(o)});
+const run=async k=>{const ids=k.filter(x=>x.indexOf(":")>-1),out=[];let ok=0,bad=0,why="";
+const del=async(n,id)=>{try{await fb.collection(n).doc(id).delete();ok++}catch(x){bad++;why=x.code||x.message}};
+const fresh=await load();
+if(k.indexOf("reviews")>-1)for(const d of fresh.reviews)await del("reviews",d.id);
+if(k.indexOf("wheel")>-1)for(const d of fresh.wheel)await del("wheel",d.id);
+if(k.indexOf("refs")>-1){for(const d of fresh.refs)await del("refs",d.id);for(const d of fresh.refrewards)await del("refrewards",d.id)}
+if(k.indexOf("track")>-1)for(const d of fresh.track)await del("track",d.id);
+if(k.indexOf("cp")>-1){try{await fb.collection("settings").doc("coupons").set({},{merge:false});ok++;try{localStorage.setItem("shopcp","{}");Object.keys(CFG.COUPONS).forEach(x=>{if(x.indexOf("__")!==0)delete CFG.COUPONS[x]})}catch(e){}}catch(x){bad++;why=x.code||x.message}}
+for(const x of ids){const id=x.slice(2);if(x.charAt(0)==="c"){const c=fresh.couriers.find(z=>z.id===id);if(!c||isMe(c))continue;await del("couriers",id)}else if(x.charAt(0)==="i"){await del("items",id);try{S.items=S.items.filter(z=>z.id!==id)}catch(e){}}}
+return{ok,bad,why}};
+document.addEventListener("click",async e=>{const t=e.target,a=t.closest&&t.closest("[data-ah]");if(a){on=a.dataset.ah==="clean";if(on){D=null;load().then(d=>{D=d;render()})}}
+if(!(t.classList&&t.classList.contains("t18go"))||busy)return;if(!(typeof isAdm==="function"&&isAdm())||!fb)return;
+const k=sel();if(!k.length){toast("ما اخترت شي");return}
+const names={reviews:"التقييمات",wheel:"جوائز العجلة",refs:"أكواد الدعوة",track:"مواقع التتبع",cp:"أكواد الخصم"},ls=k.filter(x=>names[x]).map(x=>names[x]),nc=k.filter(x=>x.charAt(0)==="c"&&x.charAt(1)===":").length,ni=k.filter(x=>x.charAt(0)==="i"&&x.charAt(1)===":").length;
+if(nc)ls.push(nc+" مندوب");if(ni)ls.push(ni+" صنف");
+busy=1;t.disabled=true;
+try{const ok=await dlg('<b style="font-size:17px;color:#8a1f1f">⚠️ ما في رجعة!</b><br>رح تنمسح:<br><b>'+ls.join("، ")+"</b><br><small>الطلبات ما بتنمسح</small>",1);
+if(ok){t.textContent="جاري المسح…";const r=await run(k);toast("🧹 انمسح "+r.ok+(r.bad?" وفشل "+r.bad:""));
+await dlg("<b>انتهى المسح</b><br>انمسح: "+r.ok+" عنصر"+(r.bad?"<br>فشل: "+r.bad+" ("+esc(r.why)+")":""),0);D=null;render();load().then(d=>{D=d;render()})}}
+catch(x){toast("🧹 ما اكتمل: "+(x.code||x.message))}busy=0;t.disabled=false;t.textContent="مسح المحدد…"},true);
+addEventListener("hashchange",()=>{on=false});
+const mk=()=>{try{if(location.hash!=="#/admin"||!(typeof isAdm==="function"&&isAdm())){on=false;return}
+const g=document.querySelector("#adh .g");
+if(g&&!g.querySelector('[data-ah="clean"]')){const b=document.createElement("button");b.className="hb";b.dataset.ah="clean";b.innerHTML="<i>🧹</i>مسح البيانات التجريبية";g.appendChild(b)}
+let s=document.getElementById("tr18");
+if(on&&!s){const ab=document.getElementById("adb");if(!ab)return;s=document.createElement("div");s.id="tr18";s.className="box";ab.after(s);render()}
+if(s)s.classList.toggle("t18on",on);
+if(on){const bb=document.querySelector("#adb b");if(bb&&bb.textContent!=="🧹 مسح البيانات التجريبية")bb.textContent="🧹 مسح البيانات التجريبية"}}catch(x){}};
+setInterval(mk,500);mk();
+})();
+ </script></body></html>
