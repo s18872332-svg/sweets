@@ -1478,4 +1478,18 @@ const st=document.createElement("style");st.textContent=".tr7d{font-size:12px;ma
 setInterval(()=>{try{if(typeof isAdm!=="function"||!isAdm()||location.hash!=="#/admin")return;const v=$("v");if(!v)return;
 v.querySelectorAll('select[data-a="st"]').forEach(s=>{const o=(S.orders||[]).find(x=>x.id===s.dataset.id),b=s.closest(".box");if(!o||!b||o.type!=="delivery")return;let d=b.querySelector(".tr7d");if(!d){d=document.createElement("div");d.className="tr7d";b.appendChild(d)}const h=!!(o.loc&&o.loc.lat);d.className="tr7d"+(h?" y":"");d.textContent=h?"📍 الزبون حدد موقعه":"بدون موقع محدد"})}catch(e){}},1000);
 })();
+(()=>{if(window._tr9)return;window._tr9=1;
+const st=document.createElement("style");st.textContent="#cp .tr9{margin:6px 0;padding:8px 10px;border-radius:12px;background:#e9f6e3;border:1px solid #7bb26a;color:#2d6a1f;font-size:13px;font-weight:bold}#cp a.tr9m{display:block!important;width:100%!important;box-sizing:border-box;margin:6px 0 0;padding:12px!important;border-radius:14px!important;background:#5a1426!important;color:#f7e3a1!important;text-align:center;text-decoration:none;font-weight:bold;font-size:15px;border:0!important}";
+document.head.appendChild(st);
+let un=null,uid="",M={};
+const sub=u=>{if(un){try{un()}catch(e){}un=null}M={};if(!u||typeof fb==="undefined"||!fb)return;
+try{un=fb.collection("orders").where("cid","==",u).onSnapshot(s=>{const m={};s.docs.forEach(d=>{const l=d.data().loc;if(l&&l.lat&&l.lng)m[d.id]=l});M=m},()=>{})}catch(e){}};
+setInterval(()=>{try{const u=S.user&&S.user.id||"";if(u!==uid){uid=u;sub(window._cu&&window._cu.ok?u:"")}
+if(!window._cu||!window._cu.ok){if(un&&!uid){}return}
+if(uid&&!un)sub(uid);
+const cp=document.getElementById("cp");if(!cp||cp.style.display==="none")return;
+cp.querySelectorAll(".box").forEach(b=>{const x=b.querySelector("[data-cp][data-id]"),cb=b.querySelector(".cb");if(!x||!cb)return;const l=M[x.dataset.id];if(!l||b.querySelector(".tr9"))return;
+const d=document.createElement("div");d.className="tr9";d.textContent="📍 الزبون حدد موقعه على الخريطة";cb.before(d);
+const a=document.createElement("a");a.className="tr9m";a.target="_blank";a.href="https://www.google.com/maps/dir/?api=1&destination="+l.lat+","+l.lng;a.textContent="🗺️ افتح بالخرائط";cb.before(a)})}catch(e){}},800);
+})();
 </script></body></html>
