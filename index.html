@@ -1079,4 +1079,12 @@ const fx=()=>{const b=document.getElementById("il1g"),g=document.getElementById(
 if(g.contains(b)||g.nextElementSibling!==b)g.after(b);
 if(!b._il2){b._il2=1;b.onclick=e=>{e.stopPropagation();location.hash="#/home"}}};
 new MutationObserver(fx).observe(v,{childList:true,subtree:true});fx()})();
+/* AB1: Back inside admin panel returns to the tiles first */
+if(!window._ab1){window._ab1=1;
+const open=()=>{const b=document.querySelector('button[data-ah=""]');return b&&b.offsetParent?b:null};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-ah]");if(!b)return;
+const s=b.dataset.ah;
+if(s){if(!(history.state&&history.state.ab1===s))history.pushState({ab1:s},"")}
+else if(history.state&&history.state.ab1)history.back()});
+addEventListener("popstate",()=>{if(!(history.state&&history.state.ab1)){const b=open();if(b)b.click()}})}
 </script></body></html>
