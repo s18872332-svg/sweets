@@ -1584,4 +1584,38 @@ d.innerHTML='<h3>🎁 امنح لفّة عجلة</h3><input id="tr15q" placehold
 const w=document.getElementById("w4");(w||h).after(d)}catch(x){}};
 setInterval(mk,800);mk();
 })();
+(()=>{if(window._tr17)return;window._tr17=1;
+const rd=()=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return((a[0]/4294967296)+Math.random())%1},
+pk=()=>{let r=rd()*100;for(const[k,n]of[["free",32],["p3",34],["p5",26],["pf",6],["p10",2]]){if((r-=n)<0)return k}return"p3"},
+esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),
+st=document.createElement("style");
+st.textContent="#tr15,#tr14{display:none!important}#v>#tr17.t17on{display:block!important}#tr17 .t17r{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid #ecd9a0}#tr17 .t17r small{color:#8a6a3a;display:block}#tr17 input{width:100%;box-sizing:border-box;margin:6px 0}#v#v#v #tr17 button.t17g{width:auto!important;min-width:104px!important;height:38px!important;padding:0 10px!important;background:#5a1426!important;color:#f7e3a1!important;border-radius:10px!important;font-weight:bold;flex:none}#tr17o{position:fixed;inset:0;z-index:100002;background:rgba(40,8,18,.6);display:flex;align-items:center;justify-content:center;padding:20px}#tr17o div.t17d{background:#fff;color:#5a1426;border:2px solid #d9ad45;border-radius:18px;padding:18px;text-align:center;max-width:320px;width:100%;font-size:16px}#tr17o button{margin:12px 5px 0;min-width:110px;height:42px;border-radius:10px;border:1.5px solid #d9ad45;background:#fff;color:#5a1426;font-weight:bold;font-size:15px}#tr17o button.y{background:#5a1426;color:#f7e3a1}";
+document.head.appendChild(st);
+let on=false;
+const cust=()=>{const m={};(S.orders||[]).forEach(o=>{if(!o.uid||o.status==="cancel")return;const c=m[o.uid]||(m[o.uid]={u:o.uid,n:"",p:"",c:0});c.c++;if(o.name)c.n=o.name;if(o.phone)c.p=o.phone});return Object.values(m).sort((a,b)=>b.c-a.c)};
+const rows=q=>{q=(q||"").trim().toLowerCase();if(!q)return"<small>اكتب اسم الزبون أو رقمه ليظهر</small>";const l=cust().filter(c=>(c.n+" "+c.p).toLowerCase().indexOf(q)>-1).slice(0,10);
+return l.length?l.map(c=>'<div class="t17r"><div><b>'+esc(c.n||"زبون")+"</b><small>"+esc(c.p)+" · "+c.c+' طلب</small></div><button class="t17g" data-u="'+esc(c.u)+'" data-n="'+esc(c.n||"زبون")+'">🎁 امنح لفّة</button></div>').join(""):"<small>ما في نتيجة</small>"};
+const rd2=async u=>{const d=await fb.collection("wheel").doc(u).get();return d.exists&&Array.isArray(d.data().e)?d.data().e:[]};
+const ask=txt=>new Promise(r=>{const o=document.createElement("div");o.id="tr17o";o.innerHTML='<div class="t17d"><b>'+txt+'</b><br><small>الجايزة بتنسحب عشوائي، وصالحة 14 يوم</small><br><button class="y">نعم، امنح</button><button class="n">إلغاء</button></div>';
+o.querySelector(".y").onclick=()=>{o.remove();r(1)};o.querySelector(".n").onclick=()=>{o.remove();r(0)};document.body.appendChild(o)});
+let busy=0;
+document.addEventListener("click",async e=>{const t=e.target,a=t.closest&&t.closest("[data-ah]");if(a)on=a.dataset.ah==="gift";
+const b=t.closest&&t.closest("#tr17 button.t17g");
+if(!b||busy)return;if(!(typeof isAdm==="function"&&isAdm())||!fb)return;busy=1;b.disabled=true;
+try{const u=b.dataset.u,n=b.dataset.n;let e0=await rd2(u);const today=e0.some(x=>String(x.id).charAt(0)==="g"&&x.t>Date.now()-864e5);
+const ok=await ask(today?"«"+esc(n)+"» أخد لفّة منك اليوم. تمنحه كمان وحدة؟":"تمنح لفّة عجلة لـ «"+esc(n)+"»؟");
+if(ok){e0=await rd2(u);const ts=Date.now();e0.push({id:"g"+ts+Math.floor(rd()*1e3),p:pk(),t:ts,x:ts+12096e5});await fb.collection("wheel").doc(u).set({e:e0});toast("🎡 انمنحت لفّة لـ "+n)}}
+catch(x){toast("🎡 ما انمنحت: "+(x.code||x.message))}busy=0;b.disabled=false},true);
+document.addEventListener("input",e=>{if(e.target&&e.target.id==="tr17q"){const l=document.getElementById("tr17l");if(l)l.innerHTML=rows(e.target.value)}});
+addEventListener("hashchange",()=>{on=false});
+const mk=()=>{try{const adm=location.hash==="#/admin"&&typeof isAdm==="function"&&isAdm();if(!adm){on=false;return}
+const v=document.getElementById("v"),g=document.querySelector("#adh .g");
+if(g&&!g.querySelector('[data-ah="gift"]')){const b=document.createElement("button");b.className="hb";b.dataset.ah="gift";b.innerHTML="<i>🎁</i>امنح لفّة عجلة";g.appendChild(b)}
+let s=document.getElementById("tr17");
+if(on&&!s){const ab=document.getElementById("adb");if(!ab)return;s=document.createElement("div");s.id="tr17";s.className="box";
+s.innerHTML='<input id=\"tr17q\" placeholder=\"🔍 ابحث بالاسم أو الرقم\"><div id=\"tr17l\">'+rows("")+'</div><small>لفّة وحدة بكل ضغطة. إذا الزبون أخد لفّة اليوم بيسألك قبل التكرار.</small>';ab.after(s)}
+if(s)s.classList.toggle("t17on",on);
+if(on){const bb=document.querySelector("#adb b");if(bb&&bb.textContent!=="🎁 امنح لفّة عجلة")bb.textContent="🎁 امنح لفّة عجلة"}}catch(x){}};
+setInterval(mk,500);mk();
+})();
 </script></body></html>
