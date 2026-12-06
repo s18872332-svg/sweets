@@ -1102,4 +1102,7 @@ document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.c
 if(t.dataset.st2){P=t.dataset.st2;mk();return}
 if(!confirm("رح ينمسح كل الطلبات نهائياً، متأكد؟"))return;
 try{const a=await db.list("orders");for(const o of a)await db.del("orders",o.id);S.orders=[];mk();toast("تم تصفير الإحصائيات ✓")}catch(x){toast("ما انمسحت الطلبات: "+(x.message||""))}})}
+/* RB1: hide in-page back buttons (item page + admin sections). Admin one stays in the DOM for AB1 */
+if(!window._rb1){window._rb1=1;const s=document.createElement("style");
+s.textContent='#v button.gh[onclick="history.back()"]{display:none!important}#v #adb button.gh[data-ah=""]{position:absolute!important;width:1px!important;height:1px!important;min-width:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important;box-shadow:none!important}';document.head.appendChild(s)}
 </script></body></html>
