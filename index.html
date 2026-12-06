@@ -1676,4 +1676,38 @@ if(s)s.classList.toggle("t18on",on);
 if(on){const bb=document.querySelector("#adb b");if(bb&&bb.textContent!=="🧹 مسح البيانات التجريبية")bb.textContent="🧹 مسح البيانات التجريبية"}}catch(x){}};
 setInterval(mk,500);mk();
 })();
- </script></body></html>
+(()=>{if(window._tr19)return;window._tr19=1;
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ST={new:"جديد",prep:"تحضير",way:"بالطريق",done:"تم",cancel:"ملغي"},ACT=["new","prep","way"];
+let busy=0,O=null;
+const rd=async()=>(await fb.collection("orders").get()).docs.map(d=>({...d.data(),id:d.id}));
+const lab=o=>{let d="";try{d=new Date(o.ts).toLocaleDateString("en-GB")}catch(e){}return"#"+esc(String(o.id).slice(-5))+" · "+esc(o.name||"زبون")+" · "+(ST[o.status]||esc(o.status||""))+(d?" · "+d:"")};
+const fill=()=>{const s=document.getElementById("t19");if(!s||!O)return;
+let h='<b style="display:block;margin-top:10px">الطلبات ('+O.length+")</b>";
+h+='<label class="t18r"><input type="checkbox" data-k="o:ALL"><span><b>كل الطلبات ('+O.length+")</b><small>بيمسح كل الطلبات لكل الزبائن. بتأثر على نقاط الولاء وعدّاد العجلة والإحصائيات. المندوبين ما بيتأثروا.</small></span></label>";
+h+='<div class="t18l">'+(O.slice().sort((a,b)=>(b.ts||0)-(a.ts||0)).map(o=>'<label class="t18r"><input type="checkbox" data-k="o:'+esc(o.id)+'"><span><b>'+lab(o)+"</b><small>"+(o.total!=null?esc(o.total):"")+"</small></span></label>").join("")||"<small>ما في طلبات</small>")+"</div>";
+s.innerHTML=h};
+const dlg=(html,confirm)=>new Promise(r=>{const o=document.createElement("div");o.id="tr18o";
+o.innerHTML='<div class="t18d">'+html+(confirm?'<input id="tr18w" placeholder="اكتب: امسح" autocomplete="off"><br><button class="y" disabled>مسح الطلبات</button><button class="n">إلغاء</button>':'<br><button class="n">تمام</button>')+"</div>";
+const y=o.querySelector(".y"),w=o.querySelector("#tr18w");if(w)w.oninput=()=>{y.disabled=w.value.trim()!=="امسح"};
+if(y)y.onclick=()=>{if(w.value.trim()!=="امسح")return;o.remove();r(1)};o.querySelector(".n").onclick=()=>{o.remove();r(0)};document.body.appendChild(o)});
+window.addEventListener("click",async e=>{const t=e.target;if(!(t.classList&&t.classList.contains("t18go"))||busy)return;
+const ks=[...document.querySelectorAll("#tr18 input[type=checkbox]:checked")].map(c=>c.dataset.k),os=ks.filter(k=>k.indexOf("o:")===0);
+if(!os.length)return;e.stopImmediatePropagation();e.preventDefault();
+if(!(typeof isAdm==="function"&&isAdm())||!fb)return;busy=1;t.disabled=true;
+try{const all=os.indexOf("o:ALL")>-1,fresh=await rd(),ids=all?fresh.map(o=>o.id):os.map(k=>k.slice(2)).filter(id=>fresh.some(o=>o.id===id)),act=fresh.filter(o=>ids.indexOf(o.id)>-1&&ACT.indexOf(o.status)>-1).length,other=ks.length>os.length;
+const ok=await dlg('<b style="font-size:17px;color:#8a1f1f">⚠️ ما في رجعة!</b><br>رح تنمسح <b>'+ids.length+" طلب</b>"+(all?" (كل الطلبات)":"")+(act?'<br><b style="color:#8a1f1f">منها '+act+" طلب لسا شغال (جديد/تحضير/بالطريق)</b>":"")+(other?"<br><small>باقي المحدد (غير الطلبات) ما رح ينمسح هلق، ارجع اضغط مسح بعدها.</small>":""),1);
+if(ok){t.textContent="جاري المسح…";let n=0,bad=0,why="";
+for(const id of ids){try{await fb.collection("orders").doc(id).delete();n++}catch(x){bad++;why=x.code||x.message;if(/permission/i.test(why))break}}
+toast("🧹 انمسح "+n+" طلب"+(bad?" وفشل "+bad:""));
+document.querySelectorAll('#tr18 input[data-k^="o:"]').forEach(c=>{c.checked=false});
+try{S.orders=S.orders.filter(o=>ids.indexOf(o.id)<0||bad&&0)}catch(x){}
+await dlg("<b>انتهى</b><br>انمسح: "+n+" طلب"+(bad?"<br>فشل: "+bad+" ("+esc(why)+")"+(/permission/i.test(why)?"<br><small>القاعدة ما انضافت بفايربيس</small>":""):""),0);
+rd().then(r=>{O=r;fill()}).catch(()=>{})}}
+catch(x){toast("🧹 ما اكتمل: "+(x.code||x.message))}busy=0;t.disabled=false;t.textContent="مسح المحدد…"},true);
+const mk=()=>{try{const go=document.querySelector("#tr18 .t18go");if(!go||document.getElementById("t19"))return;
+const d=document.createElement("div");d.id="t19";go.before(d);d.innerHTML="<small>جاري قراءة الطلبات…</small>";
+rd().then(r=>{O=r;fill()}).catch(x=>{d.innerHTML="<small style='color:#8a1f1f'>ما انقرأت الطلبات: "+esc(x.code||x.message)+"</small>"})}catch(x){}};
+setInterval(mk,600);mk();
+})();
+</script></body></html>
