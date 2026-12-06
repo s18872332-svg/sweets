@@ -1087,4 +1087,19 @@ const s=b.dataset.ah;
 if(s){if(!(history.state&&history.state.ab1===s))history.pushState({ab1:s},"")}
 else if(history.state&&history.state.ab1)history.back()});
 addEventListener("popstate",()=>{if(!(history.state&&history.state.ab1)){const b=open();if(b)b.click()}})}
+/* ST1: stats tabs (today/week/month/all) + reset button */
+if(!window._st1){window._st1=1;let P="day";
+const stl=document.createElement("style");stl.textContent="#stt>:not(#st2){display:none!important}#st2 .stb{display:flex;gap:4px;margin:6px 0 10px}#st2 .stb button{flex:1;padding:9px 2px;border-radius:10px;border:1px solid #d9ad45;background:#fff;color:#5a1426;font-weight:bold;font-size:13px}#st2 .stb button.on{background:#5a1426;color:#f7e3a1}#v #st2 .rs{margin-top:14px;padding:7px 14px;border-radius:10px;border:1px solid #b3261e!important;background:#fdecea!important;color:#b3261e!important;font-size:12px;font-weight:bold;box-shadow:none!important;width:auto!important}";document.head.appendChild(stl);
+const L={day:"اليوم",week:"الأسبوع",month:"الشهر",all:"الكل"};
+const from=()=>{const d=new Date();d.setHours(0,0,0,0);if(P==="week")d.setDate(d.getDate()-6);if(P==="month")d.setDate(1);return P==="all"?0:d.getTime()};
+const html=()=>{const f=from(),o=S.orders.filter(x=>x.status!=="cancel"&&(+x.ts||0)>=f),q={};
+o.forEach(x=>(x.items||[]).forEach(i=>{const n=String(i.n).split(" (")[0];q[n]=(q[n]||0)+(+i.q||0)}));
+const t=Object.entries(q).sort((a,b)=>b[1]-a[1])[0],s=o.reduce((a,x)=>a+(+x.total||0),0);
+return'<h3>📊 إحصائيات (بدون الملغية)</h3><div class="stb">'+Object.keys(L).map(k=>'<button data-st2="'+k+'"'+(k===P?' class="on"':'')+'>'+L[k]+'</button>').join("")+'</div><div class="row"><span>🧾 عدد الطلبات</span><b>'+o.length+'</b></div><div class="row"><span>💰 المبيعات</span><b>'+fmt(s)+'</b></div><div class="row"><span>🏆 الأكثر طلباً</span><b>'+(t?esc(t[0])+" × "+t[1]:"-")+'</b></div><button class="rs" id="st2rs">🗑 تصفير الإحصائيات</button>'};
+const mk=()=>{const h=document.getElementById("stt");if(!h)return;let b=document.getElementById("st2");if(!b){b=document.createElement("div");b.id="st2";h.appendChild(b)}const t=html();if(b.dataset.h!==t){b.innerHTML=t;b.dataset.h=t}};
+setInterval(mk,700);mk();
+document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest("#st2 [data-st2],#st2rs");if(!t)return;
+if(t.dataset.st2){P=t.dataset.st2;mk();return}
+if(!confirm("رح ينمسح كل الطلبات نهائياً، متأكد؟"))return;
+try{const a=await db.list("orders");for(const o of a)await db.del("orders",o.id);S.orders=[];mk();toast("تم تصفير الإحصائيات ✓")}catch(x){toast("ما انمسحت الطلبات: "+(x.message||""))}})}
 </script></body></html>
