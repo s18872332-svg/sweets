@@ -1231,4 +1231,8 @@ const U="https://sweets-relay.sweets-subhi.workers.dev",K="7fc43a6e122d3e13c9895
 const go=async(oid,n)=>{try{const u=firebase.auth().currentUser;if(!u)return;const d=await fb.collection("orders").doc(oid).get();if(!d.exists||d.data().status!=="way"){if(n<6)setTimeout(()=>go(oid,n+1),1000);return}
 const t=await u.getIdToken();await fetch(U+"/status",{method:"POST",headers:{"content-type":"application/json","authorization":"Bearer "+t,"x-k":K},body:JSON.stringify({oid})})}catch(e){}};
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-cp="way"]');if(!b||!b.dataset.id)return;const oid=b.dataset.id;setTimeout(()=>go(oid,0),1000)})})();
+(()=>{if(window._cz3)return;window._cz3=1;
+const H=document.documentElement;if(!H.classList.contains("cz2"))return;
+const fix=()=>{if(H.classList.contains("cz2")){if(!H.classList.contains("curo"))H.classList.add("curo")}else{mo.disconnect();if(!(window._cu&&window._cu.ok))H.classList.remove("curo")}};
+const mo=new MutationObserver(fix);mo.observe(H,{attributes:true,attributeFilter:["class"]});fix()})();
 </script></body></html>
