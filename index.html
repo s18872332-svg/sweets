@@ -1253,4 +1253,6 @@ v.addEventListener("click",e=>{const b=e.target.closest("#tl button");if(!b||b.d
 v.addEventListener("click",e=>{const b=e.target.closest("#tl button");if(b&&b.dataset.t!=="w"){setTimeout(()=>{if(v.dataset.s)enter();else sync()},0);return}
 if(e.target.closest("#pgb button")){if(history.state&&history.state.pg)history.back();else{v.removeAttribute("data-s");sync()}}});
 addEventListener("popstate",()=>{if(v.dataset.s){v.removeAttribute("data-s");sync();scrollTo(0,0)}})})();
+(()=>{if(window._pg2)return;window._pg2=1;const st=document.createElement("style");
+st.textContent="#v[data-s]:has(#tl) #wh{display:none!important}#v[data-s]:not([data-s=r]):has(#tl) #lp,#v[data-s]:not([data-s=r]):has(#tl) #lr,#v[data-s]:not([data-s=r]):has(#tl) #lb{display:none!important}";document.head.appendChild(st)})();
 </script></body></html>
