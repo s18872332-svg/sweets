@@ -1554,4 +1554,34 @@ p.innerHTML=h;document.body.appendChild(p);p.querySelector("#tr14x").onclick=()=
 const iv=setInterval(()=>{if(!document.getElementById("tr14")){clearInterval(iv);return}const m=document.getElementById("wm"),s=document.getElementById("tr14s");if(m&&s)s.textContent=m.textContent.replace(/\s+/g," ").slice(0,60)},400)}catch(e){}};
 window.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-wo]");if(b)setTimeout(()=>show(b.dataset.wo),50)},true);
 })();
+(()=>{if(window._tr15)return;window._tr15=1;
+const rd=()=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return((a[0]/4294967296)+Math.random())%1},raw=()=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]},
+pk=()=>{let r=rd()*100;for(const[k,n]of[["free",32],["p3",34],["p5",26],["pf",6],["p10",2]]){if((r-=n)<0)return k}return"p3"},
+esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),
+st=document.createElement("style");
+st.textContent="#tr15 .t15r{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid #ecd9a0}#tr15 .t15r small{color:#8a6a3a;display:block}#tr15 input{width:100%;box-sizing:border-box;margin:6px 0}#v#v#v #tr15 button.t15g{width:auto!important;min-width:104px!important;height:38px!important;padding:0 10px!important;background:#5a1426!important;color:#f7e3a1!important;border-radius:10px!important;font-weight:bold;flex:none}#tr15o{position:fixed;inset:0;z-index:100002;background:rgba(40,8,18,.6);display:flex;align-items:center;justify-content:center;padding:20px}#tr15o div.t15d{background:#fff;color:#5a1426;border:2px solid #d9ad45;border-radius:18px;padding:18px;text-align:center;max-width:320px;width:100%;font-size:16px}#tr15o button{margin:12px 5px 0;min-width:110px;height:42px;border-radius:10px;border:1.5px solid #d9ad45;background:#fff;color:#5a1426;font-weight:bold;font-size:15px}#tr15o button.y{background:#5a1426;color:#f7e3a1}";
+document.head.appendChild(st);
+const cust=()=>{const m={};(S.orders||[]).forEach(o=>{if(!o.uid||o.status==="cancel")return;const c=m[o.uid]||(m[o.uid]={u:o.uid,n:"",p:"",c:0});c.c++;if(o.name)c.n=o.name;if(o.phone)c.p=o.phone});return Object.values(m).sort((a,b)=>b.c-a.c)};
+const rows=q=>{q=(q||"").trim().toLowerCase();let l=cust();l=q?l.filter(c=>(c.n+" "+c.p).toLowerCase().indexOf(q)>-1):l.slice(0,8);
+return l.length?l.map(c=>'<div class="t15r"><div><b>'+esc(c.n||"زبون")+"</b><small>"+esc(c.p)+" · "+c.c+' طلب</small></div><button class="t15g" data-u="'+esc(c.u)+'" data-n="'+esc(c.n||"زبون")+'">🎁 امنح لفة</button></div>').join(""):'<small>ما في نتيجة</small>'};
+const rd2=async u=>{const d=await fb.collection("wheel").doc(u).get();return d.exists&&Array.isArray(d.data().e)?d.data().e:[]};
+const ask=(txt,yes)=>new Promise(r=>{const o=document.createElement("div");o.id="tr15o";o.innerHTML='<div class="t15d"><b>'+txt+'</b><br><small>الجايزة بتنسحب عشوائي، وصالحة 14 يوم</small><br><button class="y">نعم، امنح</button><button class="n">إلغاء</button></div>';
+o.querySelector(".y").onclick=()=>{o.remove();r(1)};o.querySelector(".n").onclick=()=>{o.remove();r(0)};document.body.appendChild(o)});
+let busy=0;
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("#tr15 button.t15g");if(!b||busy)return;
+if(!(typeof isAdm==="function"&&isAdm())||!fb)return;busy=1;b.disabled=true;
+try{const u=b.dataset.u,n=b.dataset.n;let e0=await rd2(u);const today=e0.some(x=>String(x.id).charAt(0)==="g"&&x.t>Date.now()-864e5);
+const ok=await ask(today?"«"+esc(n)+"» أخد لفّة منك اليوم. تمنحه كمان وحدة؟":"تمنح لفّة عجلة لـ «"+esc(n)+"»؟");
+if(ok){e0=await rd2(u);const t=Date.now();e0.push({id:"g"+t+Math.floor(rd()*1e3),p:pk(),t,x:t+12096e5});await fb.collection("wheel").doc(u).set({e:e0});toast("🎡 انمنحت لفّة لـ "+n)}}
+catch(x){toast("🎡 ما انمنحت: "+(x.code||x.message))}busy=0;b.disabled=false},true);
+document.addEventListener("click",e=>{if(!e.target||e.target.id!=="tr15t")return;const x=document.getElementById("tr15x");if(!x)return;
+const n=[];for(let i=0;i<5;i++)n.push(raw());const c={};for(let i=0;i<50;i++){const k=pk();c[k]=(c[k]||0)+1}
+x.textContent="raw crypto: "+n.join(", ")+" | 50 draws: "+JSON.stringify(c)});
+document.addEventListener("input",e=>{if(e.target&&e.target.id==="tr15q"){const l=document.getElementById("tr15l");if(l)l.innerHTML=rows(e.target.value)}});
+const mk=()=>{try{if(location.hash!=="#/admin"||!(typeof isAdm==="function"&&isAdm())||document.getElementById("tr15"))return;
+const v=document.getElementById("v"),h=v&&v.querySelector("h2");if(!h)return;const d=document.createElement("div");d.id="tr15";d.className="box";
+d.innerHTML='<h3>🎁 امنح لفّة عجلة</h3><input id="tr15q" placeholder="🔍 ابحث بالاسم أو الرقم"><small>الأكثر طلباً:</small><div id="tr15l">'+rows("")+"</div><button id=\"tr15t\" style=\"margin:8px 0;padding:8px 12px;border-radius:10px;border:1.5px solid #d9ad45;background:#fff;color:#5a1426;font-weight:bold\">🧪 اختبار السحب</button><div id=\"tr15x\" style=\"direction:ltr;text-align:left;font:12px monospace;word-break:break-all\"></div><small>لفّة وحدة بكل ضغطة. إذا الزبون أخد لفّة اليوم بيسألك قبل التكرار.</small>";
+const w=document.getElementById("w4");(w||h).after(d)}catch(x){}};
+setInterval(mk,800);mk();
+})();
 </script></body></html>
