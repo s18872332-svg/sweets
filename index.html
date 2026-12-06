@@ -1114,4 +1114,16 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
 if(t.matches(BK)){if(history.state&&history.state.ab2)history.back()}
 else if(!(history.state&&history.state.ab2))history.pushState({ab2:1},"")});
 addEventListener("popstate",()=>{if(!(history.state&&history.state.ab2)){const b=vis();if(b)b.click()}})}
+/* NQ2: before the first order, ask about notifications (app only) */
+if(!window._nq2){window._nq2=1;const C=window.Capacitor,P=C&&C.Plugins&&C.Plugins.PushNotifications;
+if(P){let blk=true,pr,go=0;const K="nq2",n=()=>+localStorage[K]||0;
+Object.defineProperty(window,"_pr",{configurable:true,get(){return blk?(S.user&&S.user.id):pr},set(x){pr=x}});
+const gp=async()=>{try{return(await P.checkPermissions()).receive}catch(e){return"?"}};
+gp().then(g=>{if(g==="granted")blk=false});
+const st=document.createElement("style");st.textContent="#nq2{position:fixed;inset:0;z-index:99999;background:rgba(40,12,20,.55);display:flex;align-items:center;justify-content:center;padding:22px}#nq2 .c{background:linear-gradient(160deg,#fffaf0,#f7e8c4);border:2px solid #d9ad45;border-radius:24px;padding:22px 18px;max-width:340px;width:100%;text-align:center;direction:rtl;color:#5a1426;box-shadow:0 12px 40px rgba(0,0,0,.35)}#nq2 .i{font-size:44px}#nq2 h3{margin:6px 0;font-size:19px}#nq2 p{margin:0 0 16px;font-size:14px;color:#6b4a2a;line-height:1.7}#nq2 button{display:block;width:100%;border-radius:16px;padding:13px;font-size:16px;font-weight:bold;font-family:inherit;cursor:pointer}#nq2 .y{background:#5a1426!important;color:#f7e3a1!important;border:0!important}#nq2 .l{margin-top:8px;background:transparent!important;color:#8a6a3a!important;border:0!important;font-size:14px;font-weight:normal}";document.head.appendChild(st);
+const ask=()=>new Promise(res=>{const d=document.createElement("div");d.id="nq2";d.innerHTML='<div class="c"><div class="i">🔔</div><h3>بدك نبلغك لما يتغير وضع طلبك؟</h3><p>منبعتلك إشعار لما ينقبل طلبك ولما يطلع للتوصيل، وما بتضطر تضل تفتح التطبيق.</p><button class="y" data-q="y">إي، فعّل الإشعارات</button><button class="l" data-q="n">مو هلق</button></div>';document.body.appendChild(d);
+d.onclick=async e=>{const b=e.target.closest("[data-q]");if(!b)return;e.stopPropagation();d.remove();localStorage[K]=n()+1;
+if(b.dataset.q==="y"){try{await P.requestPermissions()}catch(x){}blk=false}res()}});
+document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest('button[data-a="order"]');if(!t||go||!S.user||!blk||n()>=3)return;
+e.preventDefault();e.stopImmediatePropagation();if(await gp()==="granted"){blk=false}else await ask();go=1;t.click();go=0},true)}}
 </script></body></html>
