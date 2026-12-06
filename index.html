@@ -1147,4 +1147,9 @@ if(b.dataset.x==="bk"){d.remove();return}
 const why=b.dataset.x==="sk"?"":ta.value.trim().slice(0,200);if(b.dataset.x==="go"&&!why){toast("اكتب سبب الإلغاء أو اختر وحدة");return}
 d.remove();try{o.status="cancel";if(why)o.why=why;await db.save("orders",o);s.value="cancel";toast("تم إلغاء الطلب ✓")}catch(x){o.status=prev;s.value=prev;toast("ما انحفظ: "+(x.message||""))}}},true);
 setInterval(()=>{if(location.hash!=="#/orders"||!S.user)return;v.querySelectorAll(".box").forEach(bx=>{const b=bx.querySelector(".row b");if(!b)return;const k=b.textContent.replace("#","").trim(),o=S.orders.find(x=>x.uid===S.user.id&&x.id.slice(-5)===k);if(!o||o.status!=="cancel"||!o.why||bx.querySelector(".nqw"))return;const n=document.createElement("div");n.className="nqw";n.textContent="سبب الإلغاء: "+o.why;bx.querySelector(".row").after(n)})},800)}
+/* ND2: no app-open card (NQ3 off). Keeps the checkout card (NQ2). Also undoes ND1 if it was pasted. */
+if(!window._nd2){window._nd2=1;const K="nq2",L=localStorage,v=+L[K]||0,keep=v>=9?0:v,P=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.PushNotifications;
+L[K]=9;setTimeout(()=>{L[K]=keep},3800);
+if(window._nd1&&P){let blk=true,pr;const gp=async()=>{try{blk=(await P.checkPermissions()).receive!=="granted"}catch(e){}};gp();setInterval(gp,2000);
+try{Object.defineProperty(window,"_pr",{configurable:true,get(){return blk?(S.user&&S.user.id):pr},set(x){pr=x}})}catch(e){}}}
 </script></body></html>
