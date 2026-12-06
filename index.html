@@ -1105,4 +1105,13 @@ try{const a=await db.list("orders");for(const o of a)await db.del("orders",o.id)
 /* RB1: hide in-page back buttons (item page + admin sections). Admin one stays in the DOM for AB1 */
 if(!window._rb1){window._rb1=1;const s=document.createElement("style");
 s.textContent='#v button.gh[onclick="history.back()"]{display:none!important}#v #adb button.gh[data-ah=""]{position:absolute!important;width:1px!important;height:1px!important;min-width:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important;box-shadow:none!important}';document.head.appendChild(s)}
+/* AB2: Android Back for reviews / couriers / courier-today views + hide their in-page back buttons */
+if(!window._ab2){window._ab2=1;
+const s=document.createElement("style");s.textContent='#rvm button[data-rvm="back"],#crb,#ctb,#ctb2{position:absolute!important;width:1px!important;height:1px!important;min-width:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important;box-shadow:none!important}';document.head.appendChild(s);
+const OP='[data-rvm="open"],#crt,#ctn,#ctn2',BK='#rvm [data-rvm="back"],#crb,#ctb,#ctb2';
+const vis=()=>[...document.querySelectorAll(BK)].find(b=>b.offsetParent);
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest(OP+","+BK);if(!t)return;
+if(t.matches(BK)){if(history.state&&history.state.ab2)history.back()}
+else if(!(history.state&&history.state.ab2))history.pushState({ab2:1},"")});
+addEventListener("popstate",()=>{if(!(history.state&&history.state.ab2)){const b=vis();if(b)b.click()}})}
 </script></body></html>
