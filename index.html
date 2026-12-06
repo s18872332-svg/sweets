@@ -1195,4 +1195,20 @@ s.textContent="#v input#cp{display:block!important;flex:1;min-width:0;box-sizing
 const U="https://sweets-relay.sweets-subhi.workers.dev",K="7fc43a6e122d3e13c989515300478762";
 const go=async(oid,n)=>{try{const u=firebase.auth().currentUser;if(!u)return;const t=await u.getIdToken(),r=await fetch(U+"/assign",{method:"POST",headers:{"content-type":"application/json","authorization":"Bearer "+t,"x-k":K},body:JSON.stringify({oid})}),x=await r.text();if(x==="nocid"&&n<2)setTimeout(()=>go(oid,n+1),2500);else if(x==="ok")toast("انبعت إشعار للمندوب ✓");else if(x==="nodev")toast("المندوب ما فتح التطبيق بعد (ما في إشعار)")}catch(e){}};
 document.addEventListener("change",e=>{const s=e.target;if(!s||!s.dataset||!s.dataset.cid||!s.value)return;const oid=s.dataset.cid;setTimeout(()=>go(oid,0),1500)})})();
+(()=>{if(window._cz1)return;window._cz1=1;
+let f=0;try{f=localStorage.getItem("cu_last")==="1"}catch(e){}
+const sv=x=>{try{x?localStorage.setItem("cu_last","1"):localStorage.removeItem("cu_last")}catch(e){}};
+const cl=window._cu;
+setInterval(()=>{if(cl&&cl.ok&&!f){f=1;sv(1)}},500);
+try{firebase.auth().onAuthStateChanged(u=>{if(!u&&f){f=0;sv(0);off(1)}})}catch(e){}
+let d=null;
+const off=h=>{if(!d)return;const x=d;d=null;if(h&&location.hash==="#/courier")location.hash="#/home";x.classList.add("off");setTimeout(()=>x.remove(),700)};
+if(!f||!cl)return;
+const st=document.createElement("style");st.textContent="#cz1{position:fixed;inset:0;z-index:2147483001;background:#f6e9d2 url(IMG-20261203-WA0183.jpg) center/cover no-repeat;transition:opacity .5s,visibility .5s}#cz1.off{opacity:0;visibility:hidden}#cz1 i{position:absolute;left:50%;bottom:calc(9.8% - 23px);width:46px;height:46px;margin-left:-23px;border-radius:50%;border:4px solid #d9ad4533;border-top-color:#c9962c;border-right-color:#e2b64e;animation:sp3 .9s linear infinite;box-shadow:0 0 0 7px #f4e6cc;background:#f4e6cc}";
+document.head.appendChild(st);d=document.createElement("div");d.id="cz1";d.innerHTML="<i></i>";document.body.appendChild(d);
+const h=location.hash;if(h===""||h==="#/"||h==="#/home"||h==="#/login")location.hash="#/courier";
+const t0=Date.now(),q=setInterval(()=>{const e=Date.now()-t0,c=document.getElementById("cp");
+if(!d){clearInterval(q);return}
+if(cl.ok&&c&&c.style.display==="block"&&c.innerHTML.indexOf("طلبات التوصيل")>=0&&e>600){clearInterval(q);off(0)}
+else if(e>7000){clearInterval(q);if(!cl.ok)sv(0);off(!cl.ok)}},150)})();
 </script></body></html>
