@@ -1536,4 +1536,22 @@ const u="https://www.google.com/maps/search/?api=1&query="+o.loc.lat+","+o.loc.l
 if(a){if(a.href!==u)a.href=u;return}
 const n=document.createElement("a");n.className="tr13";n.target="_blank";n.href=u;n.textContent="🗺️ افتح موقع الزبون";const d=b.querySelector(".tr7d");if(d)d.after(n);else b.appendChild(n)})}catch(e){}},1000);
 })();
+(()=>{if(window._tr14)return;window._tr14=1;
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const show=async id=>{try{
+const W=window._wh;let fresh=null,err="";
+try{const d=await fb.collection("wheel").doc(S.user.id).get();fresh=d.exists&&Array.isArray(d.data().e)?d.data().e:[]}catch(e){err=e.code||e.message}
+const used=e=>S.orders.some(o=>S.user&&o.uid===S.user.id&&o.status!=="cancel"&&String(o.note||"").indexOf("["+e.id+"]")>-1);
+const list=(fresh||W.E||[]),now=Date.now();
+let p=document.getElementById("tr14");if(p)p.remove();
+p=document.createElement("div");p.id="tr14";
+p.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:100001;background:#fff;color:#000;border:2px solid #6b1631;border-radius:12px;padding:10px;font:13px/1.5 monospace;direction:ltr;text-align:left;max-height:45vh;overflow:auto";
+let h="<b>TR14 diag</b> opened="+esc(id)+(err?" ERR="+esc(err):"")+"<br>entries in Firestore: "+list.length+"<br>";
+list.forEach(e=>{h+=esc(e.id)+" p="+esc(e.p)+" used="+(used(e)?"Y":"N")+" expired="+(e.x<=now?"Y":"N")+(e.id===id?" <== opened":"")+"<br>"});
+const o=list.find(e=>e.id===id);
+h+="stored p of opened: <b>"+esc(o?o.p:"?")+"</b> label="+esc(o&&W.L[o.p]||"?")+"<br>shown: <span id='tr14s'></span><br><button id='tr14x' style='padding:6px 14px'>close</button>";
+p.innerHTML=h;document.body.appendChild(p);p.querySelector("#tr14x").onclick=()=>p.remove();
+const iv=setInterval(()=>{if(!document.getElementById("tr14")){clearInterval(iv);return}const m=document.getElementById("wm"),s=document.getElementById("tr14s");if(m&&s)s.textContent=m.textContent.replace(/\s+/g," ").slice(0,60)},400)}catch(e){}};
+window.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-wo]");if(b)setTimeout(()=>show(b.dataset.wo),50)},true);
+})();
 </script></body></html>
