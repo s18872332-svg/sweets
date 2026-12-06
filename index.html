@@ -1156,4 +1156,6 @@ try{Object.defineProperty(window,"_pr",{configurable:true,get(){return blk?(S.us
 if(!window._nd3){window._nd3=1;document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('button[data-os="cancel"]');if(!b)return;
 const s=[...document.querySelectorAll('select[data-a="st"]')].find(x=>x.dataset.id===b.dataset.id);if(!s||s.value==="cancel")return;
 e.stopPropagation();e.preventDefault();s.value="cancel";s.dispatchEvent(new Event("change",{bubbles:true}))},true)}
+/* ND4: bring back the normal Android permission dialog right after login (checkout card stays as fallback) */
+if(!window._nd4){window._nd4=1;try{Object.defineProperty(window,"_pr",{configurable:true,writable:true,value:undefined})}catch(e){window._pr=undefined}}
 </script></body></html>
