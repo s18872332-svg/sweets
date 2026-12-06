@@ -1126,4 +1126,12 @@ d.onclick=async e=>{const b=e.target.closest("[data-q]");if(!b)return;e.stopProp
 if(b.dataset.q==="y"){try{await P.requestPermissions()}catch(x){}blk=false}res()}});
 document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest('button[data-a="order"]');if(!t||go||!S.user||!blk||n()>=3)return;
 e.preventDefault();e.stopImmediatePropagation();if(await gp()==="granted"){blk=false}else await ask();go=1;t.click();go=0},true)}}
+/* NQ3: show the notification card at app open (add after NQ2, no deletion) */
+if(!window._nq3){window._nq3=1;const C=window.Capacitor,P=C&&C.Plugins&&C.Plugins.PushNotifications;
+if(P&&window._nq2){const K="nq2",n=()=>+localStorage[K]||0;
+setTimeout(async()=>{let g;try{g=(await P.checkPermissions()).receive}catch(e){return}
+if(!/^prompt/.test(g)||n()>=3||document.getElementById("nq2"))return;
+const d=document.createElement("div");d.id="nq2";d.innerHTML='<div class="c"><div class="i">🔔</div><h3>بدك نبلغك لما يتغير وضع طلبك؟</h3><p>منبعتلك إشعار لما ينقبل طلبك ولما يطلع للتوصيل، وما بتضطر تضل تفتح التطبيق.</p><button class="y" data-q="y">إي، فعّل الإشعارات</button><button class="l" data-q="n">مو هلق</button></div>';document.body.appendChild(d);
+d.onclick=async e=>{const b=e.target.closest("[data-q]");if(!b)return;e.stopPropagation();d.remove();localStorage[K]=n()+1;
+if(b.dataset.q==="y"){try{await P.requestPermissions()}catch(x){}Object.defineProperty(window,"_pr",{configurable:true,writable:true,value:undefined})}}},2500)}}
 </script></body></html>
