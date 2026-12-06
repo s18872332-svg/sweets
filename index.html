@@ -1152,4 +1152,8 @@ if(!window._nd2){window._nd2=1;const K="nq2",L=localStorage,v=+L[K]||0,keep=v>=9
 L[K]=9;setTimeout(()=>{L[K]=keep},3800);
 if(window._nd1&&P){let blk=true,pr;const gp=async()=>{try{blk=(await P.checkPermissions()).receive!=="granted"}catch(e){}};gp();setInterval(gp,2000);
 try{Object.defineProperty(window,"_pr",{configurable:true,get(){return blk?(S.user&&S.user.id):pr},set(x){pr=x}})}catch(e){}}}
+/* ND3: cancel button opens only the reason card (no old confirm box) */
+if(!window._nd3){window._nd3=1;document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('button[data-os="cancel"]');if(!b)return;
+const s=[...document.querySelectorAll('select[data-a="st"]')].find(x=>x.dataset.id===b.dataset.id);if(!s||s.value==="cancel")return;
+e.stopPropagation();e.preventDefault();s.value="cancel";s.dispatchEvent(new Event("change",{bubbles:true}))},true)}
 </script></body></html>
