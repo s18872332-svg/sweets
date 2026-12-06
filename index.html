@@ -1048,4 +1048,20 @@ document.querySelectorAll(".ic4o").forEach(x=>{if(!m||x!==m.parentNode)x.classLi
 if(m){m.parentNode.classList.toggle("ic4o");return}
 if(p&&p._o){p.closest(".ic4o")&&p.closest(".ic4o").classList.remove("ic4o");p._o.click()}});
 new MutationObserver(mk).observe(v,{childList:true,subtree:true});setInterval(mk,1500);mk()})();
+/* IM5: switch for piece/weight + 3 badge chips in the item menu */
+(()=>{if(window._im5)return;window._im5=1;
+const v=document.getElementById("v"),s=document.createElement("style");
+s.textContent="#v .ic4.box.row .ic4l button.ic5h{display:none!important}.ic5r{display:flex;align-items:center;gap:8px;min-height:44px;padding:2px 8px;color:#5a1426;font-weight:700;font-size:15px}.ic5r svg{width:19px;height:19px;stroke:#5a1426;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.ic5r .sp{flex:1}.ic5w{width:46px;height:26px;border-radius:14px;background:#d9c9a5;position:relative}.ic5w:after{content:'';position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:right .15s}.ic5w.on{background:#5a1426}.ic5w.on:after{right:23px}.ic5c{padding:5px 11px;border-radius:12px;font-size:13px;background:#e8dcc4;color:#8a6a4a;margin-inline-start:6px}.ic5c.g{background:#1e8e5a;color:#fff}.ic5c.o{background:#c0392b;color:#fff}.ic5c.x{outline:3px solid #5a1426;outline-offset:2px}";
+document.head.appendChild(s);
+const W='<svg viewBox="0 0 24 24"><path d="M12 4v16M6 20h12M5 8h14M5 8l-2.5 6a3 3 0 0 0 5 0zM19 8l-2.5 6a3 3 0 0 0 5 0z"/></svg>',T='<svg viewBox="0 0 24 24"><path d="M3 3h8l10 10-8 8L3 11z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg>',C=[["","بدون",""],["new","جديد","g"],["offer","عرض","o"]];
+const mk=()=>v.querySelectorAll(".ic4l").forEach(l=>{let u=null,g=null;[...l.querySelectorAll("button")].forEach(p=>{const o=p._o;if(!o)return;if(o.dataset.un!==undefined){u=o;p.classList.add("ic5h")}if(o.dataset.bg!==undefined){g=o;p.classList.add("ic5h")}});
+const it=g&&S.items.find(x=>x.id===g.dataset.bg),pc=!!u&&/قطعة/.test(u.textContent),b=it&&it.badge||"",k=(u?pc:"-")+"|"+(g?b:"-");let r=l.querySelector(".ic5");
+if(r&&r.dataset.k===k)return;if(r)r.remove();r=document.createElement("div");r.className="ic5";r.dataset.k=k;let h="";
+if(u)h+='<div class="ic5r" data-w="1">'+W+'بالقطعة<span class="sp"></span><span class="ic5w'+(pc?" on":"")+'"></span></div>';
+if(g)h+='<div class="ic5r">'+T+'شارة<span class="sp"></span>'+C.map(c=>'<span class="ic5c '+c[2]+(c[0]===b?" x":"")+'" data-bd="'+c[0]+'">'+c[1]+"</span>").join("")+"</div>";
+r.innerHTML=h;r._u=u;r._g=g;l.prepend(r)});
+document.addEventListener("click",async e=>{const t=e.target,r=t.closest&&t.closest(".ic5");if(!r)return;const c=t.closest("[data-bd]");
+if(c){const it=S.items.find(x=>x.id===r._g.dataset.bg),n=c.dataset.bd;if(!it||(it.badge||"")===n)return;try{await db.save("items",{...it,badge:n});it.badge=n;toast(n?"الشارة: "+C.find(x=>x[0]===n)[1]:"انشالت الشارة ✓");draw()}catch(x){toast("ما انحفظ: "+(x.code||x.message))}}
+else if(t.closest("[data-w]")&&r._u)r._u.click()});
+new MutationObserver(mk).observe(v,{childList:true,subtree:true});setInterval(mk,1500);mk()})();
 </script></body></html>
