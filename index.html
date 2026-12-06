@@ -1526,4 +1526,14 @@ const bad=x=>{if(x&&x.code===1)fin(null,1)};
 g.getCurrentPosition(p=>fin(p),x=>{bad(x)},{timeout:10000,maximumAge:600000,enableHighAccuracy:false});
 if(g.watchPosition)wid=g.watchPosition(p=>{if(done)return;if(!best||p.coords.accuracy<best.coords.accuracy)best=p;if(p.coords.accuracy<=300)fin(p)},bad,{enableHighAccuracy:true,timeout:25000,maximumAge:0})},true);
 })();
+(()=>{if(window._tr13)return;window._tr13=1;
+const st=document.createElement("style");st.textContent="#v#v a.tr13{display:block!important;width:100%!important;box-sizing:border-box;margin:8px 0 0;padding:12px!important;border-radius:14px!important;background:#5a1426!important;background-image:none!important;color:#f7e3a1!important;text-align:center;text-decoration:none;font-weight:bold;font-size:15px;border:0!important}";
+document.head.appendChild(st);
+setInterval(()=>{try{if(typeof isAdm!=="function"||!isAdm()||location.hash!=="#/admin")return;const v=document.getElementById("v");if(!v)return;
+v.querySelectorAll('select[data-a="st"]').forEach(s=>{const o=(S.orders||[]).find(x=>x.id===s.dataset.id),b=s.closest(".box");if(!o||!b)return;const h=!!(o.loc&&o.loc.lat&&o.loc.lng),a=b.querySelector("a.tr13");
+if(!h){if(a)a.remove();return}
+const u="https://www.google.com/maps/search/?api=1&query="+o.loc.lat+","+o.loc.lng;
+if(a){if(a.href!==u)a.href=u;return}
+const n=document.createElement("a");n.className="tr13";n.target="_blank";n.href=u;n.textContent="🗺️ افتح موقع الزبون";const d=b.querySelector(".tr7d");if(d)d.after(n);else b.appendChild(n)})}catch(e){}},1000);
+})();
 </script></body></html>
