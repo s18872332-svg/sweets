@@ -1391,4 +1391,10 @@ const k=x.status==="done"?3:x.status==="way"?2:1;[1,2,3].forEach(i=>$("s"+i).cla
 tm=setInterval(txt2,1000)};
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".tk2");if(b){e.stopImmediatePropagation();e.preventDefault();open(b.dataset.oid)}},true);
 })();
+(()=>{if(window._tr3)return;window._tr3=1;const $=i=>document.getElementById(i);let ob=null,t0=0;
+const fix=()=>{const b=$("tkbub");if(!b)return;const s=b.querySelector("small");if(!s)return;const t=s.textContent,n=t.replace(/\s*·?\s*تحديث قبل\s*\d+\s*ثانية/,"").replace(/^[\s·]+|[\s·]+$/g,"");if(n!==t)s.textContent=n};
+setInterval(()=>{const v=$("tkv");if(!v){ob=null;t0=0;return}
+if(!t0)t0=Date.now();
+const b=$("tkbub");if(b&&!ob){ob=new MutationObserver(fix);ob.observe(b,{childList:true,subtree:true,characterData:true});fix()}
+const l=$("tkloc");if(l&&Date.now()-t0>15000&&!v.querySelector(".hm"))l.style.display="block"},500)})();
 </script></body></html>
