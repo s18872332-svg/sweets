@@ -1066,4 +1066,11 @@ else if(t.closest("[data-w]")&&r._u)r._u.click()});
 new MutationObserver(mk).observe(v,{childList:true,subtree:true});setInterval(mk,1500);mk()})();
 /* IM6: keep item cards hidden on the dashboard home (fixes IM4 override) */
 if(!window._im6){window._im6=1;var st=document.createElement("style");st.textContent="#v .ic4.hx,#v .ic4.box.row.hx{display:none!important}";document.head.appendChild(st)}
+/* IL1: first open shows the login screen + guest button (logged-in users unaffected) */
+(()=>{if(window._il1)return;window._il1=1;let d=0;
+const chk=()=>{if(d)return;d=1;const h=location.hash;if(!S.user&&(h===""||h==="#"||h==="#/"||h==="#/home"))location.hash="#/login"};
+if(typeof au!=="undefined"&&au)au.onAuthStateChanged(()=>setTimeout(chk,0));else chk();
+const v=document.getElementById("v"),gb=()=>{const f=document.getElementById("lf");if(!f||location.hash!=="#/login"||S.next||S.user||f.querySelector("#il1g")||!f.querySelector('[data-a="login"]'))return;
+const b=document.createElement("button");b.id="il1g";b.className="gh w";b.style.cssText="margin-top:8px;width:100%";b.textContent="متابعة بدون تسجيل دخول";b.onclick=()=>{location.hash="#/home"};const G=[...f.querySelectorAll("button")].find(x=>/Google/.test(x.textContent));if(G)G.after(b);else f.appendChild(b)};
+new MutationObserver(gb).observe(v,{childList:true,subtree:true});gb()})();
 </script></body></html>
