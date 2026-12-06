@@ -1337,4 +1337,58 @@ setInterval(()=>{if(location.hash!=="#/orders"||!S.user)return;const v=$("v");
 v.querySelectorAll(".box").forEach(bx=>{const b=bx.querySelector(".row b");if(!b)return;const k=b.textContent.replace("#","").trim().split(" ")[0],o=S.orders.find(x=>x.uid===S.user.id&&x.id.slice(-5)===k);
 if(o&&o.status==="way"&&o.cid){const t=bx.querySelector(".trk");if(t)t.style.display="none";if(!bx.querySelector(".tk2")){const n=document.createElement("button");n.className="btn w tk2";n.dataset.oid=o.id;n.textContent="🛵 تتبع مندوب التوصيل";bx.appendChild(n)}}})},1500);
 })();
- </script></body></html>
+(()=>{if(!window._tr1||window._tr2||/[?&]old=1/.test(location.search))return;window._tr2=1;
+const $=i=>document.getElementById(i);
+const st2=document.createElement("style");st2.textContent=`#tkv .tkmo{width:40px;height:40px;border-radius:50%;background:#7a1630;border:3px solid #f2d27a;box-shadow:0 0 0 5px #7a163044,0 3px 8px #0004;display:flex;align-items:center;justify-content:center;font-size:20px;box-sizing:border-box}
+#tkv #tkloc{position:absolute;z-index:1000;bottom:12px;right:50%;transform:translateX(50%);background:#7a1630;color:#ffe9a8;border:2px solid #d9ad45;border-radius:22px;padding:10px 22px;font-weight:bold;font-size:15px;width:auto;height:auto;min-width:0}
+#tkv #tkerr{position:absolute;z-index:1000;bottom:62px;right:6%;left:6%;background:#fff;border:2px solid #d9ad45;border-radius:12px;padding:8px 10px;font-size:12px;color:#5a1426;text-align:center}`;document.head.appendChild(st2);
+
+const ph=s=>String(s||"").replace(/\D/g,"");let sy=0;
+setInterval(async()=>{if(!window.isAdm||!isAdm()||!fb||Date.now()-sy<60000)return;sy=Date.now();
+try{const P={};(await fb.collection("couriers").get()).docs.forEach(d=>{const p=ph(d.data().phone);if(p)P[d.id]=p});
+(S.orders||[]).forEach(o=>{if(o.cid&&P[o.cid]&&ph(o.cphone)!==P[o.cid]&&["new","prep","way"].includes(o.status))fb.collection("orders").doc(o.id).update({cphone:P[o.cid]}).catch(()=>{})})}catch(x){}},5000);
+const Lf=()=>window.L?Promise.resolve(window.L):window._lf2||(window._lf2=new Promise((ok,no)=>{const c=document.createElement("link");c.rel="stylesheet";c.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";document.head.appendChild(c);const s=document.createElement("script");s.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";s.onload=()=>ok(window.L);s.onerror=no;document.head.appendChild(s)}));
+const hv=(a,b)=>{const r=x=>x*Math.PI/180,q=Math.sin(r(b[0]-a[0])/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(r(b[1]-a[1])/2)**2;return 12742000*Math.asin(Math.sqrt(q))};
+const fd=m=>m<1000?"حوالي "+Math.max(10,Math.round(m/10)*10)+" متر":"حوالي "+(m/1000).toFixed(1)+" كم";
+let cl=null;
+const open=oid=>{if(cl)cl();
+const o=document.createElement("div");o.id="tkv";
+o.innerHTML='<div class="hd"><button class="bk" id="tkb">→</button><span>تتبع مندوب التوصيل</span><span style="width:36px"></span></div><div id="tkm"><div class="bub" id="tkbub">جاري التحميل...</div></div><div class="cd"><div class="cr"><div class="av" id="tkav">🛵</div><div class="nm"><span id="tkn">المندوب</span><small>مندوب التوصيل</small></div><span id="tkab"></span></div><div class="tks"><span class="tkf" id="tku" style="width:0"></span><div class="tkp" id="s1"><i>✓</i>قيد التجهيز</div><div class="tkp" id="s2"><i>🛵</i>في الطريق</div><div class="tkp" id="s3"><i>🏠</i>تم التوصيل</div></div></div>';
+document.body.appendChild(o);document.documentElement.classList.add("tkon");history.pushState({tkv:1},"");
+let tried=0,info2="",m=null,L=null,cm=null,hm=null,ln=null,dest=null,cp=null,ts=0,lr=0,lo=null,info="",dead=0,unO=null,unT=null,fit=0,tm=0;
+const bub=$("tkbub");
+const close=()=>{if(dead)return;dead=1;if(unO)unO();if(unT)unT();clearInterval(tm);if(m)m.remove();o.remove();document.documentElement.classList.remove("tkon");cl=null;removeEventListener("popstate",pop)};
+const pop=()=>close();addEventListener("popstate",pop);cl=close;
+$("tkb").onclick=()=>{if(history.state&&history.state.tkv)history.back();else close()};
+const draw=(pts,dash)=>{if(ln)ln.remove();ln=L.polyline(pts,dash?{color:"#7a1c36",weight:4,dashArray:"6 8"}:{color:"#7a1c36",weight:5}).addTo(m)};
+const route=async()=>{if(!cp||!dest||!m)return;if(lo&&Date.now()-lr<45000)return;if(lo&&hv(lo,cp)<150)return;lr=Date.now();lo=cp;
+const ac=new AbortController(),t=setTimeout(()=>ac.abort(),5000);
+try{const r=await fetch("https://router.project-osrm.org/route/v1/driving/"+cp[1]+","+cp[0]+";"+dest[1]+","+dest[0]+"?overview=full&geometries=geojson",{signal:ac.signal});const j=await r.json();clearTimeout(t);
+if(j.code!=="Ok"||!j.routes||!j.routes[0])throw 0;const q=j.routes[0];if(dead)return;draw(q.geometry.coordinates.map(c=>[c[1],c[0]]));
+info="المندوب على بعد "+fd(q.distance);info2=" حسب الطريق · حوالي "+Math.max(1,Math.round(q.duration/60))+" دقائق"
+}catch(x){clearTimeout(t);if(dead)return;draw([cp,dest],1);info="المندوب على بعد "+fd(hv(cp,dest));info2=" بخط مستقيم (الخدمة غير متاحة)";lr=Date.now()-30000}
+txt2()};
+const txt2=()=>{if(!cp){bub.innerHTML="المندوب لسا ما بعت موقعه";return}
+const ago=ts?Math.max(0,Math.round((Date.now()-ts)/1000)):0;
+bub.innerHTML=(info||"موقع المندوب على الخريطة")+"<small>"+(dest?(info2||""):(tried?"اضغط حدد موقعي لتشوف المسافة":"جاري تحديد موقعك..."))+" · تحديث قبل "+ago+" ثانية</small>"};
+const mkIc=(L,h)=>L.divIcon({className:"",html:h,iconSize:[26,26]});
+Lf().then(l=>{if(dead)return;L=l;
+m=L.map("tkm",{zoomControl:false,attributionControl:false}).setView([35.4475,36.65],14);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19}).addTo(m);
+const pt=p=>{cp=p;if(!cm)cm=L.marker(p,{icon:L.divIcon({className:"",html:'<div class="tkmo">🛵</div>',iconSize:[40,40]})}).addTo(m);else cm.setLatLng(p);
+if(!fit){fit=1;m.setView(p,16)}else if(!m.getBounds().contains(p))m.panTo(p);route();txt2()};
+unT=fb.collection("track").doc(oid).onSnapshot(s=>{if(!s.exists){txt2();return}const x=s.data();ts=x.ts;pt([x.lat,x.lng])},()=>{bub.textContent="ما في صلاحية لعرض الموقع"});
+const lb=document.createElement("button");lb.id="tkloc";lb.textContent="📍 حدد موقعي";lb.style.display="none";$("tkm").appendChild(lb);
+const eh=document.createElement("div");eh.id="tkerr";eh.style.display="none";$("tkm").appendChild(eh);
+const got=p=>{if(dead)return;lb.style.display="none";eh.style.display="none";dest=[p.coords.latitude,p.coords.longitude];if(hm)hm.setLatLng(dest);else hm=L.marker(dest,{icon:mkIc(L,'<div class="hm">🏠</div>')}).addTo(m);lo=null;lr=0;if(cp){m.fitBounds([cp,dest],{paddingTopLeft:[50,110],paddingBottomRight:[50,60]});route()}txt2()};
+const bad=er=>{if(dead)return;lb.style.display="block";eh.style.display="block";tried=1;const c=er&&er.code;eh.textContent=(c===1?"الموقع مرفوض للتطبيق: افتح إعدادات الهاتف > التطبيقات > حلويات صبحي > الأذونات > الموقع > سماح":"ما قدرت أحدد موقعك: شغّل GPS (الموقع) بالهاتف وجرّب مرة تانية")+" (رمز "+(c||"؟")+")";txt2()};
+const loc=()=>{if(!navigator.geolocation){bad(null);return}eh.style.display="none";tried=0;navigator.geolocation.getCurrentPosition(got,e1=>{if(e1&&e1.code===1)return bad(e1);navigator.geolocation.getCurrentPosition(got,bad,{timeout:25000,maximumAge:0,enableHighAccuracy:true})},{timeout:12000,maximumAge:60000,enableHighAccuracy:false})};
+lb.onclick=loc;loc()}).catch(e=>{bub.textContent="ما انحملت الخريطة، تأكد من الإنترنت"});
+unO=fb.collection("orders").doc(oid).onSnapshot(s=>{if(!s.exists)return;const x=s.data(),n=x.cname||"",p=ph(x.cphone),a=$("tkab");
+$("tkn").textContent=n||"المندوب";$("tkav").textContent=n?n.trim().charAt(0):"🛵";
+if(a)a.innerHTML=p?'<a class="ab" style="background:#25a244" target="_blank" href="https://wa.me/'+p+'">💬</a> <a class="ab" style="background:#2e9b4e" href="tel:+'+p+'">📞</a>':"";
+const k=x.status==="done"?3:x.status==="way"?2:1;[1,2,3].forEach(i=>$("s"+i).classList.toggle("on",i<=k));$("tku").style.width=((k-1)*33.3)+"%"},()=>{});
+tm=setInterval(txt2,1000)};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".tk2");if(b){e.stopImmediatePropagation();e.preventDefault();open(b.dataset.oid)}},true);
+})();
+</script></body></html>
