@@ -2566,4 +2566,24 @@ window.addEventListener("hashchange",chk);
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#tb a"))chk()},true);
 new MutationObserver(chk).observe(v,{childList:true});
 setInterval(chk,60);chk()})()}
+/* TR31: no old page or blank flash on home and account */
+if(!window._tr31){window._tr31=1;(function(){
+const v=document.getElementById("v");if(!v)return;
+const st=document.createElement("style");st.textContent=
+"body.p31w #v>*{visibility:hidden!important}"+
+"body.p31w header{display:none!important}";
+document.head.appendChild(st);
+const H=()=>{const h=location.hash;return h===""||h==="#/"||h==="#/home"};
+let t0=0;
+const chk=()=>{const P=location.hash==="#/profile";
+const rd=H()?(v.classList.contains("h24")&&!!document.getElementById("nh")):P?(!S.user||(v.classList.contains("p27")&&!!document.getElementById("p27"))):1;
+if(rd){t0=0}else if(!t0){t0=Date.now()}
+document.body.classList.toggle("p31w",!rd&&Date.now()-t0<1200)};
+const leave=()=>{if(!H()){v.classList.remove("h24");document.body.classList.remove("h24")}
+if(location.hash!=="#/profile"){v.classList.remove("p27");document.documentElement.classList.remove("p27on");document.body.classList.remove("p27on")}
+t0=0;chk()};
+window.addEventListener("hashchange",leave);
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#tb a"))setTimeout(chk,0)},true);
+new MutationObserver(chk).observe(v,{childList:true,attributes:true,attributeFilter:["class"]});
+setInterval(chk,50);leave()})()}
 </script></body></html>
