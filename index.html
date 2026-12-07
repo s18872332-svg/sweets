@@ -1733,4 +1733,20 @@ let ch=0;todo[u].forEach(x=>{const it=e.find(z=>z.id===x.id);if(!it)mem[x.k]=1;e
 if(ch){await ref.set({e});todo[u].forEach(x=>mem[x.k]=1)}}catch(x){}}}catch(x){}busy=0};
 setInterval(run,6000);setTimeout(run,3000);
 })();
+(()=>{if(window._tr22)return;window._tr22=1;
+const W=window._wh;if(!W||typeof W.seen!=="function")return;
+const set=new Set();let uid="",ok=0,bk=0;
+const os=W.seen;W.seen=id=>os.call(W,id)||set.has(id);
+const ref=()=>fb.collection("wspun").doc(S.user.id);
+const wr=async()=>{try{if(!S.user||!fb)return;const live=new Set((W.E||[]).map(e=>e.id)),a=[...set];const keep=a.filter(x=>live.has(x)).concat(a.filter(x=>!live.has(x))).slice(-150);
+await ref().set({s:keep})}catch(x){}};
+const rec=id=>{if(!id||set.has(id))return;set.add(id);wr()};
+const si=Storage.prototype.setItem;
+Storage.prototype.setItem=function(k,v){const r=si.apply(this,arguments);try{if(this===localStorage&&typeof k==="string"&&k.indexOf("ws_")===0&&v==="1")rec(k.slice(3))}catch(e){}return r};
+const ld=async()=>{try{if(!S.user||typeof fb==="undefined"||!fb){return}const id=S.user.id;if(id===uid)return;uid=id;set.clear();
+const d=await ref().get();if(d.exists&&Array.isArray(d.data().s))d.data().s.forEach(x=>set.add(x));
+let add=0;(W.E||[]).forEach(e=>{if(os.call(W,e.id)&&!set.has(e.id)){set.add(e.id);add++}});if(add)wr();
+if(window._wm)window._wm()}catch(x){uid=""}};
+setInterval(ld,1500);ld();
+})();
 </script></body></html>
