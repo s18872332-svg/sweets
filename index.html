@@ -2975,4 +2975,6 @@ if(t.dataset.cx3==="pay"){const d=due(c),v=prompt("كم المبلغ المدف�
 t.disabled=true;try{const g=await fb.collection("couriers").doc(id).get(),cur=g.exists?g.data():{},pl=(cur.plog||[]).concat([{a,t:Date.now()}]);await sv(id,{paid:(+cur.paid||0)+a,plog:pl});toast("انسجلت الدفعة ✓")}catch(z){toast("ما انسجلت الدفعة")}t.disabled=false}});
 document.addEventListener("change",async e=>{const s=e.target;if(!s||!s.matches||!s.matches('select[data-a="st"]')||!isAdm())return;if(s.value==="done"&&s.dataset.id){try{await fb.collection("orders").doc(s.dataset.id).set({dts:Date.now()},{merge:true})}catch(z){}}})
 })()}
- </script></body></html>
+/* CX4: make the bottom bar tabs tappable */
+if(!window._cx4){window._cx4=1;const s=document.createElement("style");s.textContent="#cxb .z{position:absolute!important;display:block!important;cursor:pointer;z-index:5}";document.head.appendChild(s)}
+</script></body></html>
