@@ -2549,4 +2549,21 @@ else if(a==="fav"){const f=document.querySelector('#v [data-a="fav"]');if(f)f.cl
 else if(a==="add"){const s=st2(it),n=Q[it.id]||1;S.cart[s.key]=(S.cart[s.key]||0)+n;sv();toast("تمت الإضافة ✓");Q[it.id]=1;draw();mk()}},true);
 window.addEventListener("hashchange",()=>setTimeout(mk,0));
 setInterval(mk,400);mk()})()}
- </script></body></html>
+/* TR30: no flash of the old profile page */
+if(!window._tr30){window._tr30=1;(function(){
+const v=document.getElementById("v");if(!v)return;
+const st=document.createElement("style");st.textContent=
+"body.p30h header{display:none!important}"+
+"body.p30w #v:not(.p27)>*{visibility:hidden!important}";
+document.head.appendChild(st);
+let t0=0;
+const chk=()=>{const pr=location.hash==="#/profile"&&!!S.user;
+if(!pr){t0=0;document.body.classList.remove("p30w","p30h");return}
+if(!t0)t0=Date.now();
+const on=!v.classList.contains("p27")&&Date.now()-t0<1500;
+document.body.classList.toggle("p30w",on);document.body.classList.toggle("p30h",on||v.classList.contains("p27"))};
+window.addEventListener("hashchange",chk);
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#tb a"))chk()},true);
+new MutationObserver(chk).observe(v,{childList:true});
+setInterval(chk,60);chk()})()}
+</script></body></html>
