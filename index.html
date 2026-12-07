@@ -1721,4 +1721,16 @@ const dd=()=>{try{const a=S.orders;if(!Array.isArray(a))return;const seen={};let
 if(d&&(location.hash==="#/orders"||location.hash==="#/admin")&&typeof draw==="function")draw()}catch(e){}};
 setInterval(dd,1000);dd();
 })();
+(()=>{if(window._tr21)return;window._tr21=1;
+const W=window._wh;
+if(W&&!W._t21&&typeof W.av==="function"){const oa=W.av;W._t21=1;W.av=function(){return oa.apply(this,arguments).filter(e=>!e.u)}}
+const RX=/\[([sg][0-9]+)\]/,mem={};let busy=0;
+const run=async()=>{if(busy)return;try{if(typeof isAdm!=="function"||!isAdm()||typeof fb==="undefined"||!fb||!Array.isArray(S.orders))return;
+const todo={};S.orders.forEach(o=>{if(!o||!o.uid||o.status!=="done")return;const m=RX.exec(String(o.note||""));if(!m)return;const k=o.uid+"|"+m[1];if(mem[k])return;(todo[o.uid]=todo[o.uid]||[]).push({id:m[1],o:o.id,k})});
+const us=Object.keys(todo);if(!us.length)return;busy=1;
+for(const u of us){try{const ref=fb.collection("wheel").doc(u),d=await ref.get(),e=d.exists&&Array.isArray(d.data().e)?d.data().e:null;if(!e){todo[u].forEach(x=>mem[x.k]=1);continue}
+let ch=0;todo[u].forEach(x=>{const it=e.find(z=>z.id===x.id);if(!it)mem[x.k]=1;else if(it.u)mem[x.k]=1;else{it.u=x.o;ch++}});
+if(ch){await ref.set({e});todo[u].forEach(x=>mem[x.k]=1)}}catch(x){}}}catch(x){}busy=0};
+setInterval(run,6000);setTimeout(run,3000);
+})();
 </script></body></html>
