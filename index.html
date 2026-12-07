@@ -2586,4 +2586,33 @@ window.addEventListener("hashchange",leave);
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#tb a"))setTimeout(chk,0)},true);
 new MutationObserver(chk).observe(v,{childList:true,attributes:true,attributeFilter:["class"]});
 setInterval(chk,50);leave()})()}
+/* TR32: home and account appear instantly (reuse the built page) */
+if(!window._tr32){window._tr32=1;(function(){
+const v=document.getElementById("v");if(!v)return;
+const st=document.createElement("style");st.textContent=
+"body.p32w #v>*{visibility:hidden!important}"+
+"body.p32w header{display:none!important}";
+document.head.appendChild(st);
+const H=()=>{const h=location.hash;return h===""||h==="#/"||h==="#/home"};
+const $=i=>document.getElementById(i);
+let nh=null,pf=null,uid="",t0=0,busy=0;
+const pon=on=>{document.documentElement.classList.toggle("p27on",on);document.body.classList.toggle("p27on",on)};
+const chk=()=>{if(busy)return;busy=1;try{
+const P=location.hash==="#/profile"&&!!S.user;
+if(H()){
+if(v.classList.contains("h24")&&$("nh"))nh=$("nh");
+else if(nh&&!$("nh")){v.prepend(nh);v.classList.add("h24");document.body.classList.add("h24")}}
+if(P){
+if(v.classList.contains("p27")&&$("p27")){pf=$("p27");uid=S.user.id}
+else if(pf&&uid===S.user.id&&!$("p27")){v.prepend(pf);v.classList.add("p27");pon(true)}}
+const rd=H()?(v.classList.contains("h24")&&!!$("nh")):P?(v.classList.contains("p27")&&!!$("p27")):1;
+if(rd)t0=0;else if(!t0)t0=Date.now();
+document.body.classList.toggle("p32w",!rd&&Date.now()-t0<1200)}finally{busy=0}};
+const leave=()=>{if(!H()){v.classList.remove("h24");document.body.classList.remove("h24")}
+if(location.hash!=="#/profile"){v.classList.remove("p27");pon(false)}
+t0=0;chk()};
+window.addEventListener("hashchange",leave);
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#tb a"))setTimeout(chk,0)},true);
+new MutationObserver(chk).observe(v,{childList:true,attributes:true,attributeFilter:["class"]});
+setInterval(chk,50);leave()})()}
 </script></body></html>
