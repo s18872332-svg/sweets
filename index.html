@@ -1838,4 +1838,15 @@ const h=location.hash,on=h==="#/menu"||h.indexOf("#/item/")===0;if(m.classList.c
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a.t24m");if(a){e.preventDefault();e.stopPropagation();location.hash="#/menu"}},true);
 setInterval(()=>{tabs();if(isH()){if(!v.classList.contains("h24")||!$("nh"))build();upd()}else{v.classList.remove("h24");document.body.classList.remove("h24")}},250);
 })()}
- </script></body></html>
+/* TR25: stop the bottom bar flicker after TR24 */
+if(!window._tr25){window._tr25=1;(()=>{
+const tb=document.getElementById("tb");if(!tb)return;
+const st=document.createElement("style");st.textContent=
+"body #tb.tabs a[href='#/orders']:not(.t24m){visibility:hidden!important;order:2!important}"+
+"body #tb.tabs:not(:has(a.t24m)){visibility:hidden;animation:t25v 0s 1.2s forwards}"+
+"@keyframes t25v{to{visibility:visible}}";
+document.head.appendChild(st);
+const IC='<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>';
+const fix=()=>{const m=tb.querySelector('a[href="#/orders"]');if(!m||!m.querySelector(".ci"))return;m.classList.add("t24m");m.setAttribute("href","#/menu2");const e=m.querySelector("em");if(e)e.textContent="الأقسام";const s=m.querySelectorAll("svg")[1];if(s)s.innerHTML=IC;const h=location.hash,on=h==="#/menu"||h.indexOf("#/item/")===0;m.classList.toggle("on",on)};
+new MutationObserver(fix).observe(tb,{childList:true,subtree:true});fix()})()}
+</script></body></html>
