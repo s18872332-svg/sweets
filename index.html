@@ -2985,4 +2985,26 @@ b.insertAdjacentHTML("beforeend",T.map(t=>'<span class="z" data-cx5="'+t[1]+'" s
 setInterval(add,250);add();
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-cx5]");if(!t||!document.documentElement.classList.contains("cxon"))return;window._cx2.open(t.dataset.cx5)})
 })()}
+/* CX6: badge/size fixes, long text wrap, "عرض الكل" taps, offline = no new orders */
+if(!window._cx6&&window._cxs&&window._cxs.calc){window._cx6=1;(function(){
+const X=window._cxs,s=document.createElement("style");
+s.textContent="#cx .bd{right:auto!important;width:auto!important;box-sizing:border-box}#cx .bd.z0{display:block!important;background:#7a4a1e}"+
+"#cx .t:not(.c)[style*='top:171px']{white-space:normal!important;width:205px;line-height:1.15!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:right}"+
+"#cx .t:not(.c)[style*='top:158px']{white-space:normal!important;width:214px;line-height:1.15!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:right}"+
+"#cx .t:not(.c)[style*='top:100px'],#cx .t:not(.c)[style*='top:98px']{max-width:210px;overflow:hidden;text-overflow:ellipsis}";
+document.head.appendChild(s);
+const off=()=>X.K().online===false;
+const h5=()=>X.O().filter(o=>!o.acc&&(o.status==="new"||o.status==="prep")).map(o=>"#"+String(o.id).slice(-5)+" ");
+const oe=X.events;
+X.events=()=>{const e=oe();if(!off())return e;const h=h5();return e.filter(x=>!(x.x.indexOf("طلب جديد ")===0&&h.some(k=>x.x.indexOf(k)>0)))};
+const run=()=>{try{const cx=document.getElementById("cx");if(!cx||!document.documentElement.classList.contains("cxon")||(window._cx2&&window._cx2.on()))return;const o=off();let vis=0;
+cx.querySelectorAll(".bk").forEach(b=>{const st=b.getAttribute("style")||"";
+if(st.indexOf("-548px")>=0){if(!b.querySelector("[data-cx5]"))b.insertAdjacentHTML("beforeend",'<span class="z" data-cx5="ord" style="left:20px;top:8px;width:170px;height:56px"></span>');
+const un=!!b.querySelector(".cxcd");b.style.display=(o&&un)?"none":""}
+if((st.indexOf("-548px")>=0||st.indexOf("-823px")>=0)&&b.style.display!=="none")vis++});
+let n=document.getElementById("cx6n");const tl=[...cx.querySelectorAll(".bk")].find(b=>(b.getAttribute("style")||"").indexOf("-1096px")>=0);
+if(o&&!vis&&tl&&!cx.querySelector(".em")){if(!n){tl.insertAdjacentHTML("beforebegin",'<div class="em" id="cx6n">أنت غير متصل، ما رح توصلك طلبات جديدة</div>')}}else if(n)n.remove();
+const sn=+localStorage.getItem("cxs_"+X.uid())||0,c=X.events().filter(e=>e.t>sn).length;cx.querySelectorAll(".bd").forEach(d=>{if(d.textContent!==String(c))d.textContent=c;d.classList.toggle("z0",!c)})}catch(e){}};
+setInterval(run,250);run()
+})()}
 </script></body></html>
