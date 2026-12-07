@@ -2977,4 +2977,12 @@ document.addEventListener("change",async e=>{const s=e.target;if(!s||!s.matches|
 })()}
 /* CX4: make the bottom bar tabs tappable */
 if(!window._cx4){window._cx4=1;const s=document.createElement("style");s.textContent="#cxb .z{position:absolute!important;display:block!important;cursor:pointer;z-index:5}";document.head.appendChild(s)}
+/* CX5: the 4 stat tiles on the courier home are tappable */
+if(!window._cx5&&window._cxs&&window._cx2){window._cx5=1;(function(){
+const T=[[630,"ord"],[453,"map"],[277,"ord"],[100,"earn"]];
+const add=()=>{const cx=document.getElementById("cx");if(!cx)return;cx.querySelectorAll(".bk").forEach(b=>{if((b.getAttribute("style")||"").indexOf("-398px")<0||b.querySelector("[data-cx5]"))return;
+b.insertAdjacentHTML("beforeend",T.map(t=>'<span class="z" data-cx5="'+t[1]+'" style="left:'+(t[0]-86)+'px;top:8px;width:172px;height:134px"></span>').join(""))})};
+setInterval(add,250);add();
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-cx5]");if(!t||!document.documentElement.classList.contains("cxon"))return;window._cx2.open(t.dataset.cx5)})
+})()}
 </script></body></html>
