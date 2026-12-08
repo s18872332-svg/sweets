@@ -3034,4 +3034,37 @@ document.querySelectorAll("select[data-cid] option[value]").forEach(o=>{const id
 if(!o.dataset.n)o.dataset.n=o.textContent;o.dataset.s=k;o.textContent=(M[id]?"🟢 ":"⚪ ")+o.dataset.n+(M[id]?" · متصل":" · غير متصل")})}catch(e){}};
 setInterval(run,1000);run()
 })()}
+/* CX9: courier photo on the customer tracking sheet (copied onto the order by admin) */
+if(!window._cx9&&typeof fb!=="undefined"&&fb){window._cx9=1;(function(){
+const adm=()=>{try{return isAdm()}catch(e){return false}},$=i=>document.getElementById(i);
+let M={},sub=0,tried={},U=null,P="",oid="";
+document.addEventListener("change",async e=>{const s=e.target;if(!s.dataset||!s.dataset.cid||!adm())return;
+try{let u={cphoto:firebase.firestore.FieldValue.delete()};if(s.value){const d=await fb.collection("couriers").doc(s.value).get();if(d.exists&&d.data().photo)u={cphoto:d.data().photo}}
+await fb.collection("orders").doc(s.dataset.cid).update(u)}catch(x){}});
+const back=()=>{if(!adm()||!fb)return;
+if(!sub){sub=1;try{fb.collection("couriers").onSnapshot(q=>{const m={};q.docs.forEach(d=>{m[d.id]=d.data().photo||""});M=m},()=>{sub=0})}catch(e){sub=0}}
+(typeof S!=="undefined"&&S.orders||[]).forEach(o=>{if(!o.cid||["new","prep","way"].indexOf(o.status)<0||!(o.cid in M))return;const p=M[o.cid]||"";if((o.cphoto||"")===p)return;
+const k=o.id+"|"+p.length;if(tried[k])return;tried[k]=1;
+fb.collection("orders").doc(o.id).update({cphoto:p||firebase.firestore.FieldValue.delete()}).catch(()=>{})})};
+window.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".tk2");if(!b||!b.dataset.oid||b.dataset.oid===oid&&U)return;
+if(U){try{U()}catch(x){}U=null}oid=b.dataset.oid;P="";try{U=fb.collection("orders").doc(oid).onSnapshot(s=>{P=s.exists&&s.data().cphoto||""},()=>{})}catch(x){}},true);
+const show=()=>{const v=$("tkv");if(!v){if(U){try{U()}catch(x){}U=null;oid=""}return}
+const a=$("tkav");if(!a||!P)return;const i=a.querySelector("img");if(i&&i.src===P)return;
+a.textContent="";const m=document.createElement("img");m.src=P;m.style.cssText="width:100%;height:100%;border-radius:50%;object-fit:cover;display:block";a.appendChild(m)};
+setInterval(()=>{try{back();show()}catch(e){}},700)
+})()}
+/* CX10: admin cannot assign an order to an offline courier (greyed "غير متصل" + guard) */
+if(!window._cx10&&typeof fb!=="undefined"&&fb){window._cx10=1;(function(){
+const adm=()=>{try{return isAdm()}catch(e){return false}};
+let M={},sub=0;
+const cur=(id,s)=>{const a=s&&s.querySelector("option[selected]");if(a)return a.value;const o=(typeof S!=="undefined"&&S.orders||[]).find(x=>x.id===id);return o&&o.cid||""};
+window.addEventListener("change",e=>{const s=e.target;if(!s||!s.dataset||!s.dataset.cid||!adm())return;
+const v=s.value;if(v&&M[v]===false&&cur(s.dataset.cid,s)!==v){e.stopImmediatePropagation();e.preventDefault();s.value=cur(s.dataset.cid,s);try{toast("المندوب غير متصل، ما فيك تسند له")}catch(x){}}},true);
+const run=()=>{try{if(!adm())return;
+if(!sub){sub=1;try{fb.collection("couriers").onSnapshot(q=>{const m={};q.docs.forEach(d=>{m[d.id]=d.data().online!==false});M=m},()=>{sub=0})}catch(e){sub=0}}
+document.querySelectorAll("select[data-cid]").forEach(s=>{const c=cur(s.dataset.cid,s);s.querySelectorAll("option[value]").forEach(o=>{const id=o.value;if(!id||!(id in M))return;const on=M[id],k=on?"1":"0";
+const dis=!on&&c!==id;if(o.disabled!==dis)o.disabled=dis;o.style.color=dis?"#999":"";
+if(o.dataset.s!==k){if(!o.dataset.n)o.dataset.n=o.textContent;o.dataset.s=k;o.textContent=(on?"🟢 ":"⚪ ")+o.dataset.n+(on?" · متصل":" · غير متصل")}})})}catch(e){}};
+setInterval(run,700);run()
+})()}
 </script></body></html>
