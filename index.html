@@ -3007,4 +3007,31 @@ if(o&&!vis&&tl&&!cx.querySelector(".em")){if(!n){tl.insertAdjacentHTML("beforebe
 const sn=+localStorage.getItem("cxs_"+X.uid())||0,c=X.events().filter(e=>e.t>sn).length;cx.querySelectorAll(".bd").forEach(d=>{if(d.textContent!==String(c))d.textContent=c;d.classList.toggle("z0",!c)})}catch(e){}};
 setInterval(run,250);run()
 })()}
+/* CX7: stop the flicker of the offline note (CX6 mistook its own note for an existing one) */
+if(!window._cx7&&window._cx6){window._cx7=1;(function(){
+const s=document.createElement("style");
+s.textContent="#cx .em7{margin:10px 16px;padding:26px;border-radius:22px;background:linear-gradient(#fff8e8,#f6e4bf);border:2px solid #e2c27a;text-align:center;font-size:24px;font-weight:800;color:#6a3a1a}";
+document.head.appendChild(s);
+const fix=()=>{const n=document.getElementById("cx6n");if(n&&n.classList.contains("em"))n.className="em7"};
+new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});fix()
+})()}
+/* CX8: admin sees which couriers are online (list + assign dropdown). Display only. */
+if(!window._cx8&&window._cxs){window._cx8=1;(function(){
+const s=document.createElement("style");
+s.textContent=".cx8d{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 6px;vertical-align:middle;background:#2e9e4f;box-shadow:0 0 0 2px #cfeedb}.cx8d.f{background:#9a9a9a;box-shadow:0 0 0 2px #e3e3e3}.cx8t{font-size:12px;font-weight:700;color:#2e7d4a}.cx8t.f{color:#777}";
+document.head.appendChild(s);
+let M={},sub=0;
+const adm=()=>{try{return isAdm()}catch(e){return false}};
+const up=l=>{const m={};l.forEach(d=>{m[d.id]=d.data().online!==false});M=m};
+const start=()=>{if(sub||!adm()||typeof fb==="undefined"||!fb)return;sub=1;
+try{fb.collection("couriers").onSnapshot(q=>up(q.docs),()=>{sub=0})}catch(e){sub=0}};
+const run=()=>{try{start();if(!adm())return;
+document.querySelectorAll('[data-cr="tg"][data-id]').forEach(t=>{const id=t.dataset.id,r=t.parentNode&&t.parentNode.previousElementSibling;if(!r||!(id in M))return;
+const on=M[id];let e=r.querySelector(".cx8w");const k=on?"1":"0";if(e&&e.dataset.s===k)return;
+if(!e){const b=r.querySelector("b");if(!b)return;e=document.createElement("span");e.className="cx8w";b.after(e)}
+e.dataset.s=k;e.innerHTML='<i class="cx8d'+(on?"":" f")+'"></i><span class="cx8t'+(on?"":" f")+'">'+(on?"متصل":"غير متصل")+"</span>"});
+document.querySelectorAll("select[data-cid] option[value]").forEach(o=>{const id=o.value;if(!id||!(id in M))return;const k=M[id]?"1":"0";if(o.dataset.s===k)return;
+if(!o.dataset.n)o.dataset.n=o.textContent;o.dataset.s=k;o.textContent=(M[id]?"🟢 ":"⚪ ")+o.dataset.n+(M[id]?" · متصل":" · غير متصل")})}catch(e){}};
+setInterval(run,1000);run()
+})()}
 </script></body></html>
