@@ -3067,4 +3067,15 @@ const dis=!on&&c!==id;if(o.disabled!==dis)o.disabled=dis;o.style.color=dis?"#999
 if(o.dataset.s!==k){if(!o.dataset.n)o.dataset.n=o.textContent;o.dataset.s=k;o.textContent=(on?"🟢 ":"⚪ ")+o.dataset.n+(on?" · متصل":" · غير متصل")}})})}catch(e){}};
 setInterval(run,700);run()
 })()}
+/* CX11: the new courier buttons also trigger the old push calls (arrived to admin, on-the-way to customer) + in-page alert for admin */
+if(!window._cx11&&window._cxs){window._cx11=1;(function(){
+const sent={};
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-cx]");if(!t||!document.documentElement.classList.contains("cxon"))return;
+const a=t.dataset.cx,id=t.dataset.id;if(!id||(a!=="arr"&&a!=="go"))return;const k=a+id;if(sent[k]&&Date.now()-sent[k]<60000)return;sent[k]=Date.now();
+const s=document.createElement("span");s.dataset.cp=a==="go"?"way":"arr";s.dataset.id=id;s.disabled=true;s.style.display="none";document.body.appendChild(s);s.click();s.remove()});
+let seen=null;const adm=()=>{try{return isAdm()}catch(e){return false}};
+setInterval(()=>{try{if(!adm()||typeof S==="undefined"||!S.orders||!S.orders.length)return;const cur={};S.orders.forEach(o=>{cur[o.id]=!!o.arr});
+if(seen){const n=Object.keys(cur).filter(i=>cur[i]&&seen[i]===false);if(n.length){try{beep()}catch(x){}try{toast("🛵 المندوب وصل للزبون #"+n.map(i=>i.slice(-5)).join(" #"))}catch(x){}}}
+seen=cur}catch(e){}},1500)
+})()}
 </script></body></html>
