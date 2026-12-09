@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<title>اسراء</title>
+<meta name="theme-color" content="#08010f">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="اسراء">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="./app.css">
+</head>
+<body>
+
+<!-- shared icon defs, referenced by any nav item -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6d2ff"/>
+      <stop offset="0.45" stop-color="#c07bff"/>
+      <stop offset="1" stop-color="#8a3cff"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<div id="stage" aria-hidden="true">
+  <canvas id="sky"></canvas>
+  <canvas id="fx"></canvas>
+</div>
+
+<main id="views">
+
+  <!-- one section per page; add a page = add a section + a NAV entry in app.js -->
+  <section class="screen" data-screen="home">
+    <h1 class="brand">اسراء</h1>
+  </section>
+
+  <section class="screen" data-screen="love" aria-hidden="true">
+    <div class="lines">
+      <div class="line big">كل عام وأنتِ نبضي</div>
+      <div class="line small">وباقي العمر إلك</div>
+    </div>
+    <div id="beatWrap" aria-hidden="true">
+      <svg id="beat" viewBox="0 0 1000 140" preserveAspectRatio="none">
+        <path class="bl bl1" d="M0 90 L286 90 L306 74 L326 90 L392 90 L420 20 L448 122 L470 90 L540 90 L562 76 L584 90 L1000 90"/>
+        <path class="bl bl2" d="M0 90 L286 90 L306 74 L326 90 L392 90 L420 20 L448 122 L470 90 L540 90 L562 76 L584 90 L1000 90"/>
+        <path id="beatPath" class="bl bl3" d="M0 90 L286 90 L306 74 L326 90 L392 90 L420 20 L448 122 L470 90 L540 90 L562 76 L584 90 L1000 90"/>
+        <path id="beatLight" d="M0 90 L286 90 L306 74 L326 90 L392 90 L420 20 L448 122 L470 90 L540 90 L562 76 L584 90 L1000 90"/>
+      </svg>
+    </div>
+  </section>
+
+</main>
+
+<button id="back" type="button" aria-label="رجوع">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+</button>
+
+<nav id="tabbar" aria-label="التنقل"></nav>
+
+<script src="./app.js"></script>
+</body>
+</html>

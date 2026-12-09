@@ -1,0 +1,389 @@
+/* ============================================================
+   اسراء — app shell
+   Shared tokens first; every screen reads from them.
+   ============================================================ */
+
+@font-face {
+  font-family: "Naskh";
+  src: url("./fonts/notonaskh-arabic-400.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* palette */
+  --bg:            #08010f;
+  --bg-deep:       #05000b;
+  --bg-raise:      #14061f;
+  --violet:        #a45cff;
+  --violet-soft:   #c79bff;
+  --violet-deep:   #6c1fd0;
+  --pink:          #e58bff;
+  --ink:           #ffffff;
+  --ink-dim:       rgba(255, 255, 255, 0.62);
+  --ink-faint:     rgba(255, 255, 255, 0.28);
+  --hairline:      rgba(255, 255, 255, 0.08);
+  --glass:         rgba(13, 4, 24, 0.72);
+
+  /* type */
+  --font:          "Naskh", "Noto Naskh Arabic", "Segoe UI", serif;
+  --fs-brand:      clamp(28px, 8.4vw, 40px);
+  --fs-big:        clamp(21px, 6.6vw, 33px);
+  --fs-small:      clamp(13px, 4.2vw, 19px);
+  --fs-nav:        11px;
+
+  /* layout */
+  --bar-h:         66px;
+  --safe-t:        env(safe-area-inset-top, 0px);
+  --safe-b:        env(safe-area-inset-bottom, 0px);
+  --pad:           20px;
+  --radius:        18px;
+
+  /* motion */
+  --ease-out:      cubic-bezier(0.16, 0.84, 0.28, 1);
+  --ease-soft:     cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* heart geometry, set by JS to keep canvas and DOM in step */
+  --heart-w:       78vw;
+  --heart-h:       67vw;
+  --heart-cy:      47vh;
+  --photo-w:       36vw;
+  --photo-h:       50vw;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg-deep);
+  color: var(--ink);
+  font-family: var(--font);
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  touch-action: manipulation;
+}
+
+/* ---------- stage: the sky and the particle field ---------- */
+
+#stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(115% 70% at 50% 6%,  rgba(58, 16, 100, 0.20) 0%, rgba(6, 1, 12, 0) 55%),
+    radial-gradient(90% 55% at 50% 104%, rgba(42, 9, 74, 0.18) 0%, rgba(6, 1, 12, 0) 65%),
+    var(--bg-deep);
+}
+
+#stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ---------- views ---------- */
+
+#views {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 520ms var(--ease-soft), visibility 0s linear 520ms;
+}
+
+.screen.is-on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 420ms var(--ease-soft), visibility 0s;
+}
+
+/* ---------- home ---------- */
+
+.screen[data-screen="home"] {
+  justify-content: center;
+  padding: calc(var(--safe-t) + 24px) var(--pad) calc(var(--bar-h) + var(--safe-b) + 24px);
+}
+
+.brand {
+  margin: 0;
+  font-size: var(--fs-brand);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--ink);
+  text-shadow:
+    0 0 14px rgba(196, 140, 255, 0.85),
+    0 0 44px rgba(140, 60, 240, 0.55),
+    0 0 90px rgba(110, 30, 210, 0.4);
+  animation: brandIn 1400ms var(--ease-out) both;
+}
+
+@keyframes brandIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.985); filter: blur(6px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+
+/* ---------- love (the animation screen) ---------- */
+
+.screen[data-screen="love"] {
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+.lines {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 17.2%;
+  padding: 0 var(--pad);
+  text-align: center;
+  pointer-events: none;
+}
+
+.line {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 1100ms var(--ease-soft), transform 1400ms var(--ease-out);
+}
+
+.lines.is-on .line { opacity: 1; transform: none; }
+.lines.is-on .line.small { transition-delay: 420ms; }
+
+.line.big {
+  font-size: var(--fs-big);
+  line-height: 1.35;
+  color: #fff;
+  text-shadow:
+    0 0 10px rgba(214, 170, 255, 0.95),
+    0 0 26px rgba(160, 90, 255, 0.7),
+    0 0 56px rgba(120, 40, 220, 0.5);
+}
+
+.line.small {
+  margin-top: 0.5em;
+  font-size: var(--fs-small);
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow:
+    0 0 8px rgba(206, 158, 255, 0.8),
+    0 0 22px rgba(150, 80, 250, 0.5);
+}
+
+/* heartbeat line under the heart */
+#beatWrap {
+  position: absolute;
+  left: 50%;
+  top: 72.5%;
+  width: 74%;
+  height: 7%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 900ms var(--ease-soft);
+}
+
+#beatWrap.is-on { opacity: 1; }
+
+#beat { width: 100%; height: 100%; display: block; overflow: visible; }
+
+#beat .bl {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: var(--len, 1200);
+  stroke-dashoffset: var(--len, 1200);
+}
+
+#beat .bl1 { stroke: #7a2cee; stroke-width: 12; opacity: 0.13; }
+#beat .bl2 { stroke: #a45cff; stroke-width: 5.5; opacity: 0.28; }
+#beat .bl3 { stroke: #c98cff; stroke-width: 2; }
+
+#beatWrap.is-on .bl {
+  animation: drawBeat 1500ms var(--ease-soft) 60ms forwards;
+}
+
+@keyframes drawBeat {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes drawBeat {
+  to { stroke-dashoffset: 0; }
+}
+
+#beatLight {
+  fill: none;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  stroke: #f2dcff;
+  stroke-width: 2.6;
+  stroke-dasharray: 46 2000;
+  stroke-dashoffset: 2046;
+  opacity: 0;
+}
+
+#beatWrap.is-on #beatLight {
+  animation: sweepBeat 4600ms linear 1700ms infinite;
+}
+
+@keyframes sweepBeat {
+  0%   { stroke-dashoffset: 2046; opacity: 0; }
+  6%   { opacity: 0.95; }
+  92%  { opacity: 0.75; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+/* back control, shared by every non-home screen */
+#back {
+  position: absolute;
+  top: calc(var(--safe-t) + 14px);
+  right: 14px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--hairline);
+  background: rgba(20, 8, 32, 0.5);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: rgba(255, 255, 255, 0.82);
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(0.9);
+  pointer-events: none;
+  transition: opacity 600ms var(--ease-soft), transform 600ms var(--ease-out);
+}
+
+#back.is-on { opacity: 1; transform: none; pointer-events: auto; }
+#back.is-late { transition-delay: 4200ms; }
+#back:active { transform: scale(0.94); }
+
+#back svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- bottom navigation ---------- */
+
+#tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-around;
+  gap: 2px;
+  height: calc(var(--bar-h) + var(--safe-b));
+  padding: 0 8px var(--safe-b);
+  background: linear-gradient(180deg, rgba(10, 3, 18, 0.72), rgba(6, 1, 12, 0.96));
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border-top: 1px solid var(--hairline);
+  transition: transform 520ms var(--ease-soft), opacity 420ms var(--ease-soft);
+}
+
+#tabbar.is-hidden {
+  transform: translateY(105%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.nav-item {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 2px;
+  border: 0;
+  background: none;
+  color: var(--ink-faint);
+  font-family: inherit;
+  font-size: var(--fs-nav);
+  line-height: 1;
+  cursor: pointer;
+  position: relative;
+  transition: color 260ms var(--ease-soft), transform 260ms var(--ease-out);
+}
+
+.nav-item .ico {
+  width: 27px;
+  height: 27px;
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+
+.nav-item .ico svg { width: 100%; height: 100%; display: block; }
+
+.nav-item .label {
+  font-size: var(--fs-nav);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.nav-item:active { transform: scale(0.92); }
+.nav-item.is-active { color: var(--violet-soft); }
+
+/* the one heart button, for now */
+.nav-item[data-id="love"] .ico svg path {
+  fill: url(#hg);
+}
+
+.nav-item .halo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 66px;
+  height: 66px;
+  margin: -33px 0 0 -33px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(172, 104, 255, 0.30) 0%, rgba(164, 92, 255, 0.10) 46%, rgba(164, 92, 255, 0) 74%);
+  animation: halo 3200ms var(--ease-soft) infinite;
+  pointer-events: none;
+}
+
+@keyframes halo {
+  0%, 100% { transform: scale(0.82); opacity: 0.55; }
+  50%      { transform: scale(1.08); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand, .nav-item .halo { animation: none; }
+}
+
+/* screenshot / test mode: no transitions, no css animation */
+html.test-still *,
+html.test-still *::before,
+html.test-still *::after {
+  transition: none !important;
+  animation: none !important;
+}
